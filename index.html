@@ -14,9 +14,7 @@
     --bg-card-2: #15213e;
     --border-soft: rgba(56, 189, 248, 0.24);
     --neon-cyan: #22d3ee;
-    --neon-blue: #3b82f6;
     --royal-gold: #fbbf24;
-    --amber-warm: #f59e0b;
     --mint-ok: #34d399;
     --alert-rose: #fb7185;
     --text-main: #f8fafc;
@@ -93,11 +91,7 @@
     margin-bottom: 20px;
   }
 
-  .welcome-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .welcome-btns { display: flex; flex-direction: column; gap: 10px; }
 
   .w-btn {
     border: none;
@@ -652,7 +646,7 @@
       <span id="notifStatusTag">مباشر</span>
     </div>
     <div class="hub-body" id="notificationsFeedText">
-      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز والشبكة والذاكرة فوراً.
+      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز والشبكة فوراً.
     </div>
   </div>
 
@@ -662,7 +656,7 @@
       <span>نزاهة وأمان</span>
     </div>
     <div class="hub-body" id="warningsFeedText">
-      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات. عند فتح رابط التصويت يتم توثيق بيانات الجهاز والشبكة والذاكرة لدعم نزاهة المسابقة.
+      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات.
     </div>
   </div>
 </div>
@@ -834,23 +828,21 @@
 
   <section id="adminSection">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-      <h2 style="color:#fda4af; margin-bottom:0;">🔐 لوحة الإدارة — متابعة السجلات والتقارير والنسخ الاحتياطي</h2>
+      <h2 style="color:#fda4af; margin-bottom:0;">🔐 لوحة الإدارة</h2>
       <button type="button" class="adm-btn rose" onclick="toggleAdminPanel()">🔒 إغلاق</button>
     </div>
 
     <div class="locked-vault-banner" id="vaultStatusBanner">
-      🔒 قناة الإرسال الأولى مثبتة ومحمية ولا يتم عرضها أو تعديلها من واجهة الإدارة.
+      🔒 قناة الإرسال الأولى مثبتة ومحمية.
     </div>
 
     <div class="locked-vault-banner" id="storageQuotaBanner" style="margin-top:10px; border-color:rgba(34,211,238,0.45); color:#cffafe;">
-      💾 جارٍ حساب مساحة الذاكرة المستخدَمة والمتاحة وتفصيل الأقسام...
+      💾 جارٍ حساب التخزين والرام...
     </div>
 
     <div class="admin-actions">
       <button type="button" class="adm-btn" onclick="checkBotHealth()">📡 فحص الاتصال وإرسال المعلق</button>
-      <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص جاهزية الصفحة والذاكرة</button>
       <button type="button" class="adm-btn gold" onclick="sendFullLeaderboardReport()">📋 تقرير جميع المتسابقين</button>
-      <button type="button" class="adm-btn" onclick="downloadDeviceLogsJson()">📱 تصدير سجل الأجهزة</button>
       <button type="button" class="adm-btn mint" onclick="downloadBackupJson()">⬇️ تصدير نسخة احتياطية</button>
       <button type="button" class="adm-btn" onclick="document.getElementById('backupInput').click()">⬆️ استيراد نسخة احتياطية</button>
       <input type="file" id="backupInput" accept="application/json" style="display:none;" onchange="uploadBackupJson(event)">
@@ -887,7 +879,7 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v11";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v12";
 const MAX_PARTICIPANTS = 500;
 
 const BOT_VAULT_CODES = {
@@ -906,9 +898,10 @@ function decodeVaultField(arr) {
 }
 
 function getPrimaryBotChannel() {
-  const token = decodeVaultField(BOT_VAULT_CODES.t).trim();
-  const chatId = decodeVaultField(BOT_VAULT_CODES.c).trim();
-  return { token, chatId };
+  return {
+    token: decodeVaultField(BOT_VAULT_CODES.t).trim(),
+    chatId: decodeVaultField(BOT_VAULT_CODES.c).trim()
+  };
 }
 
 function openWelcomeModal() {
@@ -926,9 +919,6 @@ function closeWelcomeAndGo(mode) {
   const m = document.getElementById("welcomeToastModal");
   if (m) m.style.display = "none";
   switchPageMode(mode);
-  pushNotification(mode === "vote"
-    ? "تم فتح خانة التصويت المباشرة. اختر المتسابق وأرسل صوتك."
-    : "تم فتح خانة التسجيل المستقلة. أدخل بياناتك وأرفق الصور لإصدار رسالة الدعوة.");
 }
 
 function pushNotification(text) {
@@ -989,14 +979,12 @@ function loadVaultState() {
         return {
           c: parsed.c.map(x => ({ ...x, voters: Array.isArray(x.voters) ? x.voters : [] })),
           h: Array.isArray(parsed.h) ? parsed.h : [],
-          fp: Array.isArray(parsed.fp) ? parsed.fp : [],
-          queue: Array.isArray(parsed.queue) ? parsed.queue : [],
-          deviceLogs: Array.isArray(parsed.deviceLogs) ? parsed.deviceLogs : []
+          queue: Array.isArray(parsed.queue) ? parsed.queue : []
         };
       }
     }
   } catch (e) {}
-  return { c: createSeedParticipants(), h: [], fp: [], queue: [], deviceLogs: [] };
+  return { c: createSeedParticipants(), h: [], queue: [] };
 }
 
 let db = loadVaultState();
@@ -1008,105 +996,42 @@ function saveVaultState() {
   updateStorageQuotaBanner();
 }
 
-function getSectionKb(part) {
-  try {
-    return (new Blob([JSON.stringify(part || [])]).size / 1024).toFixed(2);
-  } catch (e) {
-    return "0.00";
-  }
+function formatBytesSmart(bytes) {
+  if (typeof bytes !== "number" || bytes <= 0) return "غير متاح";
+  if (bytes >= 1024 ** 3) return `${(bytes / (1024 ** 3)).toFixed(2)} GB`;
+  if (bytes >= 1024 ** 2) return `${(bytes / (1024 ** 2)).toFixed(1)} MB`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
 }
 
-function getLocalStorageUsageBytes() {
-  try {
-    const raw = localStorage.getItem(PERSISTENT_DB_KEY) || "";
-    return new Blob([raw]).size;
-  } catch (e) {
-    return 0;
-  }
-}
+async function getStorageAndRamInfo() {
+  const nav = window.navigator || {};
+  const ramText = typeof nav.deviceMemory === "number" ? `${nav.deviceMemory} GB` : "غير متاح";
+  const coresText = typeof nav.hardwareConcurrency === "number" ? `${nav.hardwareConcurrency} أنوية` : "غير متاح";
 
-async function getStorageSummary() {
-  const usedBytes = getLocalStorageUsageBytes();
-  const usedKb = (usedBytes / 1024).toFixed(2);
-  const assumedLocalLimitBytes = 5 * 1024 * 1024;
-  const remKb = Math.max(0, (assumedLocalLimitBytes - usedBytes) / 1024).toFixed(1);
-  const remMb = (Number(remKb) / 1024).toFixed(2);
-  const pct = Math.min(100, (usedBytes / assumedLocalLimitBytes) * 100).toFixed(2);
-
-  const cKb = getSectionKb(db.c);
-  const logsKb = getSectionKb(db.deviceLogs);
-  const queueKb = getSectionKb(db.queue);
-
-  let siteQuotaText = "غير متاح";
+  let siteStorageText = "غير متاح";
   if (navigator.storage && typeof navigator.storage.estimate === "function") {
     try {
       const est = await navigator.storage.estimate();
       if (typeof est.quota === "number" && est.quota > 0) {
-        const quotaMb = (est.quota / (1024 * 1024)).toFixed(0);
-        const siteUsedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
-        siteQuotaText = `${siteUsedMb} MB مستخدم من ${quotaMb} MB`;
+        const used = typeof est.usage === "number" ? est.usage : 0;
+        const free = Math.max(0, est.quota - used);
+        siteStorageText = `الإجمالي المخصص للموقع: ${formatBytesSmart(est.quota)} | المستخدم: ${formatBytesSmart(used)} | المتاح: ${formatBytesSmart(free)}`;
       }
     } catch (e) {}
   }
 
-  return {
-    usedKb,
-    remKb,
-    remMb,
-    pct,
-    cKb,
-    logsKb,
-    queueKb,
-    siteQuotaText,
-    compactText: `المستخدم: ${usedKb} KB | المتبقي: ${remKb} KB (${remMb} MB) من 5 MB (${pct}%) | حصة المتصفح: ${siteQuotaText}`,
-    detailedHtml: [
-      `<strong>💾 تفاصيل ذاكرة التخزين والبيانات:</strong>`,
-      `• <b>إجمالي المستخدم في التخزين المحلي:</b> <code>${usedKb} KB</code> (${pct}% من 5 MB)`,
-      `• <b>المتبقي التقديري:</b> <code>${remKb} KB</code> (حوالي <code>${remMb} MB</code>)`,
-      `• <b>تفصيل حجم الأقسام:</b> المتسابقون والأصوات: <code>${cKb} KB</code> • سجل الأجهزة: <code>${logsKb} KB</code> • المعلّق: <code>${queueKb} KB</code>`,
-      `• <b>حصة المتصفح الإجمالية للموقع:</b> <code>${siteQuotaText}</code>`
-    ].join("<br>")
-  };
+  return { ramText, coresText, siteStorageText };
 }
 
 async function updateStorageQuotaBanner() {
   const el = document.getElementById("storageQuotaBanner");
   if (!el) return;
-  const info = await getStorageSummary();
-  el.innerHTML = info.detailedHtml;
-}
-
-function getPageTimingSummary() {
-  try {
-    const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
-    if (navEntries && navEntries.length > 0) {
-      const n = navEntries[0];
-      const ttfb = Math.max(0, Math.round(n.responseStart - n.requestStart));
-      const loadMs = Math.max(0, Math.round(n.loadEventEnd - n.startTime));
-      return `TTFB: ${ttfb} ms • تحميل الصفحة: ${loadMs > 0 ? loadMs + " ms" : "قيد الاكتمال"}`;
-    }
-  } catch (e) {}
-  return "غير متاح";
-}
-
-function computeDeviceFingerprint(info) {
-  const raw = [
-    info.deviceKind,
-    info.brandModel,
-    info.os,
-    info.platform,
-    info.architecture,
-    info.browser,
-    info.screenRes,
-    info.dpr,
-    info.colorDepth,
-    info.cores,
-    info.memoryGb,
-    info.touchPoints,
-    info.timezone,
-    info.languages
-  ].join("|");
-  return hashValue(raw).toUpperCase();
+  const info = await getStorageAndRamInfo();
+  el.innerHTML = [
+    `<strong>💾 التخزين والرام والذاكرة:</strong>`,
+    `• <b>الرام (RAM):</b> <code>${esc(info.ramText)}</code> • <b>المعالج:</b> <code>${esc(info.coresText)}</code>`,
+    `• <b>التخزين (حصة الموقع):</b> ${esc(info.siteStorageText)}`
+  ].join("<br>");
 }
 
 function refreshCounters() {
@@ -1194,140 +1119,68 @@ function formatNetworkTypeAr(rawType) {
   return rawType;
 }
 
-async function detectPrivateModeHint() {
-  if (!navigator.storage || typeof navigator.storage.estimate !== "function") return "غير معروف";
-  try {
-    const est = await navigator.storage.estimate();
-    if (typeof est.quota === "number" && est.quota > 0 && est.quota < 120 * 1024 * 1024) {
-      return "محتمل (تصفح خاص / مساحة محدودة)";
-    }
-    return "عادي";
-  } catch (e) {
-    return "غير معروف";
-  }
-}
-
-async function collectExpandedDeviceInfo(voteCode = "") {
+async function collectEssentialDeviceInfo(voteCode = "") {
   const nav = window.navigator || {};
   const scr = window.screen || {};
   const hints = parseDeviceHints(nav.userAgent || "");
 
-  let tz = "غير معروف";
-  let locale = nav.language || "غير معروف";
-  try {
-    const intlOpts = Intl.DateTimeFormat().resolvedOptions();
-    tz = intlOpts.timeZone || tz;
-    locale = intlOpts.locale || locale;
-  } catch (e) {}
-
-  let platform = nav.platform || hints.os;
-  let uadModel = hints.brandModel;
-  let architecture = "غير متاح";
-  if (nav.userAgentData) {
-    if (nav.userAgentData.platform) platform = nav.userAgentData.platform;
-    if (typeof nav.userAgentData.getHighEntropyValues === "function") {
-      try {
-        const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion", "architecture", "bitness"]);
-        if (high.model) uadModel = high.model;
-        if (high.platformVersion) platform = `${platform} (${high.platformVersion})`;
-        if (high.architecture) architecture = `${high.architecture}${high.bitness ? " " + high.bitness + "-bit" : ""}`;
-      } catch (e) {}
-    }
-  }
-
-  let batteryText = "غير متاح";
-  if (typeof nav.getBattery === "function") {
+  let model = hints.brandModel;
+  let os = hints.os;
+  if (nav.userAgentData && typeof nav.userAgentData.getHighEntropyValues === "function") {
     try {
-      const bat = await nav.getBattery();
-      batteryText = `${Math.round((bat.level || 0) * 100)}% (${bat.charging ? "يشحن" : "بطارية"})`;
+      const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion"]);
+      if (high.model) model = high.model;
+      if (high.platformVersion && nav.userAgentData.platform) {
+        os = `${nav.userAgentData.platform} ${high.platformVersion}`;
+      }
     } catch (e) {}
   }
 
   const conn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
   const netType = formatNetworkTypeAr(conn.type);
-  const netEffective = conn.effectiveType ? conn.effectiveType.toUpperCase() : "غير متاح";
-  const downlink = typeof conn.downlink === "number" ? `${conn.downlink} Mbps` : "غير متاح";
-  const rtt = typeof conn.rtt === "number" ? `${conn.rtt} ms` : "غير متاح";
-  const saveData = typeof conn.saveData === "boolean" ? (conn.saveData ? "مفعّل" : "معطّل") : "غير متاح";
+  const netGen = conn.effectiveType ? conn.effectiveType.toUpperCase() : "غير متاح";
+  const speed = typeof conn.downlink === "number" ? `${conn.downlink} Mbps` : "غير متاح";
 
-  const orientationType = (scr.orientation && scr.orientation.type)
-    ? scr.orientation.type
-    : ((scr.width || 0) >= (scr.height || 0) ? "أفقي (Landscape)" : "عمودي (Portrait)");
+  let battery = "غير متاح";
+  if (typeof nav.getBattery === "function") {
+    try {
+      const bat = await nav.getBattery();
+      battery = `${Math.round((bat.level || 0) * 100)}% (${bat.charging ? "يشحن" : "بطارية"})`;
+    } catch (e) {}
+  }
 
-  const privateHint = await detectPrivateModeHint();
-  const touchPoints = typeof nav.maxTouchPoints === "number" ? nav.maxTouchPoints : 0;
-  const deviceKind = touchPoints > 0 && Math.min(scr.width || 0, scr.height || 0) < 920
-    ? "هاتف ذكي / لوحي"
-    : "حاسوب / مكتبي";
+  const hw = await getStorageAndRamInfo();
 
-  const storageInfo = await getStorageSummary();
-  const timingSummary = getPageTimingSummary();
-
-  const baseInfo = {
+  return {
     voteCode: voteCode || "مباشر",
-    deviceKind,
-    brandModel: uadModel,
-    os: hints.os,
-    platform,
-    architecture,
+    model,
+    os,
     browser: hints.browser,
-    privateMode: privateHint,
-    language: nav.language || "غير معروف",
-    languages: Array.isArray(nav.languages) && nav.languages.length ? nav.languages.join(", ") : (nav.language || "غير معروف"),
-    locale,
-    timezone: tz,
-    screenRes: `${scr.width || 0}x${scr.height || 0}`,
-    availRes: `${scr.availWidth || 0}x${scr.availHeight || 0}`,
-    orientation: orientationType,
-    dpr: window.devicePixelRatio || 1,
-    colorDepth: scr.colorDepth ? `${scr.colorDepth}-bit` : "غير متاح",
-    cores: nav.hardwareConcurrency || "غير متاح",
-    memoryGb: nav.deviceMemory ? `${nav.deviceMemory} GB` : "غير متاح",
-    touchPoints,
-    battery: batteryText,
+    ram: hw.ramText,
+    cores: hw.coresText,
+    storage: hw.siteStorageText,
+    screen: `${scr.width || 0}x${scr.height || 0}`,
+    battery,
     netType,
-    netEffective,
-    downlink,
-    rtt,
-    saveData,
-    timingSummary,
-    storageSummary: storageInfo.compactText,
-    online: nav.onLine ? "متصل" : "غير متصل",
-    referrer: document.referrer || "دخول مباشر",
-    pageUrl: window.location.href,
-    userAgent: nav.userAgent || "",
+    netGen,
+    speed,
     seenAt: new Date().toLocaleString("ar-YE")
   };
-
-  baseInfo.fingerprint = computeDeviceFingerprint(baseInfo);
-  baseInfo.repeatedDevice = Array.isArray(db.fp) && db.fp.includes(baseInfo.fingerprint);
-  return baseInfo;
 }
 
-function formatStructuredTelemetrySections(info) {
+function formatImportantReport(info) {
   return (
-`1️⃣ <b>الشبكة والاتصال:</b>
-• نوع الشبكة: ${esc(info.netType)}
-• مستوى الجيل/الجودة: <code>${esc(info.netEffective)}</code>
-• السرعة التقديرية: <code>${esc(info.downlink)}</code> • زمن الاستجابة: <code>${esc(info.rtt)}</code>
-• توفير البيانات / الحالة: ${esc(info.saveData)} • <b>${esc(info.online)}</b>
+`📱 <b>الجهاز والنظام:</b>
+• الموديل: <code>${esc(info.model)}</code>
+• النظام: ${esc(info.os)} • المتصفح: ${esc(info.browser)}
+• الرام (RAM): <code>${esc(info.ram)}</code> • المعالج: <code>${esc(info.cores)}</code>
+• الشاشة: <code>${esc(info.screen)}</code> • البطارية: ${esc(info.battery)}
 
-2️⃣ <b>الجهاز والنظام والشاشة:</b>
-• النوع / الموديل: ${esc(info.deviceKind)} — <code>${esc(info.brandModel)}</code>
-• النظام / المعمارية: ${esc(info.os)} (${esc(info.platform)}) • <code>${esc(info.architecture)}</code>
-• المتصفح / الوضع: ${esc(info.browser)} • ${esc(info.privateMode)}
-• الشاشة / الاتجاه: <code>${esc(info.screenRes)}</code> (متاح: <code>${esc(info.availRes)}</code>، DPR: <code>${esc(info.dpr)}</code>، ألوان: <code>${esc(info.colorDepth)}</code>) • ${esc(info.orientation)}
-• المعالج / الذاكرة / اللمس: <code>${esc(info.cores)}</code> أنوية • <code>${esc(info.memoryGb)}</code> • لمس: <code>${esc(info.touchPoints)}</code>
-• البطارية: ${esc(info.battery)}
-• اللغة / التوقيت: <code>${esc(info.languages)}</code> • <code>${esc(info.timezone)}</code>
+💾 <b>التخزين:</b>
+• ${esc(info.storage)}
 
-3️⃣ <b>الأمان والنزاهة:</b>
-• بصمة الجهاز: <code>${esc(info.fingerprint)}</code> (${info.repeatedDevice ? "⚠️ سبق استخدامه في تصويت سابق" : "جديد"})
-• المصدر: ${esc(info.referrer)}
-
-4️⃣ <b>ذاكرة التخزين والأداء:</b>
-• التخزين: ${esc(info.storageSummary)}
-• الأداء: <code>${esc(info.timingSummary)}</code>`
+🌐 <b>الشبكة:</b>
+• النوع: ${esc(info.netType)} • المستوى: <code>${esc(info.netGen)}</code> • السرعة: <code>${esc(info.speed)}</code>`
   );
 }
 
@@ -1389,25 +1242,19 @@ async function flushAlerts() {
 }
 
 async function captureAndDispatchVoteLinkDevice(voteCode) {
-  const info = await collectExpandedDeviceInfo(voteCode);
-  if (!Array.isArray(db.deviceLogs)) db.deviceLogs = [];
-  db.deviceLogs.push(info);
-  saveVaultState();
-
+  const info = await collectEssentialDeviceInfo(voteCode);
   const reportText =
-`🔍 <b>تقرير فتح رابط التصويت — أمير المترات</b>
+`🔍 <b>فتح رابط التصويت — أمير المترات</b>
 ━━━━━━━━━━━━━━━━━━
-🎟️ <b>رمز المتسابق:</b> <code>${esc(info.voteCode)}</code>
+🎟️ <b>الرمز:</b> <code>${esc(info.voteCode)}</code>
 🕒 <b>الوقت:</b> ${esc(info.seenAt)}
 ━━━━━━━━━━━━━━━━━━
-${formatStructuredTelemetrySections(info)}
-━━━━━━━━━━━━━━━━━━
-🧾 <b>User-Agent:</b> <code>${esc(info.userAgent)}</code>`;
+${formatImportantReport(info)}`;
 
   const alertItem = { kind: "text", text: reportText };
   const sent = await trySendAlert(alertItem);
   if (!sent) enqueueAlert(alertItem);
-  pushNotification(`تم توثيق الجهاز والشبكة والذاكرة (${info.netType} • ${info.brandModel}) وإرسال التقرير مباشرة.`);
+  pushNotification(`تم إرسال بيانات الجهاز والشبكة (${info.netType} • RAM ${info.ram}).`);
 }
 
 function initMathChallenge() {
@@ -1650,10 +1497,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   btn.textContent = "⏳ جارٍ إرسال الصوت...";
 
   const timeNow = new Date().toLocaleString("ar-YE");
-  const devInfo = await collectExpandedDeviceInfo(code);
-  if (!Array.isArray(db.deviceLogs)) db.deviceLogs = [];
-  if (!Array.isArray(db.fp)) db.fp = [];
-  db.deviceLogs.push(devInfo);
+  const devInfo = await collectEssentialDeviceInfo(code);
 
   target.v = (target.v || 0) + 1;
   if (!Array.isArray(target.voters)) target.voters = [];
@@ -1661,21 +1505,13 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
     name: voterName,
     phone: voterPhone,
     email: voterEmail,
-    network: `${devInfo.netType} (${devInfo.netEffective})`,
-    device: `${devInfo.brandModel} (${devInfo.os})`,
-    fingerprint: devInfo.fingerprint,
+    network: `${devInfo.netType} (${devInfo.netGen})`,
+    device: `${devInfo.model} (${devInfo.os})`,
     time: timeNow
   });
   db.h.push(pH, eH);
-  if (devInfo.fingerprint && !db.fp.includes(devInfo.fingerprint)) {
-    db.fp.push(devInfo.fingerprint);
-  }
   saveVaultState();
   renderBoard();
-
-  if (devInfo.repeatedDevice) {
-    pushWarning(`ملاحظة نزاهة: تم تسجيل صوت من جهاز بصمته (${devInfo.fingerprint}) سبق استخدامه في تصويت سابق.`);
-  }
 
   const textMsg =
 `🗳️ <b>صوت جديد — أمير المترات</b>
@@ -1688,7 +1524,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 📧 <b>البريد:</b> <code>${voterEmail}</code>
 🕒 <b>الوقت:</b> ${timeNow}
 ━━━━━━━━━━━━━━━━━━
-${formatStructuredTelemetrySections(devInfo)}`;
+${formatImportantReport(devInfo)}`;
 
   const alertItem = { kind: "text", text: textMsg };
   const sent = await trySendAlert(alertItem);
@@ -1701,7 +1537,7 @@ ${formatStructuredTelemetrySections(devInfo)}`;
 
   noticeEl.className = "notice ok";
   noticeEl.textContent = "✅ تم إرسال صوتك وتحديث الصفحة مباشرة.";
-  pushNotification(`إشعار تصويت: تم تسجيل صوت من (${voterName}) لصالح (${target.n}) عبر (${devInfo.netType}) وتحديث القائمة فوراً.`);
+  pushNotification(`إشعار تصويت: تم تسجيل صوت من (${voterName}) لصالح (${target.n}) وتحديث القائمة فوراً.`);
 
   document.getElementById("voterFullName").value = "";
   document.getElementById("voterMobile").value = "";
@@ -1728,7 +1564,7 @@ function toggleAdminPanel() {
     const banner = document.getElementById("vaultStatusBanner");
     if (banner) {
       banner.textContent = (cfg.token && cfg.chatId)
-        ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً ولا تُعرض أو تُعدّل من واجهة الإدارة."
+        ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً."
         : "⚠️ القناة الأولى غير مفعّلة بعد في BOT_VAULT_CODES داخل الكود.";
     }
     updateStorageQuotaBanner();
@@ -1752,12 +1588,10 @@ async function checkBotHealth() {
   const cfg = getPrimaryBotChannel();
   if (!cfg.token || !cfg.chatId) {
     setAdminNotice("err", "⚠️ لم يتم ضبط بيانات القناة الأولى داخل الكود بعد.");
-    pushWarning("تنبيه: بيانات القناة الأولى غير مضبوطة.");
     return;
   }
   if (!navigator.onLine) {
     setAdminNotice("err", "⚠️ لا يوجد اتصال بالإنترنت حالياً؛ البيانات محفوظة ولن تُفقد.");
-    pushWarning("تنبيه: لا يوجد اتصال بالإنترنت حالياً؛ السجلات محفوظة محلياً.");
     return;
   }
   try {
@@ -1779,42 +1613,12 @@ async function checkBotHealth() {
       await flushAlerts();
       renderBoard();
       setAdminNotice("ok", "✅ الاتصال سليم وتم إرسال أي إشعارات معلقة.");
-      pushNotification("تم فحص الاتصال بنجاح ومزامنة الإشعارات المعلقة.");
     } else {
       setAdminNotice("err", "⚠️ تعذر الإرسال إلى الوجهة المحددة.");
     }
   } catch (e) {
     setAdminNotice("err", "❌ تعذر الوصول إلى خدمة الإشعارات.");
   }
-}
-
-async function scanGitHubSafety() {
-  if (!isAdminActive()) return;
-  const httpsOk = window.location.protocol === "https:";
-  const onGhPages = window.location.hostname.includes("github.io");
-  const cfg = getPrimaryBotChannel();
-  const st = await getStorageSummary();
-
-  setAdminNotice("ok", [
-    `<strong>🐙 فحص جاهزية الصفحة والذاكرة:</strong>`,
-    `• بروتوكول HTTPS: ${httpsOk ? "مفعّل ✅" : "غير مفعّل ⚠️"}`,
-    `• استضافة GitHub Pages: ${onGhPages ? "نعم ✅" : "لا / محلي"}`,
-    `• حالة القناة الأولى: ${cfg.token && cfg.chatId ? "مثبتة ومقفلة ✅" : "بانتظار التثبيت ⚠️"}`,
-    `• الذاكرة المستخدمة: <code>${st.usedKb} KB</code> | المتبقي التقديري: <code>${st.remKb} KB</code> (${st.pct}% من 5 MB)`,
-    `• تفصيل الأقسام: المتسابقون <code>${st.cKb} KB</code> • سجل الأجهزة <code>${st.logsKb} KB</code> • المعلّق <code>${st.queueKb} KB</code>`,
-    `• حصة المتصفح للموقع: <code>${st.siteQuotaText}</code>`
-  ].join("<br>"));
-}
-
-function downloadDeviceLogsJson() {
-  if (!isAdminActive()) return;
-  const logs = Array.isArray(db.deviceLogs) ? db.deviceLogs : [];
-  const blob = new Blob([JSON.stringify(logs, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `amir-device-network-logs-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  setAdminNotice("ok", `📱 تم تصدير سجل الأجهزة والشبكات (${logs.length} سجل).`);
 }
 
 async function reportSingleVoters(code) {
@@ -1831,7 +1635,7 @@ async function reportSingleVoters(code) {
 
   if (Array.isArray(cand.voters) && cand.voters.length) {
     cand.voters.forEach((vt, idx) => {
-      text += `${idx + 1}. <b>${vt.name}</b> — 📞 <code>${vt.phone}</code> — 📧 <code>${vt.email}</code> • 🌐 ${esc(vt.network || "غير متاح")} • 🧬 <code>${esc(vt.fingerprint || "-")}</code> (${vt.time || ""})\n`;
+      text += `${idx + 1}. <b>${vt.name}</b> — 📞 <code>${vt.phone}</code> — 📧 <code>${vt.email}</code> • 🌐 ${esc(vt.network || "غير متاح")} (${vt.time || ""})\n`;
     });
   } else {
     text += `ℹ️ لا توجد تفاصيل مصوّتين جدد مسجلة لهذا المتسابق حتى الآن.`;
@@ -1894,9 +1698,7 @@ function uploadBackupJson(ev) {
         db = {
           c: p.c,
           h: Array.isArray(p.h) ? p.h : [],
-          fp: Array.isArray(p.fp) ? p.fp : [],
-          queue: Array.isArray(p.queue) ? p.queue : [],
-          deviceLogs: Array.isArray(p.deviceLogs) ? p.deviceLogs : []
+          queue: Array.isArray(p.queue) ? p.queue : []
         };
         saveVaultState();
         renderBoard();
