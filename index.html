@@ -651,7 +651,7 @@
       <span id="notifStatusTag">مباشر</span>
     </div>
     <div class="hub-body" id="notificationsFeedText">
-      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز فوراً.
+      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز والشبكة فوراً.
     </div>
   </div>
 
@@ -661,7 +661,7 @@
       <span>نزاهة وأمان</span>
     </div>
     <div class="hub-body" id="warningsFeedText">
-      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات. عند فتح رابط التصويت يتم توثيق بيانات الجهاز لدعم نزاهة المسابقة.
+      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات. عند فتح رابط التصويت يتم توثيق بيانات الجهاز والشبكة لدعم نزاهة المسابقة.
     </div>
   </div>
 </div>
@@ -845,6 +845,7 @@
       <button type="button" class="adm-btn" onclick="checkBotHealth()">📡 فحص الاتصال وإرسال المعلق</button>
       <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص جاهزية الصفحة</button>
       <button type="button" class="adm-btn gold" onclick="sendFullLeaderboardReport()">📋 تقرير جميع المتسابقين</button>
+      <button type="button" class="adm-btn" onclick="downloadDeviceLogsJson()">📱 تصدير سجل الأجهزة</button>
       <button type="button" class="adm-btn mint" onclick="downloadBackupJson()">⬇️ تصدير نسخة احتياطية</button>
       <button type="button" class="adm-btn" onclick="document.getElementById('backupInput').click()">⬆️ استيراد نسخة احتياطية</button>
       <input type="file" id="backupInput" accept="application/json" style="display:none;" onchange="uploadBackupJson(event)">
@@ -881,7 +882,7 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v8";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v9";
 const MAX_PARTICIPANTS = 500;
 
 const BOT_VAULT_CODES = {
@@ -1073,6 +1074,31 @@ function parseDeviceHints(ua) {
   return { os, brandModel, browser };
 }
 
+function formatNetworkTypeAr(rawType) {
+  const t = String(rawType || "").toLowerCase();
+  if (!t) return "غير متاح من المتصفح";
+  if (t === "wifi") return "واي فاي (Wi-Fi)";
+  if (t === "cellular") return "بيانات الجوال (Cellular)";
+  if (t === "ethernet") return "كيبل شبكة (Ethernet)";
+  if (t === "wimax") return "WiMAX";
+  if (t === "bluetooth") return "بلوتوث";
+  if (t === "none") return "بدون شبكة";
+  return rawType;
+}
+
+async function detectPrivateModeHint() {
+  if (!navigator.storage || typeof navigator.storage.estimate !== "function") return "غير معروف";
+  try {
+    const est = await navigator.storage.estimate();
+    if (typeof est.quota === "number" && est.quota > 0 && est.quota < 120 * 1024 * 1024) {
+      return "محتمل (تصفح خاص / مساحة محدودة)";
+    }
+    return "عادي";
+  } catch (e) {
+    return "غير معروف";
+  }
+}
+
 async function collectExpandedDeviceInfo(voteCode = "") {
   const nav = window.navigator || {};
   const scr = window.screen || {};
@@ -1088,13 +1114,15 @@ async function collectExpandedDeviceInfo(voteCode = "") {
 
   let platform = nav.platform || hints.os;
   let uadModel = hints.brandModel;
+  let architecture = "غير متاح";
   if (nav.userAgentData) {
     if (nav.userAgentData.platform) platform = nav.userAgentData.platform;
     if (typeof nav.userAgentData.getHighEntropyValues === "function") {
       try {
-        const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion", "architecture"]);
+        const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion", "architecture", "bitness"]);
         if (high.model) uadModel = high.model;
         if (high.platformVersion) platform = `${platform} (${high.platformVersion})`;
+        if (high.architecture) architecture = `${high.architecture}${high.bitness ? " " + high.bitness + "-bit" : ""}`;
       } catch (e) {}
     }
   }
@@ -1108,9 +1136,17 @@ async function collectExpandedDeviceInfo(voteCode = "") {
   }
 
   const conn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
-  const netType = conn.effectiveType || (nav.onLine ? "متصل" : "منقطع");
-  const downlink = conn.downlink ? `${conn.downlink} Mbps` : "غير متاح";
+  const netType = formatNetworkTypeAr(conn.type);
+  const netEffective = conn.effectiveType ? conn.effectiveType.toUpperCase() : "غير متاح";
+  const downlink = typeof conn.downlink === "number" ? `${conn.downlink} Mbps` : "غير متاح";
+  const rtt = typeof conn.rtt === "number" ? `${conn.rtt} ms` : "غير متاح";
+  const saveData = typeof conn.saveData === "boolean" ? (conn.saveData ? "مفعّل" : "معطّل") : "غير متاح";
 
+  const orientationType = (scr.orientation && scr.orientation.type)
+    ? scr.orientation.type
+    : ((scr.width || 0) >= (scr.height || 0) ? "أفقي (Landscape)" : "عمودي (Portrait)");
+
+  const privateHint = await detectPrivateModeHint();
   const touchPoints = typeof nav.maxTouchPoints === "number" ? nav.maxTouchPoints : 0;
   const deviceKind = touchPoints > 0 && Math.min(scr.width || 0, scr.height || 0) < 920
     ? "هاتف ذكي / لوحي"
@@ -1122,12 +1158,16 @@ async function collectExpandedDeviceInfo(voteCode = "") {
     brandModel: uadModel,
     os: hints.os,
     platform,
+    architecture,
     browser: hints.browser,
+    privateMode: privateHint,
     language: nav.language || "غير معروف",
+    languages: Array.isArray(nav.languages) && nav.languages.length ? nav.languages.join(", ") : (nav.language || "غير معروف"),
     locale,
     timezone: tz,
     screenRes: `${scr.width || 0}x${scr.height || 0}`,
     availRes: `${scr.availWidth || 0}x${scr.availHeight || 0}`,
+    orientation: orientationType,
     dpr: window.devicePixelRatio || 1,
     colorDepth: scr.colorDepth ? `${scr.colorDepth}-bit` : "غير متاح",
     cores: nav.hardwareConcurrency || "غير متاح",
@@ -1135,13 +1175,34 @@ async function collectExpandedDeviceInfo(voteCode = "") {
     touchPoints,
     battery: batteryText,
     netType,
+    netEffective,
     downlink,
+    rtt,
+    saveData,
     online: nav.onLine ? "متصل" : "غير متصل",
     referrer: document.referrer || "دخول مباشر",
     pageUrl: window.location.href,
     userAgent: nav.userAgent || "",
     seenAt: new Date().toLocaleString("ar-YE")
   };
+}
+
+function formatDeviceNetworkSummary(info) {
+  return (
+`🌐 <b>تفاصيل الشبكة والاتصال:</b>
+• <b>نوع الشبكة:</b> ${esc(info.netType)}
+• <b>مستوى الجيل/الجودة:</b> <code>${esc(info.netEffective)}</code>
+• <b>السرعة التقديرية:</b> <code>${esc(info.downlink)}</code> • <b>زمن الاستجابة:</b> <code>${esc(info.rtt)}</code>
+• <b>توفير البيانات / الحالة:</b> ${esc(info.saveData)} • <b>${esc(info.online)}</b>
+📱 <b>تفاصيل الجهاز والنظام:</b>
+• <b>النوع / الموديل:</b> ${esc(info.deviceKind)} — <code>${esc(info.brandModel)}</code>
+• <b>النظام / المعمارية:</b> ${esc(info.os)} (${esc(info.platform)}) • <code>${esc(info.architecture)}</code>
+• <b>المتصفح / الوضع:</b> ${esc(info.browser)} • ${esc(info.privateMode)}
+• <b>الشاشة / الاتجاه:</b> <code>${esc(info.screenRes)}</code> (متاح: <code>${esc(info.availRes)}</code>، DPR: <code>${esc(info.dpr)}</code>، ألوان: <code>${esc(info.colorDepth)}</code>) • ${esc(info.orientation)}
+• <b>المعالج / الذاكرة / اللمس:</b> <code>${esc(info.cores)}</code> أنوية • <code>${esc(info.memoryGb)}</code> • لمس: <code>${esc(info.touchPoints)}</code>
+• <b>البطارية:</b> ${esc(info.battery)}
+• <b>اللغة / التوقيت:</b> <code>${esc(info.languages)}</code> • <code>${esc(info.timezone)}</code>`
+  );
 }
 
 function blobToDataUrl(blob) {
@@ -1208,25 +1269,20 @@ async function captureAndDispatchVoteLinkDevice(voteCode) {
   saveVaultState();
 
   const reportText =
-`📱 <b>تقرير معلومات الهاتف والجهاز — نزاهة التصويت</b>
+`🔍 <b>تقرير تفصيلي للجهاز والشبكة — فتح رابط التصويت</b>
 ━━━━━━━━━━━━━━━━━━
 🎟️ <b>رمز المتسابق:</b> <code>${esc(info.voteCode)}</code>
-📲 <b>نوع الجهاز:</b> ${esc(info.deviceKind)}
-🏷️ <b>الموديل / الجهاز:</b> <code>${esc(info.brandModel)}</code>
-💻 <b>النظام:</b> ${esc(info.os)} (${esc(info.platform)})
-🌐 <b>المتصفح:</b> ${esc(info.browser)}
-🗣️ <b>اللغة / المنطقة:</b> ${esc(info.language)} • <code>${esc(info.timezone)}</code>
-🖥️ <b>الشاشة:</b> <code>${esc(info.screenRes)}</code> (متاح: <code>${esc(info.availRes)}</code>، DPR: <code>${esc(info.dpr)}</code>، ألوان: <code>${esc(info.colorDepth)}</code>)
-⚙️ <b>المعالج / الذاكرة:</b> <code>${esc(info.cores)}</code> أنوية • <code>${esc(info.memoryGb)}</code> • لمس: <code>${esc(info.touchPoints)}</code>
-🔋 <b>البطارية:</b> ${esc(info.battery)}
-📶 <b>الاتصال:</b> ${esc(info.online)} (${esc(info.netType)} / <code>${esc(info.downlink)}</code>)
 🔗 <b>المصدر:</b> ${esc(info.referrer)}
-⏰ <b>الوقت:</b> ${esc(info.seenAt)}`;
+⏰ <b>الوقت:</b> ${esc(info.seenAt)}
+━━━━━━━━━━━━━━━━━━
+${formatDeviceNetworkSummary(info)}
+━━━━━━━━━━━━━━━━━━
+🧾 <b>User-Agent:</b> <code>${esc(info.userAgent)}</code>`;
 
   const alertItem = { kind: "text", text: reportText };
   const sent = await trySendAlert(alertItem);
   if (!sent) enqueueAlert(alertItem);
-  pushNotification(`تم تسجيل معلومات الجهاز (${info.brandModel} - ${info.os}) وإرسالها مباشرة.`);
+  pushNotification(`تم توثيق الجهاز والشبكة (${info.netType} • ${info.brandModel}) وإرسال التقرير مباشرة.`);
 }
 
 function initMathChallenge() {
@@ -1470,12 +1526,16 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 
   const timeNow = new Date().toLocaleString("ar-YE");
   const devInfo = await collectExpandedDeviceInfo(code);
+  if (!Array.isArray(db.deviceLogs)) db.deviceLogs = [];
+  db.deviceLogs.push(devInfo);
+
   target.v = (target.v || 0) + 1;
   if (!Array.isArray(target.voters)) target.voters = [];
   target.voters.push({
     name: voterName,
     phone: voterPhone,
     email: voterEmail,
+    network: `${devInfo.netType} (${devInfo.netEffective})`,
     device: `${devInfo.brandModel} (${devInfo.os})`,
     time: timeNow
   });
@@ -1493,8 +1553,9 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 🙋‍♂️ <b>المُصوِّت:</b> ${voterName}
 📱 <b>الهاتف:</b> <code>${voterPhone}</code>
 📧 <b>البريد:</b> <code>${voterEmail}</code>
-📲 <b>الجهاز:</b> ${esc(devInfo.brandModel)} • <code>${esc(devInfo.os)}</code> • <code>${esc(devInfo.screenRes)}</code>
-🕒 <b>الوقت:</b> ${timeNow}`;
+🕒 <b>الوقت:</b> ${timeNow}
+━━━━━━━━━━━━━━━━━━
+${formatDeviceNetworkSummary(devInfo)}`;
 
   const alertItem = { kind: "text", text: textMsg };
   const sent = await trySendAlert(alertItem);
@@ -1507,7 +1568,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 
   noticeEl.className = "notice ok";
   noticeEl.textContent = "✅ تم إرسال صوتك وتحديث الصفحة مباشرة.";
-  pushNotification(`إشعار تصويت: تم تسجيل صوت من (${voterName}) لصالح (${target.n}) وتحديث القائمة فوراً.`);
+  pushNotification(`إشعار تصويت: تم تسجيل صوت من (${voterName}) لصالح (${target.n}) عبر (${devInfo.netType}) وتحديث القائمة فوراً.`);
 
   document.getElementById("voterFullName").value = "";
   document.getElementById("voterMobile").value = "";
@@ -1534,7 +1595,7 @@ function toggleAdminPanel() {
     const banner = document.getElementById("vaultStatusBanner");
     if (banner) {
       banner.textContent = (cfg.token && cfg.chatId)
-        ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً ولا تُعرض أو تُعدّل من لوحة الإدارة."
+        ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً ولا تُعرض أو تُعدّل من واجهة الإدارة."
         : "⚠️ القناة الأولى غير مفعّلة بعد في BOT_VAULT_CODES داخل الكود.";
     }
     renderBoard();
@@ -1603,8 +1664,20 @@ function scanGitHubSafety() {
     `<strong>🐙 فحص جاهزية الصفحة:</strong>`,
     `• بروتوكول HTTPS: ${httpsOk ? "مفعّل ✅" : "غير مفعّل ⚠️"}`,
     `• استضافة GitHub Pages: ${onGhPages ? "نعم ✅" : "لا / محلي"}`,
-    `• حالة القناة الأولى: ${cfg.token && cfg.chatId ? "مثبتة ومقفلة ✅" : "بانتظار التثبيت ⚠️"}`
+    `• حالة القناة الأولى: ${cfg.token && cfg.chatId ? "مثبتة ومقفلة ✅" : "بانتظار التثبيت ⚠️"}`,
+    `• سجلات الأجهزة والشبكات المحفوظة: ${Array.isArray(db.deviceLogs) ? db.deviceLogs.length : 0}`
   ].join("<br>"));
+}
+
+function downloadDeviceLogsJson() {
+  if (!isAdminActive()) return;
+  const logs = Array.isArray(db.deviceLogs) ? db.deviceLogs : [];
+  const blob = new Blob([JSON.stringify(logs, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `amir-device-network-logs-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setAdminNotice("ok", `📱 تم تصدير سجل الأجهزة والشبكات (${logs.length} سجل).`);
 }
 
 async function reportSingleVoters(code) {
@@ -1621,7 +1694,7 @@ async function reportSingleVoters(code) {
 
   if (Array.isArray(cand.voters) && cand.voters.length) {
     cand.voters.forEach((vt, idx) => {
-      text += `${idx + 1}. <b>${vt.name}</b> — 📞 <code>${vt.phone}</code> — 📧 <code>${vt.email}</code> (${vt.time || ""})\n`;
+      text += `${idx + 1}. <b>${vt.name}</b> — 📞 <code>${vt.phone}</code> — 📧 <code>${vt.email}</code> • 🌐 ${esc(vt.network || "غير متاح")} (${vt.time || ""})\n`;
     });
   } else {
     text += `ℹ️ لا توجد تفاصيل مصوّتين جدد مسجلة لهذا المتسابق حتى الآن.`;
