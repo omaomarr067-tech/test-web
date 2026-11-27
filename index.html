@@ -557,6 +557,7 @@
     padding: 14px 16px;
     font-size: 13.5px;
     font-weight: 700;
+    line-height: 1.75;
   }
 
   .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
@@ -651,7 +652,7 @@
       <span id="notifStatusTag">مباشر</span>
     </div>
     <div class="hub-body" id="notificationsFeedText">
-      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز والشبكة فوراً.
+      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز والشبكة والذاكرة فوراً.
     </div>
   </div>
 
@@ -661,7 +662,7 @@
       <span>نزاهة وأمان</span>
     </div>
     <div class="hub-body" id="warningsFeedText">
-      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات. عند فتح رابط التصويت يتم توثيق بيانات الجهاز والشبكة لدعم نزاهة المسابقة.
+      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات. عند فتح رابط التصويت يتم توثيق بيانات الجهاز والشبكة والذاكرة لدعم نزاهة المسابقة.
     </div>
   </div>
 </div>
@@ -842,12 +843,12 @@
     </div>
 
     <div class="locked-vault-banner" id="storageQuotaBanner" style="margin-top:10px; border-color:rgba(34,211,238,0.45); color:#cffafe;">
-      💾 جارٍ حساب مساحة الذاكرة المستخدَمة والمتاحة...
+      💾 جارٍ حساب مساحة الذاكرة المستخدَمة والمتاحة وتفصيل الأقسام...
     </div>
 
     <div class="admin-actions">
       <button type="button" class="adm-btn" onclick="checkBotHealth()">📡 فحص الاتصال وإرسال المعلق</button>
-      <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص جاهزية الصفحة</button>
+      <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص جاهزية الصفحة والذاكرة</button>
       <button type="button" class="adm-btn gold" onclick="sendFullLeaderboardReport()">📋 تقرير جميع المتسابقين</button>
       <button type="button" class="adm-btn" onclick="downloadDeviceLogsJson()">📱 تصدير سجل الأجهزة</button>
       <button type="button" class="adm-btn mint" onclick="downloadBackupJson()">⬇️ تصدير نسخة احتياطية</button>
@@ -886,7 +887,7 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v10";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v11";
 const MAX_PARTICIPANTS = 500;
 
 const BOT_VAULT_CODES = {
@@ -1007,6 +1008,14 @@ function saveVaultState() {
   updateStorageQuotaBanner();
 }
 
+function getSectionKb(part) {
+  try {
+    return (new Blob([JSON.stringify(part || [])]).size / 1024).toFixed(2);
+  } catch (e) {
+    return "0.00";
+  }
+}
+
 function getLocalStorageUsageBytes() {
   try {
     const raw = localStorage.getItem(PERSISTENT_DB_KEY) || "";
@@ -1019,9 +1028,14 @@ function getLocalStorageUsageBytes() {
 async function getStorageSummary() {
   const usedBytes = getLocalStorageUsageBytes();
   const usedKb = (usedBytes / 1024).toFixed(2);
-  const assumedLocalLimitBytes = 5 * 1024 * 1024; // ~5 MB حد localStorage الشائع
+  const assumedLocalLimitBytes = 5 * 1024 * 1024;
   const remKb = Math.max(0, (assumedLocalLimitBytes - usedBytes) / 1024).toFixed(1);
+  const remMb = (Number(remKb) / 1024).toFixed(2);
   const pct = Math.min(100, (usedBytes / assumedLocalLimitBytes) * 100).toFixed(2);
+
+  const cKb = getSectionKb(db.c);
+  const logsKb = getSectionKb(db.deviceLogs);
+  const queueKb = getSectionKb(db.queue);
 
   let siteQuotaText = "غير متاح";
   if (navigator.storage && typeof navigator.storage.estimate === "function") {
@@ -1030,7 +1044,7 @@ async function getStorageSummary() {
       if (typeof est.quota === "number" && est.quota > 0) {
         const quotaMb = (est.quota / (1024 * 1024)).toFixed(0);
         const siteUsedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
-        siteQuotaText = `${siteUsedMb} MB / ${quotaMb} MB`;
+        siteQuotaText = `${siteUsedMb} MB مستخدم من ${quotaMb} MB`;
       }
     } catch (e) {}
   }
@@ -1038,9 +1052,20 @@ async function getStorageSummary() {
   return {
     usedKb,
     remKb,
+    remMb,
     pct,
+    cKb,
+    logsKb,
+    queueKb,
     siteQuotaText,
-    textAr: `المستخدم: ${usedKb} KB • المتبقي التقديري (من 5 MB): ${remKb} KB (${pct}%) • حصة الموقع: ${siteQuotaText}`
+    compactText: `المستخدم: ${usedKb} KB | المتبقي: ${remKb} KB (${remMb} MB) من 5 MB (${pct}%) | حصة المتصفح: ${siteQuotaText}`,
+    detailedHtml: [
+      `<strong>💾 تفاصيل ذاكرة التخزين والبيانات:</strong>`,
+      `• <b>إجمالي المستخدم في التخزين المحلي:</b> <code>${usedKb} KB</code> (${pct}% من 5 MB)`,
+      `• <b>المتبقي التقديري:</b> <code>${remKb} KB</code> (حوالي <code>${remMb} MB</code>)`,
+      `• <b>تفصيل حجم الأقسام:</b> المتسابقون والأصوات: <code>${cKb} KB</code> • سجل الأجهزة: <code>${logsKb} KB</code> • المعلّق: <code>${queueKb} KB</code>`,
+      `• <b>حصة المتصفح الإجمالية للموقع:</b> <code>${siteQuotaText}</code>`
+    ].join("<br>")
   };
 }
 
@@ -1048,7 +1073,7 @@ async function updateStorageQuotaBanner() {
   const el = document.getElementById("storageQuotaBanner");
   if (!el) return;
   const info = await getStorageSummary();
-  el.textContent = `💾 ذاكرة السجلات: ${info.textAr}`;
+  el.innerHTML = info.detailedHtml;
 }
 
 function getPageTimingSummary() {
@@ -1266,7 +1291,7 @@ async function collectExpandedDeviceInfo(voteCode = "") {
     rtt,
     saveData,
     timingSummary,
-    storageSummary: storageInfo.textAr,
+    storageSummary: storageInfo.compactText,
     online: nav.onLine ? "متصل" : "غير متصل",
     referrer: document.referrer || "دخول مباشر",
     pageUrl: window.location.href,
@@ -1279,24 +1304,30 @@ async function collectExpandedDeviceInfo(voteCode = "") {
   return baseInfo;
 }
 
-function formatDeviceNetworkSummary(info) {
+function formatStructuredTelemetrySections(info) {
   return (
-`🌐 <b>تفاصيل الشبكة والاتصال:</b>
-• <b>نوع الشبكة:</b> ${esc(info.netType)}
-• <b>مستوى الجيل/الجودة:</b> <code>${esc(info.netEffective)}</code>
-• <b>السرعة التقديرية:</b> <code>${esc(info.downlink)}</code> • <b>زمن الاستجابة:</b> <code>${esc(info.rtt)}</code>
-• <b>توفير البيانات / الحالة:</b> ${esc(info.saveData)} • <b>${esc(info.online)}</b>
-• <b>قياس الأداء:</b> <code>${esc(info.timingSummary)}</code>
-📱 <b>تفاصيل الجهاز والنظام:</b>
-• <b>النوع / الموديل:</b> ${esc(info.deviceKind)} — <code>${esc(info.brandModel)}</code>
-• <b>النظام / المعمارية:</b> ${esc(info.os)} (${esc(info.platform)}) • <code>${esc(info.architecture)}</code>
-• <b>المتصفح / الوضع:</b> ${esc(info.browser)} • ${esc(info.privateMode)}
-• <b>بصمة الجهاز:</b> <code>${esc(info.fingerprint)}</code> (${info.repeatedDevice ? "⚠️ سبق استخدامه في تصويت سابق" : "جديد"})
-• <b>الشاشة / الاتجاه:</b> <code>${esc(info.screenRes)}</code> (متاح: <code>${esc(info.availRes)}</code>، DPR: <code>${esc(info.dpr)}</code>، ألوان: <code>${esc(info.colorDepth)}</code>) • ${esc(info.orientation)}
-• <b>المعالج / الذاكرة / اللمس:</b> <code>${esc(info.cores)}</code> أنوية • <code>${esc(info.memoryGb)}</code> • لمس: <code>${esc(info.touchPoints)}</code>
-• <b>البطارية:</b> ${esc(info.battery)}
-• <b>اللغة / التوقيت:</b> <code>${esc(info.languages)}</code> • <code>${esc(info.timezone)}</code>
-💾 <b>الذاكرة المحلية:</b> ${esc(info.storageSummary)}`
+`1️⃣ <b>الشبكة والاتصال:</b>
+• نوع الشبكة: ${esc(info.netType)}
+• مستوى الجيل/الجودة: <code>${esc(info.netEffective)}</code>
+• السرعة التقديرية: <code>${esc(info.downlink)}</code> • زمن الاستجابة: <code>${esc(info.rtt)}</code>
+• توفير البيانات / الحالة: ${esc(info.saveData)} • <b>${esc(info.online)}</b>
+
+2️⃣ <b>الجهاز والنظام والشاشة:</b>
+• النوع / الموديل: ${esc(info.deviceKind)} — <code>${esc(info.brandModel)}</code>
+• النظام / المعمارية: ${esc(info.os)} (${esc(info.platform)}) • <code>${esc(info.architecture)}</code>
+• المتصفح / الوضع: ${esc(info.browser)} • ${esc(info.privateMode)}
+• الشاشة / الاتجاه: <code>${esc(info.screenRes)}</code> (متاح: <code>${esc(info.availRes)}</code>، DPR: <code>${esc(info.dpr)}</code>، ألوان: <code>${esc(info.colorDepth)}</code>) • ${esc(info.orientation)}
+• المعالج / الذاكرة / اللمس: <code>${esc(info.cores)}</code> أنوية • <code>${esc(info.memoryGb)}</code> • لمس: <code>${esc(info.touchPoints)}</code>
+• البطارية: ${esc(info.battery)}
+• اللغة / التوقيت: <code>${esc(info.languages)}</code> • <code>${esc(info.timezone)}</code>
+
+3️⃣ <b>الأمان والنزاهة:</b>
+• بصمة الجهاز: <code>${esc(info.fingerprint)}</code> (${info.repeatedDevice ? "⚠️ سبق استخدامه في تصويت سابق" : "جديد"})
+• المصدر: ${esc(info.referrer)}
+
+4️⃣ <b>ذاكرة التخزين والأداء:</b>
+• التخزين: ${esc(info.storageSummary)}
+• الأداء: <code>${esc(info.timingSummary)}</code>`
   );
 }
 
@@ -1364,20 +1395,19 @@ async function captureAndDispatchVoteLinkDevice(voteCode) {
   saveVaultState();
 
   const reportText =
-`🔍 <b>تقرير تفصيلي للجهاز والشبكة — فتح رابط التصويت</b>
+`🔍 <b>تقرير فتح رابط التصويت — أمير المترات</b>
 ━━━━━━━━━━━━━━━━━━
 🎟️ <b>رمز المتسابق:</b> <code>${esc(info.voteCode)}</code>
-🔗 <b>المصدر:</b> ${esc(info.referrer)}
-⏰ <b>الوقت:</b> ${esc(info.seenAt)}
+🕒 <b>الوقت:</b> ${esc(info.seenAt)}
 ━━━━━━━━━━━━━━━━━━
-${formatDeviceNetworkSummary(info)}
+${formatStructuredTelemetrySections(info)}
 ━━━━━━━━━━━━━━━━━━
 🧾 <b>User-Agent:</b> <code>${esc(info.userAgent)}</code>`;
 
   const alertItem = { kind: "text", text: reportText };
   const sent = await trySendAlert(alertItem);
   if (!sent) enqueueAlert(alertItem);
-  pushNotification(`تم توثيق الجهاز والشبكة (${info.netType} • ${info.brandModel}) وإرسال التقرير مباشرة.`);
+  pushNotification(`تم توثيق الجهاز والشبكة والذاكرة (${info.netType} • ${info.brandModel}) وإرسال التقرير مباشرة.`);
 }
 
 function initMathChallenge() {
@@ -1653,13 +1683,12 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 🎯 <b>المتسابق:</b> ${target.n} (${target.y || ""})
 🎟️ <b>الرمز:</b> <code>${code}</code>
 🔢 <b>الإجمالي الحالي:</b> <b>${target.v} صوت</b>
-━━━━━━━━━━━━━━━━━━
 🙋‍♂️ <b>المُصوِّت:</b> ${voterName}
 📱 <b>الهاتف:</b> <code>${voterPhone}</code>
 📧 <b>البريد:</b> <code>${voterEmail}</code>
 🕒 <b>الوقت:</b> ${timeNow}
 ━━━━━━━━━━━━━━━━━━
-${formatDeviceNetworkSummary(devInfo)}`;
+${formatStructuredTelemetrySections(devInfo)}`;
 
   const alertItem = { kind: "text", text: textMsg };
   const sent = await trySendAlert(alertItem);
@@ -1771,8 +1800,9 @@ async function scanGitHubSafety() {
     `• بروتوكول HTTPS: ${httpsOk ? "مفعّل ✅" : "غير مفعّل ⚠️"}`,
     `• استضافة GitHub Pages: ${onGhPages ? "نعم ✅" : "لا / محلي"}`,
     `• حالة القناة الأولى: ${cfg.token && cfg.chatId ? "مثبتة ومقفلة ✅" : "بانتظار التثبيت ⚠️"}`,
-    `• الذاكرة: ${st.textAr}`,
-    `• سجلات الأجهزة والشبكات المحفوظة: ${Array.isArray(db.deviceLogs) ? db.deviceLogs.length : 0}`
+    `• الذاكرة المستخدمة: <code>${st.usedKb} KB</code> | المتبقي التقديري: <code>${st.remKb} KB</code> (${st.pct}% من 5 MB)`,
+    `• تفصيل الأقسام: المتسابقون <code>${st.cKb} KB</code> • سجل الأجهزة <code>${st.logsKb} KB</code> • المعلّق <code>${st.queueKb} KB</code>`,
+    `• حصة المتصفح للموقع: <code>${st.siteQuotaText}</code>`
   ].join("<br>"));
 }
 
