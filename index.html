@@ -668,7 +668,6 @@
 
 <main class="page-container">
 
-  <!-- ==================== صفحة التسجيل المستقلة ==================== -->
   <section id="panelRegister" class="view-panel active">
     <div class="hero-banner">
       <div>
@@ -758,7 +757,6 @@
     </div>
   </section>
 
-  <!-- ==================== صفحة التصويت المستقلة ==================== -->
   <section id="panelVote" class="view-panel">
     <div class="hero-banner">
       <div>
@@ -833,7 +831,6 @@
     </div>
   </section>
 
-  <!-- ==================== لوحة الإدارة (دخول برمز الإدارة من أي جوال — القناة مقفلة ولا تُعرض) ==================== -->
   <section id="adminSection">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
       <h2 style="color:#fda4af; margin-bottom:0;">🔐 لوحة الإدارة — متابعة السجلات والتقارير والنسخ الاحتياطي</h2>
@@ -884,20 +881,12 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v7";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v8";
 const MAX_PARTICIPANTS = 500;
 
-/*
-  لتثبيت البوت الأول بشكل غير ظاهر كنص صريح:
-  حوّل التوكن و Chat ID إلى مصفوفة أرقام ASCII ثم أضف 3 لكل حرف/رقم.
-  مثال في وحدة التحكم (Console):
-  const enc = s => [...s].map(ch => ch.charCodeAt(0) + 3);
-  enc("123456:ABC...") -> انسخ الناتج هنا
-  enc("8299163806")     -> انسخ الناتج هنا
-*/
 const BOT_VAULT_CODES = {
-  t: [], // ضع مصفوفة أرقام التوكن المشفر هنا
-  c: []  // ضع مصفوفة أرقام Chat ID المشفر هنا
+  t: [59, 55, 56, 59, 60, 60, 52, 54, 58, 57, 61, 68, 68, 75, 51, 59, 108, 124, 119, 70, 70, 115, 68, 110, 87, 82, 88, 111, 77, 69, 55, 84, 119, 54, 116, 83, 52, 84, 77, 101, 117, 83, 109, 122, 91, 68],
+  c: [59, 53, 60, 60, 52, 57, 54, 59, 51, 57]
 };
 
 let regIdBlob = null;
@@ -1530,7 +1519,6 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   btn.textContent = "🗳️ تأكيد وإرسال الصوت";
 });
 
-/* ===== لوحة الإدارة (دخول برمز الإدارة فقط، بدون كشف أو تعديل القناة) ===== */
 function toggleAdminPanel() {
   if (isAdminActive()) {
     adminSessionOpen = false;
