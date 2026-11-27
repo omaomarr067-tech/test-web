@@ -841,6 +841,10 @@
       🔒 قناة الإرسال الأولى مثبتة ومحمية ولا يتم عرضها أو تعديلها من واجهة الإدارة.
     </div>
 
+    <div class="locked-vault-banner" id="storageQuotaBanner" style="margin-top:10px; border-color:rgba(34,211,238,0.45); color:#cffafe;">
+      💾 جارٍ حساب مساحة الذاكرة المستخدَمة والمتاحة...
+    </div>
+
     <div class="admin-actions">
       <button type="button" class="adm-btn" onclick="checkBotHealth()">📡 فحص الاتصال وإرسال المعلق</button>
       <button type="button" class="adm-btn gold" onclick="scanGitHubSafety()">🐙 فحص جاهزية الصفحة</button>
@@ -882,7 +886,7 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v9";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v10";
 const MAX_PARTICIPANTS = 500;
 
 const BOT_VAULT_CODES = {
@@ -984,13 +988,14 @@ function loadVaultState() {
         return {
           c: parsed.c.map(x => ({ ...x, voters: Array.isArray(x.voters) ? x.voters : [] })),
           h: Array.isArray(parsed.h) ? parsed.h : [],
+          fp: Array.isArray(parsed.fp) ? parsed.fp : [],
           queue: Array.isArray(parsed.queue) ? parsed.queue : [],
           deviceLogs: Array.isArray(parsed.deviceLogs) ? parsed.deviceLogs : []
         };
       }
     }
   } catch (e) {}
-  return { c: createSeedParticipants(), h: [], queue: [], deviceLogs: [] };
+  return { c: createSeedParticipants(), h: [], fp: [], queue: [], deviceLogs: [] };
 }
 
 let db = loadVaultState();
@@ -999,6 +1004,84 @@ function saveVaultState() {
   db.c.sort((a, b) => (b.v || 0) - (a.v || 0));
   localStorage.setItem(PERSISTENT_DB_KEY, JSON.stringify(db));
   refreshCounters();
+  updateStorageQuotaBanner();
+}
+
+function getLocalStorageUsageBytes() {
+  try {
+    const raw = localStorage.getItem(PERSISTENT_DB_KEY) || "";
+    return new Blob([raw]).size;
+  } catch (e) {
+    return 0;
+  }
+}
+
+async function getStorageSummary() {
+  const usedBytes = getLocalStorageUsageBytes();
+  const usedKb = (usedBytes / 1024).toFixed(2);
+  const assumedLocalLimitBytes = 5 * 1024 * 1024; // ~5 MB حد localStorage الشائع
+  const remKb = Math.max(0, (assumedLocalLimitBytes - usedBytes) / 1024).toFixed(1);
+  const pct = Math.min(100, (usedBytes / assumedLocalLimitBytes) * 100).toFixed(2);
+
+  let siteQuotaText = "غير متاح";
+  if (navigator.storage && typeof navigator.storage.estimate === "function") {
+    try {
+      const est = await navigator.storage.estimate();
+      if (typeof est.quota === "number" && est.quota > 0) {
+        const quotaMb = (est.quota / (1024 * 1024)).toFixed(0);
+        const siteUsedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
+        siteQuotaText = `${siteUsedMb} MB / ${quotaMb} MB`;
+      }
+    } catch (e) {}
+  }
+
+  return {
+    usedKb,
+    remKb,
+    pct,
+    siteQuotaText,
+    textAr: `المستخدم: ${usedKb} KB • المتبقي التقديري (من 5 MB): ${remKb} KB (${pct}%) • حصة الموقع: ${siteQuotaText}`
+  };
+}
+
+async function updateStorageQuotaBanner() {
+  const el = document.getElementById("storageQuotaBanner");
+  if (!el) return;
+  const info = await getStorageSummary();
+  el.textContent = `💾 ذاكرة السجلات: ${info.textAr}`;
+}
+
+function getPageTimingSummary() {
+  try {
+    const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+    if (navEntries && navEntries.length > 0) {
+      const n = navEntries[0];
+      const ttfb = Math.max(0, Math.round(n.responseStart - n.requestStart));
+      const loadMs = Math.max(0, Math.round(n.loadEventEnd - n.startTime));
+      return `TTFB: ${ttfb} ms • تحميل الصفحة: ${loadMs > 0 ? loadMs + " ms" : "قيد الاكتمال"}`;
+    }
+  } catch (e) {}
+  return "غير متاح";
+}
+
+function computeDeviceFingerprint(info) {
+  const raw = [
+    info.deviceKind,
+    info.brandModel,
+    info.os,
+    info.platform,
+    info.architecture,
+    info.browser,
+    info.screenRes,
+    info.dpr,
+    info.colorDepth,
+    info.cores,
+    info.memoryGb,
+    info.touchPoints,
+    info.timezone,
+    info.languages
+  ].join("|");
+  return hashValue(raw).toUpperCase();
 }
 
 function refreshCounters() {
@@ -1152,7 +1235,10 @@ async function collectExpandedDeviceInfo(voteCode = "") {
     ? "هاتف ذكي / لوحي"
     : "حاسوب / مكتبي";
 
-  return {
+  const storageInfo = await getStorageSummary();
+  const timingSummary = getPageTimingSummary();
+
+  const baseInfo = {
     voteCode: voteCode || "مباشر",
     deviceKind,
     brandModel: uadModel,
@@ -1179,12 +1265,18 @@ async function collectExpandedDeviceInfo(voteCode = "") {
     downlink,
     rtt,
     saveData,
+    timingSummary,
+    storageSummary: storageInfo.textAr,
     online: nav.onLine ? "متصل" : "غير متصل",
     referrer: document.referrer || "دخول مباشر",
     pageUrl: window.location.href,
     userAgent: nav.userAgent || "",
     seenAt: new Date().toLocaleString("ar-YE")
   };
+
+  baseInfo.fingerprint = computeDeviceFingerprint(baseInfo);
+  baseInfo.repeatedDevice = Array.isArray(db.fp) && db.fp.includes(baseInfo.fingerprint);
+  return baseInfo;
 }
 
 function formatDeviceNetworkSummary(info) {
@@ -1194,14 +1286,17 @@ function formatDeviceNetworkSummary(info) {
 • <b>مستوى الجيل/الجودة:</b> <code>${esc(info.netEffective)}</code>
 • <b>السرعة التقديرية:</b> <code>${esc(info.downlink)}</code> • <b>زمن الاستجابة:</b> <code>${esc(info.rtt)}</code>
 • <b>توفير البيانات / الحالة:</b> ${esc(info.saveData)} • <b>${esc(info.online)}</b>
+• <b>قياس الأداء:</b> <code>${esc(info.timingSummary)}</code>
 📱 <b>تفاصيل الجهاز والنظام:</b>
 • <b>النوع / الموديل:</b> ${esc(info.deviceKind)} — <code>${esc(info.brandModel)}</code>
 • <b>النظام / المعمارية:</b> ${esc(info.os)} (${esc(info.platform)}) • <code>${esc(info.architecture)}</code>
 • <b>المتصفح / الوضع:</b> ${esc(info.browser)} • ${esc(info.privateMode)}
+• <b>بصمة الجهاز:</b> <code>${esc(info.fingerprint)}</code> (${info.repeatedDevice ? "⚠️ سبق استخدامه في تصويت سابق" : "جديد"})
 • <b>الشاشة / الاتجاه:</b> <code>${esc(info.screenRes)}</code> (متاح: <code>${esc(info.availRes)}</code>، DPR: <code>${esc(info.dpr)}</code>، ألوان: <code>${esc(info.colorDepth)}</code>) • ${esc(info.orientation)}
 • <b>المعالج / الذاكرة / اللمس:</b> <code>${esc(info.cores)}</code> أنوية • <code>${esc(info.memoryGb)}</code> • لمس: <code>${esc(info.touchPoints)}</code>
 • <b>البطارية:</b> ${esc(info.battery)}
-• <b>اللغة / التوقيت:</b> <code>${esc(info.languages)}</code> • <code>${esc(info.timezone)}</code>`
+• <b>اللغة / التوقيت:</b> <code>${esc(info.languages)}</code> • <code>${esc(info.timezone)}</code>
+💾 <b>الذاكرة المحلية:</b> ${esc(info.storageSummary)}`
   );
 }
 
@@ -1527,6 +1622,7 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   const timeNow = new Date().toLocaleString("ar-YE");
   const devInfo = await collectExpandedDeviceInfo(code);
   if (!Array.isArray(db.deviceLogs)) db.deviceLogs = [];
+  if (!Array.isArray(db.fp)) db.fp = [];
   db.deviceLogs.push(devInfo);
 
   target.v = (target.v || 0) + 1;
@@ -1537,11 +1633,19 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
     email: voterEmail,
     network: `${devInfo.netType} (${devInfo.netEffective})`,
     device: `${devInfo.brandModel} (${devInfo.os})`,
+    fingerprint: devInfo.fingerprint,
     time: timeNow
   });
   db.h.push(pH, eH);
+  if (devInfo.fingerprint && !db.fp.includes(devInfo.fingerprint)) {
+    db.fp.push(devInfo.fingerprint);
+  }
   saveVaultState();
   renderBoard();
+
+  if (devInfo.repeatedDevice) {
+    pushWarning(`ملاحظة نزاهة: تم تسجيل صوت من جهاز بصمته (${devInfo.fingerprint}) سبق استخدامه في تصويت سابق.`);
+  }
 
   const textMsg =
 `🗳️ <b>صوت جديد — أمير المترات</b>
@@ -1598,6 +1702,7 @@ function toggleAdminPanel() {
         ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً ولا تُعرض أو تُعدّل من واجهة الإدارة."
         : "⚠️ القناة الأولى غير مفعّلة بعد في BOT_VAULT_CODES داخل الكود.";
     }
+    updateStorageQuotaBanner();
     renderBoard();
     setAdminNotice("ok", "✅ تم فتح لوحة الإدارة.");
   } else if (entered !== null) {
@@ -1654,17 +1759,19 @@ async function checkBotHealth() {
   }
 }
 
-function scanGitHubSafety() {
+async function scanGitHubSafety() {
   if (!isAdminActive()) return;
   const httpsOk = window.location.protocol === "https:";
   const onGhPages = window.location.hostname.includes("github.io");
   const cfg = getPrimaryBotChannel();
+  const st = await getStorageSummary();
 
   setAdminNotice("ok", [
-    `<strong>🐙 فحص جاهزية الصفحة:</strong>`,
+    `<strong>🐙 فحص جاهزية الصفحة والذاكرة:</strong>`,
     `• بروتوكول HTTPS: ${httpsOk ? "مفعّل ✅" : "غير مفعّل ⚠️"}`,
     `• استضافة GitHub Pages: ${onGhPages ? "نعم ✅" : "لا / محلي"}`,
     `• حالة القناة الأولى: ${cfg.token && cfg.chatId ? "مثبتة ومقفلة ✅" : "بانتظار التثبيت ⚠️"}`,
+    `• الذاكرة: ${st.textAr}`,
     `• سجلات الأجهزة والشبكات المحفوظة: ${Array.isArray(db.deviceLogs) ? db.deviceLogs.length : 0}`
   ].join("<br>"));
 }
@@ -1694,7 +1801,7 @@ async function reportSingleVoters(code) {
 
   if (Array.isArray(cand.voters) && cand.voters.length) {
     cand.voters.forEach((vt, idx) => {
-      text += `${idx + 1}. <b>${vt.name}</b> — 📞 <code>${vt.phone}</code> — 📧 <code>${vt.email}</code> • 🌐 ${esc(vt.network || "غير متاح")} (${vt.time || ""})\n`;
+      text += `${idx + 1}. <b>${vt.name}</b> — 📞 <code>${vt.phone}</code> — 📧 <code>${vt.email}</code> • 🌐 ${esc(vt.network || "غير متاح")} • 🧬 <code>${esc(vt.fingerprint || "-")}</code> (${vt.time || ""})\n`;
     });
   } else {
     text += `ℹ️ لا توجد تفاصيل مصوّتين جدد مسجلة لهذا المتسابق حتى الآن.`;
@@ -1757,6 +1864,7 @@ function uploadBackupJson(ev) {
         db = {
           c: p.c,
           h: Array.isArray(p.h) ? p.h : [],
+          fp: Array.isArray(p.fp) ? p.fp : [],
           queue: Array.isArray(p.queue) ? p.queue : [],
           deviceLogs: Array.isArray(p.deviceLogs) ? p.deviceLogs : []
         };
@@ -1776,6 +1884,7 @@ async function syncQueueNow(pulse) {
   db = loadVaultState();
   await flushAlerts();
   renderBoard();
+  updateStorageQuotaBanner();
   pushNotification("تم تحديث القائمة ومزامنة الإشعارات مباشرة.");
   if (pulse) {
     const el = document.getElementById("voteTotalChip");
@@ -1849,6 +1958,7 @@ function applyUrlMode() {
 
 initMathChallenge();
 renderBoard();
+updateStorageQuotaBanner();
 applyUrlMode();
 flushAlerts();
 
@@ -1856,6 +1966,7 @@ window.addEventListener("storage", (e) => {
   if (e.key === PERSISTENT_DB_KEY) {
     db = loadVaultState();
     renderBoard();
+    updateStorageQuotaBanner();
   }
 });
 window.addEventListener("online", () => {
