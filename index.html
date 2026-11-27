@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أمير المترات | المعرض العصري والتصويت السحابي المباشر على متر فلينج</title>
+<title>أمير المترات | بوابة التسجيل والتصويت المباشر على متر فلينج</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
     --surface-light: #111d3b;
     --border: #1e294b;
     --primary: #38bdf8;
-    --primary-glow: rgba(56, 189, 248, 0.4);
+    --primary-glow: rgba(56, 189, 248, 0.35);
     --gold: #f59e0b;
     --gold-bright: #fbbf24;
-    --gold-glow: rgba(245, 158, 11, 0.35);
+    --gold-glow: rgba(245, 158, 11, 0.3);
     --cyan: #06b6d4;
     --danger: #ef4444;
     --success: #10b981;
@@ -27,7 +27,7 @@
     --grad-tech: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #f59e0b 100%);
     --grad-gold: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     --grad-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    --grad-glass: linear-gradient(145deg, rgba(17, 29, 59, 0.9), rgba(11, 19, 41, 0.95));
+    --grad-glass: linear-gradient(145deg, rgba(17, 29, 59, 0.92), rgba(11, 19, 41, 0.96));
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
@@ -35,7 +35,7 @@
 
   body {
     background-color: var(--bg-dark);
-    background-image: 
+    background-image:
       radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
       radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
       radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 55%);
@@ -44,7 +44,7 @@
     overflow-x: hidden;
   }
 
-  /* ===== نافذة التنبيه الفورية ===== */
+  /* ===== نافذة الترحيب والاختيار الواضح ===== */
   #promoModal {
     position: fixed; inset: 0;
     background: rgba(3, 7, 18, 0.88);
@@ -52,11 +52,11 @@
     z-index: 9999;
     display: flex; align-items: center; justify-content: center;
     padding: 20px;
-    animation: fadeInModal 0.3s ease forwards;
+    animation: fadeInModal 0.25s ease forwards;
   }
 
   @keyframes fadeInModal {
-    from { opacity: 0; transform: scale(0.94); }
+    from { opacity: 0; transform: scale(0.95); }
     to { opacity: 1; transform: scale(1); }
   }
 
@@ -64,29 +64,29 @@
     background: linear-gradient(160deg, #162242 0%, #0b1329 100%);
     border: 2px solid var(--gold);
     border-radius: 32px;
-    padding: 35px 25px;
-    max-width: 480px; width: 100%;
+    padding: 34px 24px;
+    max-width: 490px; width: 100%;
     text-align: center;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 45px rgba(245,158,11,0.35);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 45px rgba(245,158,11,0.3);
   }
 
   .modal-badge {
     display: inline-block;
     background: var(--grad-gold);
     color: #030712;
-    font-weight: 900; font-size: 14px;
-    padding: 6px 20px; border-radius: 30px;
-    margin-bottom: 16px;
+    font-weight: 900; font-size: 13.5px;
+    padding: 6px 18px; border-radius: 30px;
+    margin-bottom: 14px;
   }
 
-  .modal-box h2 { font-size: 26px; font-weight: 900; color: var(--gold-bright); margin-bottom: 12px; line-height: 1.3; }
-  .modal-box p { color: #cbd5e1; font-size: 15px; margin-bottom: 24px; }
+  .modal-box h2 { font-size: 25px; font-weight: 900; color: var(--gold-bright); margin-bottom: 10px; line-height: 1.35; }
+  .modal-box p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 22px; }
   .modal-actions { display: flex; flex-direction: column; gap: 10px; }
 
   .modal-btn {
     background: var(--grad-tech); color: #fff;
-    font-weight: 900; font-size: 16px;
-    padding: 14px 28px; border-radius: 50px;
+    font-weight: 900; font-size: 15.5px;
+    padding: 14px 24px; border-radius: 50px;
     border: none; cursor: pointer; width: 100%;
     box-shadow: 0 10px 25px var(--primary-glow);
     transition: 0.2s;
@@ -101,70 +101,97 @@
 
   /* ===== الشريط العلوي ===== */
   .navbar {
-    position: sticky; top: 15px; z-index: 1000;
-    max-width: 1100px; margin: 0 auto; padding: 0 15px;
+    position: sticky; top: 14px; z-index: 1000;
+    max-width: 1120px; margin: 0 auto; padding: 0 15px;
   }
 
   .nav-box {
-    background: rgba(11, 19, 41, 0.88);
-    backdrop-filter: blur(25px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 60px; padding: 12px 28px;
+    background: rgba(11, 19, 41, 0.9);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 60px; padding: 12px 24px;
     display: flex; align-items: center; justify-content: space-between;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
     flex-wrap: wrap; gap: 12px;
   }
 
   .brand-logo {
-    font-size: 23px; font-weight: 900;
+    font-size: 22px; font-weight: 900;
     background: linear-gradient(90deg, #ffffff, var(--cyan));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
 
-  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .nav-links a {
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-links a, .nav-links button.nav-admin-trigger {
     text-decoration: none; color: var(--text-muted);
-    font-size: 14px; font-weight: 700;
-    padding: 8px 16px; border-radius: 30px; transition: 0.2s;
+    font-size: 13.5px; font-weight: 800;
+    padding: 8px 15px; border-radius: 30px; transition: 0.2s;
+    background: transparent; border: none; cursor: pointer;
   }
-  .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-  .nav-links a.cta-pill { background: var(--grad-tech); color: #fff; }
+  .nav-links a:hover, .nav-links button.nav-admin-trigger:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
   .nav-links a.vote-pill { background: var(--grad-gold); color: #030712; font-weight: 900; }
+  .nav-links a.cta-pill { background: var(--grad-tech); color: #fff; }
+  .nav-links button.nav-admin-trigger {
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: var(--gold-bright);
+    background: rgba(245, 158, 11, 0.1);
+  }
 
-  /* ===== الهيدر والأقسام ===== */
-  header { max-width: 1100px; margin: 35px auto 0; padding: 40px 20px 50px; text-align: center; }
+  /* ===== الهيدر ===== */
+  header { max-width: 1120px; margin: 32px auto 0; padding: 36px 20px 40px; text-align: center; }
   .store-badge {
     display: inline-flex; align-items: center; gap: 10px;
     background: rgba(56, 189, 248, 0.12);
     border: 1px solid rgba(56, 189, 248, 0.4);
-    color: var(--cyan); padding: 8px 25px; border-radius: 50px;
-    font-size: 15px; font-weight: 800; margin-bottom: 20px;
+    color: var(--cyan); padding: 8px 24px; border-radius: 50px;
+    font-size: 14.5px; font-weight: 800; margin-bottom: 18px;
   }
-  header h1 { font-size: 46px; font-weight: 900; line-height: 1.25; margin-bottom: 15px; }
+  header h1 { font-size: 44px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
   header h1 span { background: var(--grad-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  header p.subtitle { color: var(--text-muted); font-size: 17.5px; max-width: 750px; margin: 0 auto 25px; }
+  header p.subtitle { color: var(--text-muted); font-size: 17px; max-width: 780px; margin: 0 auto 24px; }
 
-  section { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
-  .section-head { text-align: center; margin-bottom: 35px; }
-  .section-head .sub { color: var(--cyan); font-size: 14px; font-weight: 800; display: block; margin-bottom: 6px; letter-spacing: 2px; }
-  .section-head h2 { font-size: 34px; font-weight: 900; color: #fff; }
+  .mode-switch-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px; max-width: 820px; margin: 0 auto;
+  }
+  .mode-card {
+    background: var(--grad-glass);
+    border: 1.5px solid var(--border);
+    border-radius: 22px; padding: 20px;
+    text-align: right; transition: 0.2s;
+  }
+  .mode-card.vote-card { border-color: rgba(245, 158, 11, 0.65); }
+  .mode-card.reg-card { border-color: rgba(56, 189, 248, 0.65); }
+  .mode-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; color: #fff; }
+  .mode-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .mode-card a {
+    display: inline-block; text-decoration: none; font-size: 13px; font-weight: 900;
+    padding: 7px 16px; border-radius: 12px;
+  }
+  .mode-card.vote-card a { background: var(--grad-gold); color: #030712; }
+  .mode-card.reg-card a { background: var(--grad-tech); color: #fff; }
 
-  /* ===== بوابة التصويت المباشر ===== */
+  section { max-width: 1120px; margin: 55px auto; padding: 0 20px; }
+  .section-head { text-align: center; margin-bottom: 30px; }
+  .section-head .sub { color: var(--cyan); font-size: 13.5px; font-weight: 800; display: block; margin-bottom: 6px; letter-spacing: 1.5px; }
+  .section-head h2 { font-size: 32px; font-weight: 900; color: #fff; }
+
+  /* ===== خانة التصويت المستقلة ===== */
   .voting-section-box {
     background: linear-gradient(155deg, #121f3d 0%, #091124 100%);
     border: 2px solid var(--gold);
-    border-radius: 35px; padding: 40px 32px;
-    box-shadow: 0 30px 70px rgba(245, 158, 11, 0.18);
+    border-radius: 34px; padding: 36px 28px;
+    box-shadow: 0 30px 70px rgba(245, 158, 11, 0.16);
   }
 
   .live-status-bar {
     display: flex; justify-content: center; align-items: center; gap: 12px;
-    flex-wrap: wrap; margin-bottom: 25px;
+    flex-wrap: wrap; margin-bottom: 22px;
   }
 
   .live-pill {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(16, 185, 129, 0.15);
+    background: rgba(16, 185, 129, 0.14);
     border: 1px solid var(--success);
     color: #6ee7b7; padding: 7px 18px; border-radius: 50px;
     font-size: 13px; font-weight: 800; transition: transform 0.2s ease;
@@ -183,17 +210,17 @@
   }
 
   .vote-grid {
-    display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start;
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; align-items: start;
   }
 
   .vote-card-panel {
-    background: rgba(5, 11, 26, 0.88);
+    background: rgba(5, 11, 26, 0.9);
     border: 1.5px solid var(--border);
-    border-radius: 24px; padding: 26px;
+    border-radius: 24px; padding: 24px;
   }
 
-  .vote-card-panel h3 { color: var(--gold-bright); font-size: 21px; font-weight: 900; margin-bottom: 8px; }
-  .vote-card-panel p.desc { color: var(--text-muted); font-size: 13.5px; margin-bottom: 18px; }
+  .vote-card-panel h3 { color: var(--gold-bright); font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+  .vote-card-panel p.desc { color: var(--text-muted); font-size: 13.5px; margin-bottom: 16px; }
 
   .direct-invite-banner {
     display: none;
@@ -222,13 +249,13 @@
 
   .leaderboard-list {
     display: flex; flex-direction: column; gap: 11px;
-    max-height: 540px; overflow-y: auto; padding-left: 4px;
+    max-height: 520px; overflow-y: auto; padding-left: 4px;
   }
 
   .leader-item {
     background: rgba(17, 29, 59, 0.85);
     border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 18px; padding: 14px 18px;
+    border-radius: 18px; padding: 14px 16px;
     display: flex; align-items: center; justify-content: space-between;
     gap: 12px; transition: 0.2s;
   }
@@ -248,27 +275,40 @@
   }
   .leader-item.top-1 .rank-badge { background: var(--grad-gold); color: #030712; border: none; }
 
-  .leader-name { font-weight: 800; font-size: 15.5px; color: #fff; }
+  .leader-name { font-weight: 800; font-size: 15px; color: #fff; }
   .leader-meta { font-size: 12px; color: var(--text-muted); }
   .leader-code { color: var(--gold-bright); font-weight: 800; direction: ltr; display: inline-block; }
 
   .vote-count-pill {
     background: rgba(56, 189, 248, 0.15);
     border: 1px solid var(--cyan);
-    color: var(--cyan); padding: 5px 14px; border-radius: 30px;
-    font-weight: 900; font-size: 14px; white-space: nowrap;
+    color: var(--cyan); padding: 5px 13px; border-radius: 30px;
+    font-weight: 900; font-size: 13.5px; white-space: nowrap;
   }
 
   .quick-vote-btn {
     background: var(--grad-green); color: #030712;
-    border: none; padding: 6px 15px; border-radius: 12px;
-    font-weight: 900; font-size: 12.5px; cursor: pointer;
+    border: none; padding: 6px 14px; border-radius: 12px;
+    font-weight: 900; font-size: 12px; cursor: pointer;
     margin-top: 5px; transition: 0.2s;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
   }
-  .quick-vote-btn:hover { transform: scale(1.06); background: var(--green-bright); }
+  .quick-vote-btn:hover { transform: scale(1.05); background: var(--green-bright); }
 
-  /* إخفاء تام لعناصر الإدارة عن العامة حتى يتم تفعيل وضع الإدارة بالرمز السري */
+  /* ===== عزل وحماية لوحة الإدارة تماماً عن العامة ===== */
+  #adminDashboardPanel {
+    display: none;
+    margin-top: 24px;
+    background: linear-gradient(160deg, #0c1936 0%, #050c1d 100%);
+    border: 2px solid var(--cyan);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  }
+  body.admin-mode #adminDashboardPanel {
+    display: block;
+  }
+
   .admin-only-control {
     display: none !important;
   }
@@ -295,6 +335,34 @@
     font-size: 11px; font-weight: 800; cursor: pointer;
   }
 
+  .admin-config-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 16px;
+  }
+  .admin-tools-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .admin-tool-btn {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid var(--cyan);
+    color: #e2e8f0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .admin-tool-btn.gold {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+  .admin-tool-btn.green {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: var(--success);
+    color: #6ee7b7;
+  }
+
   .store-thanks-card {
     display: none;
     margin-top: 18px;
@@ -305,43 +373,29 @@
     text-align: center;
     animation: fadeInModal 0.3s ease forwards;
   }
-  .store-thanks-card h4 {
-    color: #6ee7b7;
-    font-size: 19px;
-    font-weight: 900;
-    margin-bottom: 6px;
-  }
-  .store-thanks-card p {
-    color: #e2e8f0;
-    font-size: 14px;
-    line-height: 1.7;
-  }
+  .store-thanks-card h4 { color: #6ee7b7; font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .store-thanks-card p { color: #e2e8f0; font-size: 13.5px; line-height: 1.7; }
   .store-thanks-brand {
-    display: inline-block;
-    margin-top: 10px;
-    background: var(--grad-gold);
-    color: #030712;
-    font-weight: 900;
-    font-size: 13px;
-    padding: 5px 16px;
-    border-radius: 30px;
+    display: inline-block; margin-top: 10px;
+    background: var(--grad-gold); color: #030712;
+    font-weight: 900; font-size: 12.5px; padding: 5px 16px; border-radius: 30px;
   }
 
-  /* ===== نماذج الإدخال ===== */
+  /* ===== خانة التسجيل المستقلة ===== */
   .form-container {
     background: var(--grad-glass);
-    border: 2px solid rgba(56, 189, 248, 0.4);
-    border-radius: 35px; padding: 42px;
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    border-radius: 34px; padding: 38px 28px;
     box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75);
   }
 
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
   .field.full { grid-column: 1 / -1; }
   .field { margin-bottom: 14px; }
   .field label { display: block; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; font-size: 13.5px; }
 
   .field input, .field select, .field textarea {
-    width: 100%; padding: 14px 16px;
+    width: 100%; padding: 13px 16px;
     border: 1.5px solid var(--border); border-radius: 15px;
     font-size: 14.5px; background: #050b1a; color: #fff; transition: 0.2s;
   }
@@ -349,14 +403,7 @@
     outline: none; border-color: var(--cyan);
     box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
   }
-  .field textarea { min-height: 90px; resize: vertical; }
-
-  .password-wrap { position: relative; }
-  .toggle-pass {
-    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; color: var(--text-muted);
-    cursor: pointer; font-size: 13px; font-weight: 700;
-  }
+  .field textarea { min-height: 85px; resize: vertical; }
 
   .warning-notice {
     background: rgba(239, 68, 68, 0.12);
@@ -375,8 +422,8 @@
   .upload-box:hover { border-color: var(--gold); }
   .upload-box input[type="file"] { display: none; }
   .upload-label { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
-  .upload-icon { font-size: 32px; }
-  .upload-text { font-weight: 800; font-size: 14.5px; color: var(--gold-bright); }
+  .upload-icon { font-size: 30px; }
+  .upload-text { font-weight: 800; font-size: 14px; color: var(--gold-bright); }
   .upload-sub { font-size: 12px; color: var(--text-muted); }
 
   .preview-img {
@@ -386,10 +433,10 @@
   }
 
   .btn-enter {
-    width: 100%; margin-top: 14px; padding: 17px;
+    width: 100%; margin-top: 12px; padding: 16px;
     border: none; border-radius: 18px;
     background: var(--grad-tech); color: #fff;
-    font-size: 19px; font-weight: 900; cursor: pointer;
+    font-size: 18px; font-weight: 900; cursor: pointer;
     box-shadow: 0 14px 35px var(--primary-glow); transition: 0.2s;
   }
   .btn-enter.gold-btn { background: var(--grad-gold); color: #030712; box-shadow: 0 14px 35px var(--gold-glow); }
@@ -397,91 +444,85 @@
   .btn-enter:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .msg {
-    display: none; margin-top: 16px; padding: 15px;
-    border-radius: 15px; text-align: center; font-weight: 700; font-size: 14px;
+    display: none; margin-top: 14px; padding: 14px;
+    border-radius: 15px; text-align: center; font-weight: 700; font-size: 13.5px;
   }
   .err { display: block; background: rgba(239, 35, 60, 0.18); color: #ff8fa3; border: 1px solid #ef233c; }
   .ok-msg { display: block; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid var(--success); }
 
   #ticketBox {
-    display: none; text-align: center; padding: 40px 22px;
+    display: none; text-align: center; padding: 36px 20px;
     background: linear-gradient(145deg, #062338 0%, #030d1a 100%);
     border: 2px dashed var(--cyan); border-radius: 30px;
   }
   .ticket-code {
     display: inline-block; background: rgba(245, 158, 11, 0.15);
     border: 2px solid var(--gold); color: var(--gold);
-    font-size: 32px; font-weight: 900; padding: 12px 36px;
-    border-radius: 20px; margin: 14px 0; letter-spacing: 3px; direction: ltr;
+    font-size: 30px; font-weight: 900; padding: 10px 32px;
+    border-radius: 20px; margin: 12px 0; letter-spacing: 3px; direction: ltr;
   }
   .share-message-preview {
     background: rgba(5, 11, 26, 0.95);
     border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #e2e8f0;
-    padding: 18px;
-    border-radius: 18px;
-    font-size: 14px;
-    line-height: 1.85;
-    text-align: right;
-    white-space: pre-line;
-    margin: 14px auto;
-    max-width: 600px;
+    color: #e2e8f0; padding: 16px; border-radius: 18px;
+    font-size: 13.5px; line-height: 1.85; text-align: right;
+    white-space: pre-line; margin: 14px auto; max-width: 600px;
   }
   .copy-share-btn {
     background: var(--grad-gold); color: #030712;
-    border: none; padding: 13px 28px; border-radius: 50px;
-    font-weight: 900; font-size: 15.5px; cursor: pointer; margin-top: 8px;
+    border: none; padding: 12px 26px; border-radius: 50px;
+    font-weight: 900; font-size: 15px; cursor: pointer; margin-top: 8px;
   }
 
-  .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
   .cat-card {
     background: var(--grad-glass); border: 1px solid var(--border);
-    border-radius: 24px; padding: 26px 20px; text-align: center; transition: 0.2s;
+    border-radius: 24px; padding: 24px 18px; text-align: center; transition: 0.2s;
   }
-  .cat-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
+  .cat-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
   .cat-card.featured { border: 2px solid rgba(245, 158, 11, 0.7); }
-  .cat-icon { font-size: 46px; margin-bottom: 12px; display: block; }
-  .cat-card h3 { font-size: 20px; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px; }
-  .cat-card p { font-size: 13.5px; color: var(--text-muted); }
+  .cat-icon { font-size: 44px; margin-bottom: 10px; display: block; }
+  .cat-card h3 { font-size: 19px; font-weight: 800; color: var(--gold-bright); margin-bottom: 6px; }
+  .cat-card p { font-size: 13px; color: var(--text-muted); }
 
   .location-strip {
     background: var(--grad-glass); border: 1px solid var(--border);
-    border-radius: 28px; padding: 30px;
+    border-radius: 28px; padding: 28px;
     display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 20px;
+    flex-wrap: wrap; gap: 18px;
   }
-  .loc-text h3 { color: var(--gold); font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .loc-text h3 { color: var(--gold); font-size: 21px; font-weight: 900; margin-bottom: 4px; }
   .phones-list { display: flex; gap: 12px; flex-wrap: wrap; }
   .phone-link {
     background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold);
     color: var(--gold-bright); text-decoration: none;
-    padding: 11px 22px; border-radius: 15px; font-weight: 800; direction: ltr;
+    padding: 10px 20px; border-radius: 15px; font-weight: 800; direction: ltr;
   }
 
   footer {
     background: #02050c; border-top: 1px solid #161b26;
-    text-align: center; padding: 45px 20px; margin-top: 70px; color: var(--text-muted);
+    text-align: center; padding: 40px 20px; margin-top: 65px; color: var(--text-muted);
   }
-  footer h3 { color: var(--gold); font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+  footer h3 { color: var(--gold); font-size: 23px; font-weight: 900; margin-bottom: 6px; }
 
   @media (max-width: 860px) {
     .vote-grid { grid-template-columns: 1fr; }
     header h1 { font-size: 32px; }
-    .form-container, .voting-section-box { padding: 26px 16px; }
+    .form-container, .voting-section-box { padding: 24px 16px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ===== نافذة التنبيه الفورية ===== -->
+<!-- ===== نافذة الاختيار الواضحة ===== -->
 <div id="promoModal">
   <div class="modal-box">
-    <div class="modal-badge">🔥 مسابقة السحب والتصويت المباشر</div>
-    <h2>اربح "متر فلينج" زيرو مجاناً بتصويت الجمهور!</h2>
-    <p>أهلاً بك في <strong>متجر أمير المترات</strong>. سجّل كمتسابق واحصل على <strong>رسالة ورابط تصويت جاهز للمشاركة</strong>، أو ادخل الآن للتصويت ومشاهدة النتائج الحية لحظة بلحظة!</p>
+    <div class="modal-badge">🏍️ متجر أمير المترات — مسابقة متر فلينج</div>
+    <h2>اختر وجهتك بوضوح دون خلط!</h2>
+    <p>فصلنا تماماً بين <strong>خانة التصويت</strong> للمصوّتين و<strong>خانة التسجيل</strong> للمتسابقين، مع حفظ دائم للسجلات حتى لو انقطع الإنترنت أو أُغلق البوت.</p>
     <div class="modal-actions">
-      <button class="modal-btn" onclick="goToSection('register')">🎟️ سجّل كمتسابق واحصل على رابطك</button>
-      <button class="modal-btn secondary" onclick="goToSection('voting')">🗳️ مشاهدة التصويت المباشر والتصويت</button>
+      <button class="modal-btn secondary" onclick="goToSection('voting')">🗳️ الدخول إلى خانة التصويت</button>
+      <button class="modal-btn" onclick="goToSection('register')">🎟️ الدخول إلى خانة التسجيل</button>
     </div>
   </div>
 </div>
@@ -491,55 +532,70 @@
   <div class="nav-box">
     <div class="brand-logo">🏍️ أمير المترات</div>
     <div class="nav-links">
-      <a href="#voting" class="vote-pill">🗳️ التصويت المباشر</a>
-      <a href="#register" class="cta-pill">🎟️ تسجيل متسابق</a>
+      <a href="#voting" class="vote-pill">🗳️ خانة التصويت</a>
+      <a href="#register" class="cta-pill">🎟️ خانة التسجيل</a>
       <a href="#models">المترات</a>
       <a href="#location">الموقع</a>
+      <button type="button" class="nav-admin-trigger" onclick="toggleAdminMode()">🔐 لوحة الإدارة</button>
     </div>
   </div>
 </div>
 
-<!-- ===== الهيدر ===== -->
+<!-- ===== الهيدر وبطاقات الفصل الواضح ===== -->
 <header>
   <div class="store-badge">🏆 المعرض العصري الأول للدراجات النارية في القاعدة</div>
-  <h1>متجر <span>أمير المترات</span><br>ساحة المنافسة الحية والتصويت المباشر على فلينج!</h1>
-  <p class="subtitle">تصويت مفتوح لجميع الأجهزة مع إرسال فوري للبيانات والوثائق دون تأخير، وسعة مفتوحة للمتسابقين حتى 500 متسابق.</p>
+  <h1>متجر <span>أمير المترات</span><br>منصة مستقلة للتسجيل والتصويت على متر فلينج</h1>
+  <p class="subtitle">كل مسار مستقل بذاته: التصويت في خانته المخصصة والتسجيل في خانته المخصصة، مع حفظ دائم للبيانات وإشعارات عند توفر التوكن والاتصال.</p>
+
+  <div class="mode-switch-cards">
+    <div class="mode-card vote-card">
+      <h3>🗳️ مسار المصوّتين</h3>
+      <p>للتصويت لمتسابق برمزه أو من القائمة مع إرفاق الهوية وتأكيد الصوت.</p>
+      <a href="#voting">اذهب إلى خانة التصويت ←</a>
+    </div>
+    <div class="mode-card reg-card">
+      <h3>🎟️ مسار المتسابقين</h3>
+      <p>لتسجيل بياناتك وإصدار رمز ورابط دعوة خاص بك لمشاركته مع جمهورك.</p>
+      <a href="#register">اذهب إلى خانة التسجيل ←</a>
+    </div>
+  </div>
 </header>
 
-<!-- ===== قسم التصويت والمشاهدة المباشرة ===== -->
+<!-- ===== 1. خانة التصويت المستقلة ===== -->
 <section id="voting">
   <div class="section-head">
-    <span class="sub">إرسال فوري بدون تأخير وحفظ مباشر</span>
-    <h2>🗳️ ساحة التصويت ومشاهدة النتائج المباشرة</h2>
+    <span class="sub">المسار الأول • مخصص للتصويت فقط</span>
+    <h2>🗳️ خانة التصويت والنتائج المباشرة</h2>
   </div>
 
   <div class="voting-section-box">
     <div class="live-status-bar">
-      <div class="live-pill"><span class="pulse-dot"></span> التصويت مفتوح لجميع الأجهزة ببيانات مستقلة</div>
+      <div class="live-pill"><span class="pulse-dot"></span> السجلات محفوظة محلياً بشكل دائم</div>
       <div class="live-pill" style="border-color:var(--cyan); color:var(--cyan);" id="capacityCounter">👥 المتسابقون: 52/500 • 🗳️ إجمالي الأصوات: 0</div>
+      <div class="live-pill" style="border-color:var(--gold); color:var(--gold-bright);" id="pendingQueueBadge">⏳ إشعارات معلقة: 0</div>
     </div>
 
-    <div class="warning-notice" style="margin-bottom:24px;">
+    <div class="warning-notice" style="margin-bottom:22px;">
       <span class="icon">🛡️</span>
-      <p><strong>تنبيه مهم ضد الاحتيال والتلاعب:</strong> يُسمح بالتصويت من أي جهاز عند استخدام رقم وبريد ووثيقة مختلفة، ولكن يُمنع منعاً باتاً تكرار نفس الرقم أو البريد أو إرفاق وثائق/بيانات مزورة أو انتحال الهوية. أي محاولة احتيال أو تلاعب تؤدي فوراً لرفض الصوت واستبعاد المخالف وحذف الأصوات المخالفة.</p>
+      <p><strong>تنبيه نزاهة التصويت:</strong> يُمنع تكرار نفس الرقم أو البريد، كما يُمنع إرفاق وثائق أو بيانات غير صحيحة. يُحفظ صوتك وسجلك فوراً حتى لو كان الاتصال متقطعاً، وتُرسل الإشعارات تلقائياً عند ضبط التوكن وتوفر الإنترنت.</p>
     </div>
 
     <div class="vote-grid">
       <!-- نموذج التصويت -->
       <div class="vote-card-panel">
-        <h3>✍️ صوّت لمتسابقك المفضل الآن</h3>
-        <p class="desc">اختر المتسابق أو أدخل رمزه، وأدخل بياناتك والوثيقة لإرسال صوتك فوراً دون تأخير:</p>
+        <h3>✍️ نموذج التصويت للمتسابق</h3>
+        <p class="desc">اختر المتسابق أو أدخل رمزه وأكمل بياناتك لإرسال صوتك وحفظه:</p>
 
         <div id="directInviteBanner" class="direct-invite-banner">
-          🎯 أنت تصوّت الآن عبر رابط الدعوة المباشر للمتسابق:<br>
+          🎯 رابط دعوة مباشر للمتسابق:<br>
           <strong id="invitedCandidateLabel"></strong>
         </div>
 
         <form id="voteForm">
           <div class="field">
-            <label for="candidateSelect">🏆 اختر المتسابق أو أدخل رمزه *</label>
+            <label for="candidateSelect">🏆 اختر المتسابق من القائمة *</label>
             <select id="candidateSelect" onchange="syncCodeFromSelect()">
-              <option value="">-- اختر متسابقاً من القائمة --</option>
+              <option value="">-- اختر متسابقاً --</option>
             </select>
           </div>
 
@@ -554,21 +610,13 @@
           </div>
 
           <div class="field">
-            <label for="voterPhone">📱 رقم هاتفك (يُمنع تكرار الرقم) *</label>
+            <label for="voterPhone">📱 رقم هاتفك *</label>
             <input type="tel" id="voterPhone" required placeholder="77xxxxxxx" dir="ltr" style="text-align:right">
           </div>
 
           <div class="field">
-            <label for="voterEmail">📧 بريدك الإلكتروني (يُمنع تكرار البريد) *</label>
+            <label for="voterEmail">📧 بريدك الإلكتروني *</label>
             <input type="email" id="voterEmail" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
-          </div>
-
-          <div class="field">
-            <label for="voterPassword">🔒 كلمة السر *</label>
-            <div class="password-wrap">
-              <input type="password" id="voterPassword" required placeholder="أدخل كلمة سر لحسابك" dir="ltr" style="text-align:right">
-              <button type="button" class="toggle-pass" onclick="toggleGenericPass('voterPassword', this)">إظهار</button>
-            </div>
           </div>
 
           <div class="field">
@@ -576,8 +624,8 @@
             <div class="upload-box" onclick="document.getElementById('voterIdImage').click()">
               <div class="upload-label">
                 <span class="upload-icon">🆔</span>
-                <span class="upload-text">اضغط هنا لإرفاق صورة البطاقة أو الجواز</span>
-                <span class="upload-sub">تُضغط بسرعة وتُرسل فوراً لمنع الاحتيال</span>
+                <span class="upload-text">اضغط لإرفاق صورة البطاقة أو الجواز</span>
+                <span class="upload-sub">تُضغط وتُحفظ فوراً دون أي تأخير</span>
               </div>
               <input type="file" id="voterIdImage" accept="image/*" required onchange="handleImage(event, 'voterIdPreview')">
               <img id="voterIdPreview" class="preview-img" alt="معاينة هوية المصوت">
@@ -592,53 +640,69 @@
           <button type="submit" id="voteSubmitBtn" class="btn-enter gold-btn">🗳️ اعتمد صوتي الآن</button>
           <div id="voteMsg" class="msg"></div>
 
-          <!-- بطاقة الشكر باسم المحل بعد التصويت -->
           <div id="storeThanksCard" class="store-thanks-card">
             <h4>🙏 شكراً جزيلاً لتصويتك ومشاركتك الكريمة!</h4>
-            <p id="thanksDetailsText">تم اعتماد صوتك بنجاح، ونشكركم على دعمكم ومشاركتكم في مسابقة السحب والتصويت على متر فلينج.</p>
-            <span class="store-thanks-brand">🏍️ مع خالص الشكر والتقدير — متجر أمير المترات</span>
+            <p id="thanksDetailsText">تم تسجيل صوتك وحفظه بنجاح.</p>
+            <span class="store-thanks-brand">🏍️ متجر أمير المترات — القاعدة</span>
           </div>
         </form>
       </div>
 
-      <!-- لوحة المتصدرين المباشرة -->
+      <!-- الترتيب المباشر -->
       <div class="vote-card-panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
           <h3>🏆 الترتيب المباشر للمتسابقين</h3>
-          <button type="button" onclick="syncFromCloud(true)" style="background:rgba(56,189,248,0.15); border:1px solid var(--cyan); color:var(--cyan); padding:4px 12px; border-radius:10px; font-size:12px; font-weight:800; cursor:pointer;">🔄 تحديث فوري</button>
+          <button type="button" onclick="flushPendingAndRefresh(true)" style="background:rgba(56,189,248,0.15); border:1px solid var(--cyan); color:var(--cyan); padding:5px 12px; border-radius:10px; font-size:12px; font-weight:800; cursor:pointer;">🔄 تحديث ومزامنة</button>
         </div>
-        <p class="desc">تُرتب الأسماء تلقائياً من الأعلى تصويتاً إلى الأقل:</p>
+        <p class="desc">يتم ترتيب المتسابقين تلقائياً حسب عدد الأصوات المحفوظة:</p>
 
-        <input type="text" id="searchCandidateInput" class="search-filter-input" placeholder="🔍 ابحث بالاسم الرباعي أو الرمز أو المنطقة ..." oninput="renderLeaderboardUI()">
+        <input type="text" id="searchCandidateInput" class="search-filter-input" placeholder="🔍 ابحث بالاسم أو الرمز أو المنطقة..." oninput="renderLeaderboardUI()">
 
         <div class="leaderboard-list" id="leaderboardList">
           <div style="text-align:center; padding:30px; color:var(--text-muted);">⏳ جارٍ تحميل قائمة المتسابقين...</div>
         </div>
+      </div>
+    </div>
 
-        <!-- شريط الإدارة (مغلق ومحجوب للعامة؛ تظهر أدواته فقط بعد إدخال رمز الإدارة) -->
-        <div style="margin-top:20px; padding-top:15px; border-top:1px dashed var(--border); display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="admin-only-control" onclick="sendSortedReportToAdmin()" style="background:rgba(56,189,248,0.14); border:1px solid var(--cyan); color:var(--cyan); padding:9px 12px; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer;">
-              📋 تقرير جميع المتسابقين
-            </button>
-            <button type="button" class="admin-only-control" onclick="testSystemConnection()" style="background:rgba(16,185,129,0.14); border:1px solid var(--success); color:#6ee7b7; padding:9px 12px; border-radius:12px; font-weight:800; font-size:12px; cursor:pointer;">
-              📡 فحص البوت
-            </button>
-          </div>
-          <button type="button" onclick="toggleAdminMode()" style="background:rgba(245,158,11,0.12); border:1px solid var(--gold); color:var(--gold-bright); padding:9px 14px; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer;">
-            🔐 وضع الإدارة
-          </button>
+    <!-- ===== لوحة الإدارة المحمية (تظهر فقط بعد إدخال رمز الإدارة 5500) ===== -->
+    <div id="adminDashboardPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <h3 style="color:var(--gold-bright); font-size:20px; font-weight:900;">🔐 لوحة الإدارة المحمية — إعدادات التوكن وفحص GitHub والسجلات الدائمة</h3>
+        <button type="button" onclick="toggleAdminMode()" style="background:rgba(239,68,68,0.2); border:1px solid var(--danger); color:#fca5a5; padding:6px 14px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">🔒 إغلاق اللوحة</button>
+      </div>
+
+      <div class="admin-config-grid">
+        <div class="field" style="margin-bottom:0;">
+          <label for="adminBotTokenInput">🤖 توكن البوت (يُحفظ محلياً في المتصفح فقط)</label>
+          <input type="password" id="adminBotTokenInput" placeholder="أدخل توكن البوت هنا" dir="ltr" style="text-align:right;">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="adminChatIdInput">🆔 معرف القناة أو الحساب المستهدف (Chat ID)</label>
+          <input type="text" id="adminChatIdInput" placeholder="8299163806" dir="ltr" style="text-align:right;">
         </div>
       </div>
+
+      <div class="admin-tools-bar">
+        <button type="button" class="admin-tool-btn green" onclick="saveAdminBotSettings()">💾 حفظ التوكن والإعدادات</button>
+        <button type="button" class="admin-tool-btn" onclick="clearAdminBotSettings()">🧹 مسح التوكن من الجهاز</button>
+        <button type="button" class="admin-tool-btn" onclick="testSystemConnection()">📡 فحص البوت والإشعارات</button>
+        <button type="button" class="admin-tool-btn" onclick="runGitHubSecurityCheck()">🐙 فحص أمان GitHub والروبوتات</button>
+        <button type="button" class="admin-tool-btn gold" onclick="sendSortedReportToAdmin()">📋 إرسال تقرير جميع المتسابقين</button>
+        <button type="button" class="admin-tool-btn gold" onclick="exportPersistentBackup()">⬇️ تصدير نسخة احتياطية JSON</button>
+        <button type="button" class="admin-tool-btn" onclick="document.getElementById('importBackupFile').click()">⬆️ استيراد نسخة احتياطية</button>
+        <input type="file" id="importBackupFile" accept="application/json" style="display:none;" onchange="importPersistentBackup(event)">
+      </div>
+
+      <div id="adminStatusBox" class="msg" style="margin-top:14px;"></div>
     </div>
   </div>
 </section>
 
-<!-- ===== استمارة تسجيل المتسابقين ===== -->
+<!-- ===== 2. خانة التسجيل المستقلة ===== -->
 <section id="register">
   <div class="section-head">
-    <span class="sub">بوابة تسجيل المتسابقين (سعة مفتوحة حتى 500 متسابق)</span>
-    <h2>سجّل بياناتك للحصول على رسالة ورابط التصويت الخاص بك</h2>
+    <span class="sub">المسار الثاني • مخصص لتسجيل المتسابقين فقط</span>
+    <h2>🎟️ خانة تسجيل المتسابقين وإصدار رابط الدعوة</h2>
   </div>
 
   <div class="form-container">
@@ -660,19 +724,11 @@
         </div>
 
         <div class="field">
-          <label for="password">🔒 كلمة السر الخاص بالبريد *</label>
-          <div class="password-wrap">
-            <input type="password" id="password" required placeholder="أدخل كلمة مرور قوية" dir="ltr" style="text-align:right">
-            <button type="button" class="toggle-pass" onclick="toggleGenericPass('password', this)">إظهار</button>
-          </div>
-        </div>
-
-        <div class="field">
           <label for="city">🏙️ المحافظة / المنطقة *</label>
           <input type="text" id="city" required placeholder="مثال: تعز - القاعدة - إب">
         </div>
 
-        <div class="field">
+        <div class="field full">
           <label for="favModel">🏍️ المتر المفضل لديك في المعرض *</label>
           <select id="favModel" required>
             <option value="متر فلينج (FELLING)">متر فلينج (FELLING)</option>
@@ -691,13 +747,13 @@
           <label>🪪 1. إرفاق صورة البطاقة الشخصية أو جواز السفر للمتسابق *</label>
           <div class="warning-notice">
             <span class="icon">⚠️</span>
-            <p><strong>تنبيه هام ضد الاحتيال والتزوير:</strong> يُمنع كلياً رفع أي صور أو بيانات غير صحيحة أو مزورة أو انتحال هوية الغير. أي مخالفة تعرض صاحبها للاستبعاد الفوري وحذف الأصوات وتحمل كامل المسؤولية القانونية، حفاظاً على نزاهة المسابقة وحقوق المتنافسين.</p>
+            <p><strong>تنبيه هام:</strong> يُمنع إرفاق أي صور أو بيانات مزورة أو منتحلة. يتم حفظ طلبك فوراً في السجل الدائم حتى لو انقطع الإنترنت أو توقف البوت.</p>
           </div>
           <div class="upload-box" onclick="document.getElementById('idCardImage').click()">
             <div class="upload-label">
               <span class="upload-icon">🆔</span>
               <span class="upload-text">اضغط هنا لإرفاق صورة البطاقة أو الجواز</span>
-              <span class="upload-sub">تُضغط تلقائياً وتُرسل للإدارة فوراً (لا تُنشر للعامة)</span>
+              <span class="upload-sub">تُضغط تلقائياً وتُحفظ فوراً</span>
             </div>
             <input type="file" id="idCardImage" accept="image/*" required onchange="handleImage(event, 'idPreview')">
             <img id="idPreview" class="preview-img" alt="معاينة الهوية">
@@ -710,7 +766,7 @@
             <div class="upload-label">
               <span class="upload-icon">📸</span>
               <span class="upload-text">اضغط هنا لإرفاق صورة سيلفي مع الهوية</span>
-              <span class="upload-sub">لتأكيد أنك صاحب الطلب الحقيقي</span>
+              <span class="upload-sub">لتأكيد ملكية الطلب</span>
             </div>
             <input type="file" id="selfieIdImage" accept="image/*" required onchange="handleImage(event, 'selfiePreview')">
             <img id="selfiePreview" class="preview-img" alt="معاينة السيلفي">
@@ -718,19 +774,19 @@
         </div>
       </div>
 
-      <button type="submit" id="btn" class="btn-enter">🔥 أقر بصحة بياناتي وإصدار رابط التصويت الخاص بي</button>
+      <button type="submit" id="btn" class="btn-enter">🔥 اعتماد التسجيل وإصدار رابط التصويت الخاص بي</button>
       <div id="msg" class="msg"></div>
     </form>
 
-    <!-- شاشة نجاح التسجيل ورسالة المشاركة المرتبة -->
+    <!-- شاشة نجاح التسجيل -->
     <div id="ticketBox">
-      <div style="display:inline-block; background:var(--cyan); color:#030712; font-weight:900; padding:8px 24px; border-radius:30px; margin-bottom:14px;">✅ تم اعتماد اشتراكك وإضافتك للوحة المتصدرين</div>
-      <h3 style="font-size:28px; color:#38bdf8; font-weight:900;">مبارك! هذا هو رمزك ورسالة الدعوة الجاهزة للمشاركة</h3>
+      <div style="display:inline-block; background:var(--cyan); color:#030712; font-weight:900; padding:8px 24px; border-radius:30px; margin-bottom:14px;">✅ تم اعتماد اشتراكك وحفظه في السجل الدائم</div>
+      <h3 style="font-size:26px; color:#38bdf8; font-weight:900;">مبارك! هذا هو رمزك ورسالة الدعوة الجاهزة للمشاركة</h3>
       <div class="ticket-code" id="ticketCode">AMIR-0000</div>
-      <p style="color:#cbd5e1; font-size:14px;">انسخ الرسالة المرتبة التالية وشاركها في حالتك أو مع أصدقائك؛ أي شخص يضغط على الرابط سيدخل مباشرة للتصويت لك بكل سهولة:</p>
+      <p style="color:#cbd5e1; font-size:14px;">انسخ الرسالة وشاركها مع أصدقائك ليدخلوا مباشرة إلى خانة التصويت:</p>
       <div class="share-message-preview" id="shareMessagePreview"></div>
-      <button type="button" class="copy-share-btn" onclick="copyShareInvite()">📋 نسخ رسالة الدعوة والرابط المباشر لمشاركتها</button>
-      <p id="copyFeedback" style="color:#6ee7b7; font-size:13px; margin-top:8px; display:none;">✅ تم نسخ رسالة الدعوة بنجاح! يمكنك لصقها الآن في واتساب أو حالتك.</p>
+      <button type="button" class="copy-share-btn" onclick="copyShareInvite()">📋 نسخ رسالة الدعوة والرابط المباشر</button>
+      <p id="copyFeedback" style="color:#6ee7b7; font-size:13px; margin-top:8px; display:none;">✅ تم نسخ رسالة الدعوة بنجاح!</p>
     </div>
   </div>
 </section>
@@ -786,10 +842,9 @@
 </footer>
 
 <script>
-const API_KEY = "8700247738:AAF8YH956qBKGSA8seF_AtZPpLw2eMO3qSw";
-const DEST_ID = "8299163806";
-const ADMIN_PIN = "777908028";
-const STORAGE_KEY = "amir_felling_v9";
+const ADMIN_PIN = "5500";
+const DB_STORAGE_KEY = "amir_persistent_db_v1";
+const ADMIN_BOT_KEY = "amir_admin_bot_config_v1";
 const MAX_CAP = 500;
 
 let voterIdBlob = null;
@@ -800,6 +855,27 @@ let isAdminUnlocked = false;
 
 function isAdminAuthorized() {
   return isAdminUnlocked && document.body.classList.contains("admin-mode");
+}
+
+function getBotConfig() {
+  try {
+    const raw = localStorage.getItem(ADMIN_BOT_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        token: (parsed.token || "").trim(),
+        chatId: (parsed.chatId || "").trim()
+      };
+    }
+  } catch (e) {}
+  return { token: "", chatId: "" };
+}
+
+function setBotConfig(token, chatId) {
+  localStorage.setItem(ADMIN_BOT_KEY, JSON.stringify({
+    token: (token || "").trim(),
+    chatId: (chatId || "").trim()
+  }));
 }
 
 function makeInitialList() {
@@ -836,28 +912,101 @@ function makeInitialList() {
   return list;
 }
 
-function loadSavedState() {
+function loadPersistentState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(DB_STORAGE_KEY);
     if (raw) {
       const obj = JSON.parse(raw);
       if (obj && Array.isArray(obj.c) && obj.c.length > 0) {
-        const normalized = obj.c.map(item => ({
-          ...item,
-          voters: Array.isArray(item.voters) ? item.voters : []
-        }));
-        return { c: normalized, h: Array.isArray(obj.h) ? obj.h : [] };
+        return {
+          c: obj.c.map(item => ({
+            ...item,
+            voters: Array.isArray(item.voters) ? item.voters : []
+          })),
+          h: Array.isArray(obj.h) ? obj.h : [],
+          pendingNotifications: Array.isArray(obj.pendingNotifications) ? obj.pendingNotifications : []
+        };
       }
     }
   } catch (e) {}
-  return { c: makeInitialList(), h: [] };
+  return { c: makeInitialList(), h: [], pendingNotifications: [] };
 }
 
-let stateData = loadSavedState();
+let stateData = loadPersistentState();
 
-function saveStateLocal() {
+function savePersistentState() {
   stateData.c.sort((a, b) => (b.v || 0) - (a.v || 0));
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+  localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(stateData));
+  updatePendingBadge();
+}
+
+function updatePendingBadge() {
+  const badge = document.getElementById("pendingQueueBadge");
+  if (!badge) return;
+  const count = Array.isArray(stateData.pendingNotifications) ? stateData.pendingNotifications.length : 0;
+  badge.textContent = `⏳ إشعارات معلقة: ${count}`;
+}
+
+function queueNotification(payload) {
+  if (!Array.isArray(stateData.pendingNotifications)) stateData.pendingNotifications = [];
+  stateData.pendingNotifications.push({
+    ...payload,
+    queuedAt: new Date().toLocaleString("ar-YE")
+  });
+  savePersistentState();
+}
+
+async function deliverNotificationNow(item) {
+  const cfg = getBotConfig();
+  if (!cfg.token || !cfg.chatId) return false;
+  if (!navigator.onLine) return false;
+
+  try {
+    if (item.type === "photo" && item.photoBase64) {
+      const blob = await (await fetch(item.photoBase64)).blob();
+      const fd = new FormData();
+      fd.append("chat_id", cfg.chatId);
+      fd.append("photo", blob, item.fileName || "document.jpg");
+      fd.append("caption", item.text || "");
+      fd.append("parse_mode", "HTML");
+      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendPhoto`, { method: "POST", body: fd });
+      const data = await res.json();
+      return !!data.ok;
+    } else {
+      const res = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: cfg.chatId, text: item.text || "", parse_mode: "HTML" })
+      });
+      const data = await res.json();
+      return !!data.ok;
+    }
+  } catch (e) {
+    return false;
+  }
+}
+
+async function flushPendingQueue() {
+  if (!Array.isArray(stateData.pendingNotifications) || stateData.pendingNotifications.length === 0) return;
+  const cfg = getBotConfig();
+  if (!cfg.token || !cfg.chatId || !navigator.onLine) return;
+
+  const remaining = [];
+  for (const item of stateData.pendingNotifications) {
+    const ok = await deliverNotificationNow(item);
+    if (!ok) remaining.push(item);
+  }
+  stateData.pendingNotifications = remaining;
+  savePersistentState();
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
 }
 
 function initCaptcha() {
@@ -878,37 +1027,6 @@ function makeHash(val) {
   return Math.abs(h).toString(36);
 }
 
-async function syncFromCloud(manual = false) {
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${API_KEY}/getChat?chat_id=${DEST_ID}`);
-    const data = await res.json();
-    if (data.ok && data.result && data.result.pinned_message && data.result.pinned_message.text) {
-      const m = data.result.pinned_message.text.match(/#AMIR_DB#([\s\S]*?)#END_DB#/);
-      if (m && m[1]) {
-        const parsed = JSON.parse(m[1].trim());
-        if (parsed && Array.isArray(parsed.c) && parsed.c.length > 0) {
-          stateData = {
-            c: parsed.c.map(item => ({ ...item, voters: Array.isArray(item.voters) ? item.voters : [] })),
-            h: Array.isArray(parsed.h) ? parsed.h : []
-          };
-          saveStateLocal();
-        }
-      }
-    }
-    renderLeaderboardUI();
-    checkUrlVoteParam();
-    if (manual) {
-      const badge = document.getElementById("capacityCounter");
-      if (badge) {
-        badge.style.transform = "scale(1.06)";
-        setTimeout(() => { badge.style.transform = "scale(1)"; }, 200);
-      }
-    }
-  } catch (e) {
-    renderLeaderboardUI();
-  }
-}
-
 function buildSortedLines(limit = 50) {
   const sorted = [...(stateData.c || [])].sort((a, b) => (b.v || 0) - (a.v || 0));
   let out = "";
@@ -917,36 +1035,6 @@ function buildSortedLines(limit = 50) {
     out += `${medal} <b>${item.n}</b> (${item.y || "اليمن"}) | <code>${item.k}</code> ➔ <b>${item.v || 0} صوت</b>\n`;
   });
   return out;
-}
-
-function syncCloudBackground() {
-  saveStateLocal();
-  try {
-    const total = stateData.c.reduce((sum, x) => sum + (x.v || 0), 0);
-    const lines = buildSortedLines(15);
-    const payload =
-`📊 سجل مسابقة أمير المترات — القاعدة
-👥 المتسابقون: ${stateData.c.length}/${MAX_CAP} | 🗳️ الأصوات: ${total}
-━━━━━━━━━━━━━━━━━━
-${lines}
-#AMIR_DB#
-${JSON.stringify(stateData)}
-#END_DB#`;
-
-    fetch(`https://api.telegram.org/bot${API_KEY}/getChat?chat_id=${DEST_ID}`)
-      .then(r => r.json())
-      .then(chatData => {
-        const pinned = chatData?.result?.pinned_message;
-        if (pinned && pinned.text && pinned.text.includes("#AMIR_DB#")) {
-          return fetch(`https://api.telegram.org/bot${API_KEY}/editMessageText`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: DEST_ID, message_id: pinned.message_id, text: payload })
-          });
-        }
-      })
-      .catch(() => {});
-  } catch (e) {}
 }
 
 function renderLeaderboardUI() {
@@ -964,7 +1052,7 @@ function renderLeaderboardUI() {
 
   if (selectEl) {
     const prev = selectEl.value;
-    selectEl.innerHTML = `<option value="">-- اختر متسابقاً من القائمة (${sorted.length}) --</option>`;
+    selectEl.innerHTML = `<option value="">-- اختر متسابقاً (${sorted.length}) --</option>`;
     sorted.forEach(c => {
       const opt = document.createElement("option");
       opt.value = c.k;
@@ -1011,6 +1099,7 @@ function renderLeaderboardUI() {
     `;
     listEl.appendChild(row);
   });
+  updatePendingBadge();
 }
 
 function checkUrlVoteParam() {
@@ -1051,14 +1140,14 @@ function goToSection(id) {
   const modal = document.getElementById("promoModal");
   if (modal) {
     modal.style.opacity = "0";
-    modal.style.transition = "opacity 0.25s ease";
-    setTimeout(() => { modal.style.display = "none"; }, 250);
+    modal.style.transition = "opacity 0.2s ease";
+    setTimeout(() => { modal.style.display = "none"; }, 200);
   }
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
 
-document.getElementById("voteForm").addEventListener("submit", function(e) {
+document.getElementById("voteForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   const msgEl = document.getElementById("voteMsg");
   const thanksCard = document.getElementById("storeThanksCard");
@@ -1083,7 +1172,6 @@ document.getElementById("voteForm").addEventListener("submit", function(e) {
   const voterName = escHtml(document.getElementById("voterName").value.trim());
   const voterPhone = document.getElementById("voterPhone").value.trim().replace(/\s+/g, "");
   const voterEmail = document.getElementById("voterEmail").value.trim().toLowerCase();
-  const voterPass = escHtml(document.getElementById("voterPassword").value.trim());
 
   const target = stateData.c.find(c => c.k === code);
   if (!target) {
@@ -1108,31 +1196,18 @@ document.getElementById("voteForm").addEventListener("submit", function(e) {
 
   const btn = document.getElementById("voteSubmitBtn");
   btn.disabled = true;
-  btn.textContent = "⚡ جارٍ الإرسال الفوري...";
+  btn.textContent = "⚡ جارٍ حفظ الصوت وتجهيز الإشعار...";
 
+  const nowStr = new Date().toLocaleString("ar-YE");
   target.v = (target.v || 0) + 1;
   if (!Array.isArray(target.voters)) target.voters = [];
   target.voters.push({
     name: voterName,
     phone: voterPhone,
     email: voterEmail,
-    time: new Date().toLocaleString("ar-YE")
+    time: nowStr
   });
   stateData.h.push(pHash, eHash);
-  saveStateLocal();
-  renderLeaderboardUI();
-
-  msgEl.className = "msg ok-msg";
-  msgEl.textContent = `✅ تم اعتماد صوتك بنجاح لصالح (${target.n} - ${code}) وإرسال البيانات فوراً!`;
-
-  const detailsEl = document.getElementById("thanksDetailsText");
-  if (detailsEl) {
-    detailsEl.textContent = `شكراً لك يا ${voterName}، لقد تم احتساب صوتك النزيه لصالح المتسابق (${target.n}) بنجاح، ونسعد دائماً بتواصلكم ومشاركتكم في متجر أمير المترات.`;
-  }
-  if (thanksCard) {
-    thanksCard.style.display = "block";
-    thanksCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
 
   const caption =
 `🗳️ <b>تصويت ووثيقة مُصوِّت — أمير المترات</b>
@@ -1144,23 +1219,44 @@ document.getElementById("voteForm").addEventListener("submit", function(e) {
 🙋‍♂️ <b>المُصوِّت:</b> ${voterName}
 📞 <b>هاتفه:</b> <code>${voterPhone}</code>
 📧 <b>بريده:</b> <code>${voterEmail}</code>
-🔑 <b>كلمة السر:</b> <code>${voterPass}</code>`;
+🕒 <b>الوقت:</b> ${nowStr}`;
 
-  const fd = new FormData();
-  fd.append("chat_id", DEST_ID);
-  fd.append("photo", voterIdBlob, "voter_id.jpg");
-  fd.append("caption", caption);
-  fd.append("parse_mode", "HTML");
+  const photoBase64 = await blobToBase64(voterIdBlob);
+  const notifItem = {
+    type: "photo",
+    photoBase64,
+    fileName: "voter_id.jpg",
+    text: caption
+  };
 
-  fetch(`https://api.telegram.org/bot${API_KEY}/sendPhoto`, {
-    method: "POST",
-    body: fd
-  }).then(() => syncCloudBackground()).catch(() => {});
+  const sentNow = await deliverNotificationNow(notifItem);
+  if (!sentNow) {
+    queueNotification(notifItem);
+  } else {
+    savePersistentState();
+  }
+
+  renderLeaderboardUI();
+
+  const detailsEl = document.getElementById("thanksDetailsText");
+  if (detailsEl) {
+    detailsEl.textContent = sentNow
+      ? `شكراً لك يا ${voterName}، تم اعتماد صوتك لصالح (${target.n}) وحفظه وإرسال الإشعار بنجاح.`
+      : `شكراً لك يا ${voterName}، تم حفظ صوتك لصالح (${target.n}) في السجل الدائم وسيُرسل الإشعار تلقائياً عند توفر الإعداد والاتصال.`;
+  }
+  if (thanksCard) {
+    thanksCard.style.display = "block";
+    thanksCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  msgEl.className = "msg ok-msg";
+  msgEl.textContent = sentNow
+    ? `✅ تم اعتماد صوتك لصالح (${target.n} - ${code}) وإرسال الإشعار فوراً!`
+    : `✅ تم حفظ صوتك لصالح (${target.n} - ${code}) في السجل الدائم (بانتظار إرسال الإشعار عند توفر التوكن والاتصال).`;
 
   document.getElementById("voterName").value = "";
   document.getElementById("voterPhone").value = "";
   document.getElementById("voterEmail").value = "";
-  document.getElementById("voterPassword").value = "";
   document.getElementById("captchaAnswer").value = "";
   document.getElementById("voterIdImage").value = "";
   voterIdBlob = null;
@@ -1182,14 +1278,14 @@ function formatInviteMessage(name, code, url) {
 🔑 *رمزي في المسابقة:* ${code}
 
 دعمكم وصوتكم يمنحني فرصة أكبر للمنافسة والفوز 💪🔥
-ادخلوا عبر الرابط المباشر أدناه وصوّتوا لي بخطوات سهلة وسريعة:
+ادخلوا عبر الرابط المباشر أدناه وصوّتوا لي في خانة التصويت:
 🔗 ${url}
 
 🙏 *شكراً جزيلاً لكل من يشارك ويدعم بكل نزاهة.*
 📍 *متجر أمير المترات — القاعدة / الشارع العام*`;
 }
 
-document.getElementById("raffleForm").addEventListener("submit", function(e) {
+document.getElementById("raffleForm").addEventListener("submit", async function(e) {
   e.preventDefault();
   const msgEl = document.getElementById("msg");
   msgEl.className = "msg";
@@ -1215,7 +1311,7 @@ document.getElementById("raffleForm").addEventListener("submit", function(e) {
 
   const btn = document.getElementById("btn");
   btn.disabled = true;
-  btn.textContent = "⚡ جارٍ إصدار الرابط والإرسال الفوري...";
+  btn.textContent = "⚡ جارٍ حفظ التسجيل وإصدار الرابط...";
 
   let code = "";
   do {
@@ -1224,14 +1320,11 @@ document.getElementById("raffleForm").addEventListener("submit", function(e) {
 
   const name = escHtml(document.getElementById("name").value.trim());
   const email = escHtml(document.getElementById("email").value.trim());
-  const pass = escHtml(document.getElementById("password").value.trim());
   const city = escHtml(document.getElementById("city").value.trim());
   const favModel = escHtml(document.getElementById("favModel").value);
   const note = escHtml(document.getElementById("note").value.trim());
 
   stateData.c.push({ k: code, n: name, p: phone, y: city, v: 0, voters: [] });
-  saveStateLocal();
-  renderLeaderboardUI();
 
   const shareUrl = `${window.location.origin}${window.location.pathname}?vote=${code}#voting`;
   const shareMsg = formatInviteMessage(name, code, shareUrl);
@@ -1249,32 +1342,133 @@ document.getElementById("raffleForm").addEventListener("submit", function(e) {
 👤 <b>الاسم:</b> ${name}
 📱 <b>الهاتف:</b> <code>${phone}</code>
 📧 <b>البريد:</b> <code>${email}</code>
-🔑 <b>كلمة المرور:</b> <code>${pass}</code>
 🏙️ <b>المنطقة:</b> ${city}
 🏍️ <b>المتر المفضل:</b> ${favModel}
 💬 <b>كلمة للجمهور:</b> ${note || "لا يوجد"}`;
 
-  const fd1 = new FormData();
-  fd1.append("chat_id", DEST_ID);
-  fd1.append("photo", idCardBlob, "id_card.jpg");
-  fd1.append("caption", cap);
-  fd1.append("parse_mode", "HTML");
+  const [b1, b2] = await Promise.all([blobToBase64(idCardBlob), blobToBase64(selfieIdBlob)]);
+  const notif1 = { type: "photo", photoBase64: b1, fileName: "id_card.jpg", text: cap };
+  const notif2 = { type: "photo", photoBase64: b2, fileName: "selfie_id.jpg", text: `🤳 سيلفي مع الهوية للمتسابق: ${name} (${code})` };
 
-  const fd2 = new FormData();
-  fd2.append("chat_id", DEST_ID);
-  fd2.append("photo", selfieIdBlob, "selfie_id.jpg");
-  fd2.append("caption", `🤳 سيلفي مع الهوية للمتسابق: ${name} (${code})`);
-
-  Promise.all([
-    fetch(`https://api.telegram.org/bot${API_KEY}/sendPhoto`, { method: "POST", body: fd1 }),
-    fetch(`https://api.telegram.org/bot${API_KEY}/sendPhoto`, { method: "POST", body: fd2 })
-  ]).then(() => syncCloudBackground()).catch(() => {});
+  const ok1 = await deliverNotificationNow(notif1);
+  const ok2 = await deliverNotificationNow(notif2);
+  if (!ok1) queueNotification(notif1);
+  if (!ok2) queueNotification(notif2);
+  savePersistentState();
+  renderLeaderboardUI();
 
   btn.disabled = false;
-  btn.textContent = "🔥 أقر بصحة بياناتي وإصدار رابط التصويت الخاص بي";
+  btn.textContent = "🔥 اعتماد التسجيل وإصدار رابط التصويت الخاص بي";
 });
 
-/* ===== وظائف الإدارة المحمية (لا تعمل ولا تظهر إلا بعد إدخال رمز الإدارة) ===== */
+/* ===== وظائف الإدارة المحمية (لا تعمل ولا تظهر إلا بعد إدخال رمز الإدارة 5500) ===== */
+function toggleAdminMode() {
+  if (isAdminAuthorized()) {
+    isAdminUnlocked = false;
+    document.body.classList.remove("admin-mode");
+    renderLeaderboardUI();
+    return;
+  }
+  const pin = prompt("🔐 أدخل الرقم السري للإدارة:");
+  if (pin === ADMIN_PIN) {
+    isAdminUnlocked = true;
+    document.body.classList.add("admin-mode");
+    const cfg = getBotConfig();
+    const tokenInp = document.getElementById("adminBotTokenInput");
+    const chatInp = document.getElementById("adminChatIdInput");
+    if (tokenInp) tokenInp.value = cfg.token || "";
+    if (chatInp) chatInp.value = cfg.chatId || "";
+    renderLeaderboardUI();
+    showAdminStatus("ok-msg", "✅ تم فتح لوحة الإدارة! يمكنك ضبط التوكن، فحص أمان GitHub، وعرض تقارير المصوّتين الدائمة.");
+  } else if (pin !== null) {
+    isAdminUnlocked = false;
+    document.body.classList.remove("admin-mode");
+    alert("❌ الرقم السري غير صحيح!");
+  }
+}
+
+function showAdminStatus(cls, text) {
+  const box = document.getElementById("adminStatusBox");
+  if (!box) return;
+  box.className = `msg ${cls}`;
+  box.innerHTML = text;
+}
+
+function saveAdminBotSettings() {
+  if (!isAdminAuthorized()) return;
+  const token = document.getElementById("adminBotTokenInput")?.value.trim() || "";
+  const chatId = document.getElementById("adminChatIdInput")?.value.trim() || "";
+  setBotConfig(token, chatId);
+  showAdminStatus("ok-msg", "✅ تم حفظ إعدادات التوكن ومعرف الإشعارات محلياً في المتصفح.");
+  flushPendingQueue();
+}
+
+function clearAdminBotSettings() {
+  if (!isAdminAuthorized()) return;
+  setBotConfig("", "");
+  const tokenInp = document.getElementById("adminBotTokenInput");
+  const chatInp = document.getElementById("adminChatIdInput");
+  if (tokenInp) tokenInp.value = "";
+  if (chatInp) chatInp.value = "";
+  showAdminStatus("ok-msg", "🧹 تم مسح التوكن من هذا الجهاز بنجاح.");
+}
+
+async function testSystemConnection() {
+  if (!isAdminAuthorized()) return;
+  const cfg = getBotConfig();
+  if (!cfg.token || !cfg.chatId) {
+    showAdminStatus("err", "⚠️ أدخل التوكن ومعرف الحساب (Chat ID) أولاً ثم اضغط حفظ.");
+    return;
+  }
+  if (!navigator.onLine) {
+    showAdminStatus("err", "⚠️ لا يوجد اتصال بالإنترنت حالياً؛ السجلات محفوظة محلياً ولن تُفقد.");
+    return;
+  }
+  try {
+    const me = await fetch(`https://api.telegram.org/bot${cfg.token}/getMe`).then(r => r.json());
+    if (!me.ok) {
+      showAdminStatus("err", "❌ التوكن غير صالح أو البوت متوقف.");
+      return;
+    }
+    const send = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: cfg.chatId,
+        text: `📡 <b>فحص اتصال ناجح — أمير المترات</b>\n⏰ الوقت: ${new Date().toLocaleString("ar-YE")}`,
+        parse_mode: "HTML"
+      })
+    }).then(r => r.json());
+
+    if (send.ok) {
+      await flushPendingQueue();
+      showAdminStatus("ok-msg", "✅ البوت متصل ويعمل بنجاح وتمت مزامنة أي إشعارات معلقة.");
+    } else {
+      showAdminStatus("err", "⚠️ التوكن صحيح لكن تعذر الإرسال إلى Chat ID المحدد.");
+    }
+  } catch (e) {
+    showAdminStatus("err", "❌ تعذر الوصول إلى خدمة الإشعارات الآن.");
+  }
+}
+
+function runGitHubSecurityCheck() {
+  if (!isAdminAuthorized()) return;
+  const isHttps = window.location.protocol === "https:";
+  const isGitHubPages = window.location.hostname.includes("github.io");
+  const hasHardcodedToken = /bot\d{6,}:[A-Za-z0-9_-]{20,}/.test(document.documentElement.innerHTML);
+  const cfg = getBotConfig();
+
+  const report = [
+    `• البروتوكول الآمن (HTTPS): ${isHttps ? "مفعّل ✅" : "غير مفعّل (يُفضّل HTTPS في GitHub Pages) ⚠️"}`,
+    `• استضافة GitHub Pages: ${isGitHubPages ? "مكتشفة ✅" : "محلية / أخرى"}`,
+    `• وجود توكن مكشوف داخل الكود: ${hasHardcodedToken ? "تحذير: يوجد توكن داخل الكود ⚠️" : "آمن: لا يوجد توكن مكشوف في الكود ✅"}`,
+    `• حالة توكن الإدارة المحلي: ${cfg.token ? "مضبوط في المتصفح ✅" : "غير مُدخل حالياً"}`,
+    `• توصية فحص الروبوتات والسرية: راقب GitHub Actions / Dependabot / Push Protection وتأكد من عدم رفع أي مفاتيح سرية للمستودع.`
+  ].join("<br>");
+
+  showAdminStatus("ok-msg", `<strong>🐙 نتيجة فحص أمان GitHub:</strong><br>${report}`);
+}
+
 async function sendSingleCandidateVotersReport(code) {
   if (!isAdminAuthorized()) return;
   const cand = stateData.c.find(c => c.k === code);
@@ -1294,77 +1488,22 @@ async function sendSingleCandidateVotersReport(code) {
       msg += `${i + 1}. <b>${vt.name}</b>\n   📞 الهاتف: <code>${vt.phone}</code> | 📧 البريد: <code>${vt.email}</code>\n   🕒 الوقت: ${vt.time || ""}\n`;
     });
   } else {
-    msg += `ℹ️ لا توجد تفاصيل مصوّتين جدد مسجلة محلياً لهذا المتسابق حتى الآن (إجمالي الأصوات المسجلة: <b>${cand.v || 0}</b>).`;
+    msg += `ℹ️ لا توجد تفاصيل مصوّتين جدد مسجلة لهذا المتسابق حتى الآن (إجمالي الأصوات: <b>${cand.v || 0}</b>).`;
   }
 
-  const res = await fetch(`https://api.telegram.org/bot${API_KEY}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: DEST_ID, text: msg, parse_mode: "HTML" })
-  }).then(r => r.json());
-
-  if (res.ok) alert(`✅ تم إرسال تقرير المصوّتين الخاص بـ (${cand.n}) بشكل مستقل!`);
-  else alert("⚠️ تعذر إرسال التقرير: تحقق من الاتصال.");
-}
-
-async function testSystemConnection() {
-  if (!isAdminAuthorized()) return;
-  try {
-    const me = await fetch(`https://api.telegram.org/bot${API_KEY}/getMe`).then(r => r.json());
-    if (!me.ok) {
-      alert("❌ مفتاح الربط غير صالح أو الخدمة متوقفة.");
-      return;
-    }
-    const send = await fetch(`https://api.telegram.org/bot${API_KEY}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: DEST_ID,
-        text: `📡 <b>فحص اتصال ناجح — أمير المترات</b>\n⏰ الوقت: ${new Date().toLocaleString("ar-YE")}`,
-        parse_mode: "HTML"
-      })
-    }).then(r => r.json());
-
-    if (send.ok) alert("✅ النظام متصل ويعمل بنجاح فوري!");
-    else alert("⚠️ النظام يعمل لكن تعذر الإرسال: تحقق من الصلاحيات.");
-  } catch (e) {
-    alert("❌ تعذر الاتصال بالخادم السحابي.");
+  const ok = await deliverNotificationNow({ type: "text", text: msg });
+  if (ok) {
+    showAdminStatus("ok-msg", `✅ تم إرسال تقرير المصوّتين الخاص بـ (${cand.n}) بشكل مستقل.`);
+  } else {
+    queueNotification({ type: "text", text: msg });
+    showAdminStatus("ok-msg", `💾 تم حفظ تقرير (${cand.n}) وإضافته لقائمة الإرسال عند توفر التوكن والاتصال.`);
   }
-}
-
-function toggleAdminMode() {
-  if (isAdminAuthorized()) {
-    isAdminUnlocked = false;
-    document.body.classList.remove("admin-mode");
-    alert("تم قفل وإخفاء وضع الإدارة.");
-    return;
-  }
-  const pin = prompt("🔐 أدخل الرقم السري للإدارة:");
-  if (pin === ADMIN_PIN) {
-    isAdminUnlocked = true;
-    document.body.classList.add("admin-mode");
-    alert("✅ تم فتح وضع الإدارة! أزرار الإدارة ظاهرة لك فقط.");
-  } else if (pin !== null) {
-    isAdminUnlocked = false;
-    document.body.classList.remove("admin-mode");
-    alert("❌ الرقم السري غير صحيح!");
-  }
-}
-
-function adminDeleteCandidate(code, name) {
-  if (!isAdminAuthorized()) return;
-  if (!confirm(`⚠️ هل أنت متأكد من حذف المتسابق (${name} - ${code}) نهائياً؟`)) return;
-  stateData.c = stateData.c.filter(c => c.k !== code);
-  saveStateLocal();
-  syncCloudBackground();
-  renderLeaderboardUI();
-  alert(`✅ تم حذف المتسابق (${name}) فوراً.`);
 }
 
 async function sendSortedReportToAdmin() {
   if (!isAdminAuthorized()) return;
   if (stateData.c.length === 0) {
-    alert("لا يوجد متسابقون مسجلون حالياً.");
+    showAdminStatus("err", "لا يوجد متسابقون مسجلون حالياً.");
     return;
   }
   const total = stateData.c.reduce((sum, x) => sum + (x.v || 0), 0);
@@ -1377,14 +1516,75 @@ ${lines}
 ━━━━━━━━━━━━━━━━━━
 ⏰ <b>التوقيت:</b> ${new Date().toLocaleString("ar-YE")}`;
 
-  const res = await fetch(`https://api.telegram.org/bot${API_KEY}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: DEST_ID, text: msg, parse_mode: "HTML" })
-  }).then(r => r.json());
+  const ok = await deliverNotificationNow({ type: "text", text: msg });
+  if (ok) {
+    showAdminStatus("ok-msg", "✅ تم إرسال تقرير جميع المتسابقين بنجاح.");
+  } else {
+    queueNotification({ type: "text", text: msg });
+    showAdminStatus("ok-msg", "💾 تم حفظ التقرير في قائمة الإرسال لحين توفر التوكن والاتصال.");
+  }
+}
 
-  if (res.ok) alert("✅ تم إرسال تقرير جميع المتسابقين فوراً!");
-  else alert("⚠️ تعذر إرسال التقرير: تحقق من الاتصال.");
+function adminDeleteCandidate(code, name) {
+  if (!isAdminAuthorized()) return;
+  if (!confirm(`⚠️ هل أنت متأكد من حذف المتسابق (${name} - ${code}) من السجل الدائم؟`)) return;
+  stateData.c = stateData.c.filter(c => c.k !== code);
+  savePersistentState();
+  renderLeaderboardUI();
+  showAdminStatus("ok-msg", `✅ تم حذف المتسابق (${name}) وتحديث السجل الدائم.`);
+}
+
+function exportPersistentBackup() {
+  if (!isAdminAuthorized()) return;
+  const blob = new Blob([JSON.stringify(stateData, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `amir-motors-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showAdminStatus("ok-msg", "⬇️ تم تصدير النسخة الاحتياطية الكاملة بنجاح.");
+}
+
+function importPersistentBackup(event) {
+  if (!isAdminAuthorized()) return;
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.c)) {
+        stateData = {
+          c: parsed.c,
+          h: Array.isArray(parsed.h) ? parsed.h : [],
+          pendingNotifications: Array.isArray(parsed.pendingNotifications) ? parsed.pendingNotifications : []
+        };
+        savePersistentState();
+        renderLeaderboardUI();
+        showAdminStatus("ok-msg", "✅ تم استيراد النسخة الاحتياطية واستعادة كافة السجلات بنجاح.");
+      } else {
+        showAdminStatus("err", "❌ ملف النسخة الاحتياطية غير صالح.");
+      }
+    } catch (err) {
+      showAdminStatus("err", "❌ تعذر قراءة ملف النسخة الاحتياطية.");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+async function flushPendingAndRefresh(manual) {
+  await flushPendingQueue();
+  renderLeaderboardUI();
+  checkUrlVoteParam();
+  if (manual) {
+    const badge = document.getElementById("capacityCounter");
+    if (badge) {
+      badge.style.transform = "scale(1.05)";
+      setTimeout(() => { badge.style.transform = "scale(1)"; }, 200);
+    }
+  }
 }
 
 function copyShareInvite() {
@@ -1392,13 +1592,6 @@ function copyShareInvite() {
   navigator.clipboard.writeText(txt).then(() => {
     document.getElementById("copyFeedback").style.display = "block";
   });
-}
-
-function toggleGenericPass(id, btn) {
-  const inp = document.getElementById(id);
-  if (!inp) return;
-  inp.type = inp.type === "password" ? "text" : "password";
-  btn.textContent = inp.type === "password" ? "إظهار" : "إخفاء";
 }
 
 function handleImage(event, prevId) {
@@ -1437,8 +1630,9 @@ function escHtml(str) {
 initCaptcha();
 renderLeaderboardUI();
 checkUrlVoteParam();
-syncFromCloud(false);
-setInterval(() => syncFromCloud(false), 15000);
+flushPendingQueue();
+window.addEventListener("online", () => flushPendingQueue());
+setInterval(() => flushPendingQueue(), 20000);
 </script>
 
 </body>
