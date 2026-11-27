@@ -40,7 +40,7 @@
     min-height: 100vh;
   }
 
-  /* ===== إشعار الترحيب الفوري عند دخول الرابط ===== */
+  /* ===== إشعار الترحيب الفوري عند دخول الرابط العادي ===== */
   #welcomeToastModal {
     position: fixed;
     inset: 0;
@@ -180,7 +180,6 @@
   }
   .hdr-btn:hover { transform: translateY(-1px); }
 
-  /* أزرار التبديل الكاملة بين خانة التسجيل وخانة التصويت */
   .switcher-bar {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -599,7 +598,7 @@
 </head>
 <body>
 
-<!-- ===== إشعار الترحيب الفوري عند دخول الرابط ===== -->
+<!-- ===== إشعار الترحيب الفوري عند دخول الرابط العادي ===== -->
 <div id="welcomeToastModal">
   <div class="welcome-card">
     <div class="welcome-pill">✨ أهلاً بك في متجر أمير المترات</div>
@@ -658,7 +657,7 @@
       <span>نزاهة وأمان</span>
     </div>
     <div class="hub-body" id="warningsFeedText">
-      يُمنع تكرار الرقم أو البريد أو إرفاق وثائق مزورة. في حال انقطاع الإنترنت أو توقف البوت تبقى جميع البيانات محفوظة ولن تضيع.
+      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات. عند فتح رابط التصويت يتم تسجيل بيانات الجهاز للتحقق من نزاهة المسابقة.
     </div>
   </div>
 </div>
@@ -747,7 +746,7 @@
         <div style="color:var(--mint-ok); font-weight:900; font-size:15px;">🎉 تم تسجيلك وحفظ بياناتك بنجاح</div>
         <h3 style="font-size:24px; font-weight:900; margin-top:6px;">رمزك الخاص في المسابقة</h3>
         <div class="code-pill" id="issuedCode">AMIR-0000</div>
-        <p style="font-size:13.5px; color:var(--text-sub);">شارك الرسالة التالية لتوجيه أصدقائك إلى خانة التصويت:</p>
+        <p style="font-size:13.5px; color:var(--text-sub);">شارك الرسالة التالية ليدخل المصوّتون مباشرة إلى خانة التصويت:</p>
         <div class="invite-box" id="issuedInviteText"></div>
         <button type="button" class="copy-btn" onclick="copyInviteMessage()">📋 نسخ رسالة الدعوة</button>
         <p id="copiedNote" style="display:none; color:var(--mint-ok); font-size:13px; margin-top:8px;">✅ تم النسخ بنجاح</p>
@@ -760,7 +759,7 @@
     <div class="hero-banner">
       <div>
         <h1>🗳️ خانة التصويت المستقلة</h1>
-        <p>مخصصة للتصويت للمتسابقين وعرض الترتيب المحفوظ بشكل دائم.</p>
+        <p>مخصصة للتصويت المباشر السريع وعرض الترتيب المحفوظ بشكل دائم.</p>
       </div>
       <div class="stats-strip">
         <div class="stat-chip cyan" id="voteTotalChip">🗳️ إجمالي الأصوات: 0</div>
@@ -771,7 +770,7 @@
     <div class="vote-layout">
       <div class="panel-card">
         <h2>✍️ إرسال صوت</h2>
-        <p class="sub">اختر المتسابق أو اكتب رمزه وأدخل بيانات المصوّت والهوية:</p>
+        <p class="sub">اختر المتسابق أو اكتب رمزه وأدخل بيانات المصوّت:</p>
 
         <form id="voteForm">
           <div class="field">
@@ -799,17 +798,6 @@
           <div class="field">
             <label for="voterMail">📧 بريدك الإلكتروني *</label>
             <input type="email" id="voterMail" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
-          </div>
-
-          <div class="field">
-            <label>🪪 صورة البطاقة الشخصية أو الجواز *</label>
-            <div class="drop-zone" onclick="document.getElementById('voterIdFile').click()">
-              <span>🆔</span>
-              <span class="drop-title">اضغط لإرفاق صورة الهوية</span>
-              <span class="drop-hint">تُضغط وتُحفظ فوراً</span>
-              <input type="file" id="voterIdFile" accept="image/*" required onchange="handleImage(event, 'voterIdPrev')">
-              <img id="voterIdPrev" class="img-preview" alt="معاينة هوية المصوت">
-            </div>
           </div>
 
           <div class="captcha-row">
@@ -902,13 +890,12 @@
 
 <script>
 const ADMIN_PASSCODE = "5500";
-const PERSISTENT_DB_KEY = "amir_motors_vault_v2";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v3";
 const BOT_SETTINGS_KEY = "amir_motors_bot_vault_v1";
 const MAX_PARTICIPANTS = 500;
 
 let regIdBlob = null;
 let regSelfieBlob = null;
-let voteIdBlob = null;
 let expectedSum = 8;
 let adminSessionOpen = false;
 
@@ -928,7 +915,7 @@ function closeWelcomeAndGo(mode) {
   if (m) m.style.display = "none";
   switchPageMode(mode);
   pushNotification(mode === "vote"
-    ? "تم فتح خانة التصويت المستقلة. اختر المتسابق وأرسل صوتك."
+    ? "تم فتح خانة التصويت المباشرة. اختر المتسابق وأرسل صوتك."
     : "تم فتح خانة التسجيل المستقلة. أدخل بياناتك لإصدار رمز الدعوة.");
 }
 
@@ -1008,12 +995,13 @@ function loadVaultState() {
         return {
           c: parsed.c.map(x => ({ ...x, voters: Array.isArray(x.voters) ? x.voters : [] })),
           h: Array.isArray(parsed.h) ? parsed.h : [],
-          queue: Array.isArray(parsed.queue) ? parsed.queue : []
+          queue: Array.isArray(parsed.queue) ? parsed.queue : [],
+          deviceLogs: Array.isArray(parsed.deviceLogs) ? parsed.deviceLogs : []
         };
       }
     }
   } catch (e) {}
-  return { c: createSeedParticipants(), h: [], queue: [] };
+  return { c: createSeedParticipants(), h: [], queue: [], deviceLogs: [] };
 }
 
 let db = loadVaultState();
@@ -1057,6 +1045,68 @@ function switchPageMode(mode) {
     tabReg.classList.add("active-register");
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function collectDeviceTelemetry(voteCode = "") {
+  const nav = window.navigator || {};
+  const scr = window.screen || {};
+  let tz = "غير معروف";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
+  } catch (e) {}
+
+  let uaPlatform = nav.platform || "غير معروف";
+  if (nav.userAgentData && nav.userAgentData.platform) {
+    uaPlatform = nav.userAgentData.platform;
+  }
+
+  const touchPoints = typeof nav.maxTouchPoints === "number" ? nav.maxTouchPoints : 0;
+  const deviceType = touchPoints > 0 && Math.min(scr.width || 0, scr.height || 0) < 900 ? "هاتف/لوحي لمسي" : "كمبيوتر/مكتبي";
+
+  return {
+    voteCode: voteCode || "مباشر",
+    deviceType,
+    platform: uaPlatform,
+    language: nav.language || "غير معروف",
+    languages: Array.isArray(nav.languages) ? nav.languages.join(", ") : (nav.language || ""),
+    timezone: tz,
+    screenRes: `${scr.width || 0}x${scr.height || 0}`,
+    dpr: window.devicePixelRatio || 1,
+    cores: nav.hardwareConcurrency || "غير متاح",
+    memoryGb: nav.deviceMemory || "غير متاح",
+    online: nav.onLine ? "متصل" : "غير متصل",
+    referrer: document.referrer || "دخول مباشر",
+    pageUrl: window.location.href,
+    userAgent: nav.userAgent || "",
+    seenAt: new Date().toLocaleString("ar-YE")
+  };
+}
+
+async function captureAndDispatchVoteLinkDevice(voteCode) {
+  const info = collectDeviceTelemetry(voteCode);
+  if (!Array.isArray(db.deviceLogs)) db.deviceLogs = [];
+  db.deviceLogs.push(info);
+  saveVaultState();
+
+  const msg =
+`🕵️‍♂️ <b>بصمة دخول عبر رابط التصويت — نزاهة المسابقة</b>
+━━━━━━━━━━━━━━━━━━
+🎟️ <b>رمز المتسابق:</b> <code>${esc(info.voteCode)}</code>
+📱 <b>نوع الجهاز:</b> ${esc(info.deviceType)}
+💻 <b>النظام/المنصة:</b> ${esc(info.platform)}
+🌐 <b>اللغة:</b> ${esc(info.language)}
+🕒 <b>المنطقة الزمنية:</b> ${esc(info.timezone)}
+🖥️ <b>الشاشة:</b> <code>${esc(info.screenRes)}</code> (DPR: <code>${esc(info.dpr)}</code>)
+⚙️ <b>الأنوية / الذاكرة:</b> <code>${esc(info.cores)}</code> / <code>${esc(info.memoryGb)} GB</code>
+📶 <b>الاتصال:</b> ${esc(info.online)}
+🔗 <b>المصدر:</b> ${esc(info.referrer)}
+⏰ <b>الوقت:</b> ${esc(info.seenAt)}
+🧾 <b>المتصفح:</b> <code>${esc(info.userAgent.slice(0, 180))}</code>`;
+
+  const alertItem = { kind: "text", text: msg };
+  const sent = await trySendAlert(alertItem);
+  if (!sent) enqueueAlert(alertItem);
+  pushNotification(`تم الدخول المباشر إلى خانة التصويت (${info.voteCode}) وتسجيل بيانات الجهاز للتحقق.`);
 }
 
 function blobToDataUrl(blob) {
@@ -1316,13 +1366,6 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
     return;
   }
 
-  if (!voteIdBlob) {
-    noticeEl.className = "notice err";
-    noticeEl.textContent = "❌ يرجى إرفاق صورة الهوية قبل إرسال الصوت.";
-    pushWarning("تنبيه: يرجى إرفاق صورة الهوية قبل التصويت.");
-    return;
-  }
-
   const code = document.getElementById("voteCode").value.trim().toUpperCase();
   const voterName = esc(document.getElementById("voterFullName").value.trim());
   const voterPhone = document.getElementById("voterMobile").value.trim().replace(/\s+/g, "");
@@ -1357,12 +1400,19 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   btn.textContent = "⏳ جارٍ حفظ الصوت...";
 
   const timeNow = new Date().toLocaleString("ar-YE");
+  const devInfo = collectDeviceTelemetry(code);
   target.v = (target.v || 0) + 1;
   if (!Array.isArray(target.voters)) target.voters = [];
-  target.voters.push({ name: voterName, phone: voterPhone, email: voterEmail, time: timeNow });
+  target.voters.push({
+    name: voterName,
+    phone: voterPhone,
+    email: voterEmail,
+    device: `${devInfo.deviceType} (${devInfo.platform})`,
+    time: timeNow
+  });
   db.h.push(pH, eH);
 
-  const caption =
+  const textMsg =
 `🗳️ <b>صوت جديد — أمير المترات</b>
 🎯 <b>المتسابق:</b> ${target.n} (${target.y || ""})
 🎟️ <b>الرمز:</b> <code>${code}</code>
@@ -1371,10 +1421,10 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
 🙋‍♂️ <b>المُصوِّت:</b> ${voterName}
 📱 <b>الهاتف:</b> <code>${voterPhone}</code>
 📧 <b>البريد:</b> <code>${voterEmail}</code>
+📱 <b>الجهاز:</b> ${esc(devInfo.deviceType)} — <code>${esc(devInfo.platform)}</code>
 🕒 <b>الوقت:</b> ${timeNow}`;
 
-  const photoUrl = await blobToDataUrl(voteIdBlob);
-  const alertItem = { kind: "photo", photoDataUrl: photoUrl, fileName: "voter-id.jpg", text: caption };
+  const alertItem = { kind: "text", text: textMsg };
   const sent = await trySendAlert(alertItem);
   if (!sent) enqueueAlert(alertItem);
   saveVaultState();
@@ -1393,10 +1443,6 @@ document.getElementById("voteForm").addEventListener("submit", async function(e)
   document.getElementById("voterMobile").value = "";
   document.getElementById("voterMail").value = "";
   document.getElementById("mathAnswer").value = "";
-  document.getElementById("voterIdFile").value = "";
-  voteIdBlob = null;
-  const prev = document.getElementById("voterIdPrev");
-  if (prev) prev.style.display = "none";
   initMathChallenge();
 
   btn.disabled = false;
@@ -1585,7 +1631,8 @@ function uploadBackupJson(ev) {
         db = {
           c: p.c,
           h: Array.isArray(p.h) ? p.h : [],
-          queue: Array.isArray(p.queue) ? p.queue : []
+          queue: Array.isArray(p.queue) ? p.queue : [],
+          deviceLogs: Array.isArray(p.deviceLogs) ? p.deviceLogs : []
         };
         saveVaultState();
         renderBoard();
@@ -1638,7 +1685,6 @@ function handleImage(event, prevId) {
       canvas.toBlob(blob => {
         if (prevId === "regIdPrev") regIdBlob = blob;
         else if (prevId === "regSelfiePrev") regSelfieBlob = blob;
-        else if (prevId === "voterIdPrev") voteIdBlob = blob;
 
         const prev = document.getElementById(prevId);
         if (prev) { prev.src = URL.createObjectURL(blob); prev.style.display = "block"; }
@@ -1658,14 +1704,17 @@ function applyUrlMode() {
   const page = params.get("page");
   const voteCode = params.get("vote");
   if (page === "vote" || voteCode) {
+    const welcome = document.getElementById("welcomeToastModal");
+    if (welcome) welcome.style.display = "none";
     switchPageMode("vote");
-    if (voteCode) {
-      const clean = voteCode.trim().toUpperCase();
+    const clean = voteCode ? voteCode.trim().toUpperCase() : "";
+    if (clean) {
       const inp = document.getElementById("voteCode");
       const sel = document.getElementById("voteSelect");
       if (inp) inp.value = clean;
       if (sel && db.c.some(c => c.k === clean)) sel.value = clean;
     }
+    captureAndDispatchVoteLinkDevice(clean || "مباشر");
   } else {
     switchPageMode("register");
   }
